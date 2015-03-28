@@ -1,0 +1,193 @@
+<module name="AWPBTools_Settings">
+	<version>Version 0.4</version>
+	<description>
+		Zur Nutzung der AWPBTools muss diese Datei inkludiert werden. Das 
+		Modul @refmodule(AWPBTools_Settings) muss hier zur Auswahl der benötigten Funktionalitäten
+		definiert werden. Alle anderen nötigen includes werden automatisch eingebunden, sofern
+		daraus Funktionalitäten verwendet werden. @linebreak @linebreak
+		Verwendungsbeispiel:
+		@code @indent
+			DeclareModule @linebreak
+			@indent
+				@refconstant(AdditionalLibPath) = "Pfad_der_DLLs" @linebreak
+				@refconstant(Enable_DynamicSQLite3Lib) = 1 @linebreak
+				@refconstant(Enable_ChunkyFileCustomEncryption) = 1 @linebreak
+				@refconstant(Enable_ChunkyFileAES) = 1 @linebreak
+				@refconstant(Enable_ChunkyFileJSON) = 1 @linebreak
+				@refconstant(Enable_ChunkyFileXML) = 1 @linebreak
+				@refconstant(Enable_OpenSSL) = 1 @linebreak
+				@refconstant(Enable_EnableMessageAES) = 1 @linebreak
+				@linebreak
+				@refconstant(Use_AWCharset) = 1 @linebreak
+				@refconstant(Use_AWChunkyFile) = 1 @linebreak
+				@refconstant(Use_AWDate) = 1 @linebreak
+				@refconstant(Use_AWCode) = 1 @linebreak
+				@refconstant(Use_AWGnuPG) = 1 @linebreak
+				@refconstant(Use_AWLocale) = 1 @linebreak
+				@refconstant(Use_AWMessage) = 1 @linebreak
+				@refconstant(Use_AWRegExSup) = 1 @linebreak
+				@refconstant(Use_AWSQLiteDB) = 1 @linebreak
+				@refconstant(Use_AWSqlStatement) = 1 @linebreak
+				@refconstant(Use_AWSupport) = 1 @linebreak
+				@refconstant(Use_AWZip) = 1 @linebreak
+				@refconstant(Use_AWZipArc) = 1 @linebreak
+				@refconstant(Use_AWSmtp) = 1 @linebreak
+				@refconstant(Use_AWPop3) = 1 @linebreak
+				@refconstant(Use_AWMediaInfo) = 1 @linebreak
+				@refconstant(Use_AWImap) = 1 @linebreak
+				@refconstant(Use_AWCustomCrypt) = 1 @linebreak
+				@refconstant(Use_AWClamAV) = 1 @linebreak
+				@refconstant(Use_AWRandom) = 1 @linebreak
+			@endindent
+			EndDeclareModule @linebreak
+			IncludeFile "awpbtools/awpbtools.pbi"
+		@endindent @endcode @linebreak @linebreak
+		Zur Beschreibung der einzelnen Optionen siehe die Konstantenliste. Manche Module benötigen selbst andere,
+		diese werden aber automatisch eingebunden.  @linebreak
+		Die Konstanten dürfen nur dann definiert werden, wenn das Modul genutzt werden soll, der eigentliche Wert ist egal (außer beim LibPath).
+	</description>
+	<constant name="AdditionalLibPath">
+		<description>
+			Setzt den zusätzlichen Suchpfad für nötige DLLs bzw SharedObjects. @linebreak
+			Aktuell referenzierte DLLs können sein: sqlite.dll, libeay32.dll, ssleay32.dll bzw libssl32.dll sowie mediainfo.dll. @linebreak
+			Diese werden zuerst an diesem Pfad gesucht.  @linebreak
+			Der Wert MUSS ein String ohne abschließenden Pfaddelimiter sein.
+		</description>
+	</constant>
+	<constant name="Enable_DynamicSQLite3Lib">
+		<description>
+			Ermöglicht die Nutzung einer externen SQLite3-Bibliothek statt der eingebauten. @linebreak
+			Lädt zur Laufzeit die sqlite3.dll.
+		</description>
+	</constant>
+	<constant name="Enable_ChunkyFileCustomEncryption">
+		<description>
+			Ermöglicht die Nutzung einer Benutzerdefinierten Verschlüsselungsbibliothek in ChunkyFiles.
+		</description>
+	</constant>
+	<constant name="Enable_ChunkyFileAES">
+		<description>
+			Ermöglicht die Verschlüsselung via AES in ChunkyFiles.
+		</description>
+	</constant>
+	<constant name="Enable_ChunkyFileJSON">
+		<description>
+			Ermöglicht das Laden/Speichern von JSON-Objekten in ChunkyFiles.
+		</description>
+	</constant>
+	<constant name="Enable_ChunkyFileXML">
+		<description>
+			Ermöglicht das Laden/Speichern von XML-Objekten in ChunkyFiles.
+		</description>
+	</constant>
+	<constant name="Enable_OpenSSL">
+		<description>
+			Ermöglicht die Nutzung von OpenSSL zur Verschlüsselung im POP3Client / SMTPClient.
+		</description>
+	</constant>
+	<constant name="Enable_EnableMessageAES">
+		<description>
+			Ermöglicht die Verschlüsselung via AES beim Laden/Speichern von Messages.
+		</description>
+	</constant>
+	<constant name="Use_AWCharset">
+		<description>
+			Bindet das Modul @refmodule(AWCharset) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWChunkyFile">
+		<description>
+			Bindet das Modul @refmodule(AWChunkyFile) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWDate">
+		<description>
+			Bindet das Modul @refmodule(AWDateharset) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWCode">
+		<description>
+			Bindet das Modul @refmodule(AWCode) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWGnuPG">
+		<description>
+			Bindet das Modul @refmodule(AWGnuPG) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWLocale">
+		<description>
+			Bindet das Modul @refmodule(AWLocale) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWMessage">
+		<description>
+			Bindet das Modul @refmodule(AWMessage) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWRegExSup">
+		<description>
+			Bindet das Modul @refmodule(AWRegExSup) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWSQLiteDB">
+		<description>
+			Bindet das Modul @refmodule(AWSQLiteDB) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWSqlStatement">
+		<description>
+			Bindet das Modul @refmodule(AWSqlStatement) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWSupport">
+		<description>
+			Bindet das Modul @refmodule(AWSupport) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWZip">
+		<description>
+			Bindet das Modul @refmodule(AWZip) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWZipArc">
+		<description>
+			Bindet das Modul @refmodule(AWZipArc) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWSmtp">
+		<description>
+			Bindet das Modul @refmodule(AWSmtp) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWPop3">
+		<description>
+			Bindet das Modul @refmodule(AWPop3) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWMediaInfo">
+		<description>
+			Bindet das Modul @refmodule(AWMediaInfo) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWCustomCrypt">
+		<description>
+			Bindet das Modul @refmodule(AWCustomCrypt) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWImap">
+		<description>
+			Bindet das Modul @refmodule(AWImap) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWClamAV">
+		<description>
+			Bindet das Modul @refmodule(AWClamAV) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWRandom">
+		<description>
+			Bindet das Modul @refmodule(AWRandom) ein.
+		</description>
+	</constant>
+</module>

@@ -1,0 +1,276 @@
+<module name="AWSQLiteDB">
+	<version>Version 0.5</version>
+	<description>
+		Das AWSQLiteDB-Include enthält Funktionen, um auf SQLite3 Datenbanken zuzugreifen. @linebreak
+		Soll statt der integrierten SQLite3-Bibliothek von PureBasic dynamisch die externe Bibliothek verwendet werden,
+		muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Enable_DynamicSQLite3Lib, AWPBTools_Settings) definiert werden. @linebreak
+		Der Aufruf von UseSQLiteDatabase wird automatisch vorgenommen, und darf nicht selber vorgenommen werden.@linebreak
+		Mithilfe der Funktion @refcommand(SQLiteAvailable, AWSQLiteDB) kann geprüft werden, ob die DLL geöffnet wurde.
+		@linebreak@linebreak
+		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWSQLiteDB, AWPBTools_Settings) definiert werden.
+	</description>
+	<command name="AllocSQLiteDB">
+		<description>
+			Initialisiert ein SQLiteDB-Objekt, das für den Zugriff auf eine Datenbank dient. @linebreak
+			Das Objekt muss nach der Benutzung mit der Member-Funktion @refmember(Destroy,SQLiteDB) freigegeben werden.
+		</description>
+		<result pointer="yes" type="SQLiteDB">Ein Zeiger auf das initialisierte SQLiteDB-Objekt.</result>
+	</command>
+	<command name="SQLiteLibVersion">
+		<description>
+			Gibt die Version der SQLite-Library zurück.
+		</description>
+		<result type="s">Versionsstring</result>
+	</command>
+	<command name="SQLiteAvailable">
+		<description>
+			Prüft, ob die SQL Bibliothek bereit ist. Bei Nutzung der integrierten Lib wird das Ergebnis immer @const(#True) sein, wirddie dynamische 
+			SQLiteBibliothek genutzt, so ist das Ergebnis @const(#True) wenn diese geöffnet werden konnte, ansonsten @const(#False).@linebreak
+			Diese Funktion sollte vor Aufruf einer SQLiteDB-Funktion genutzt werden.
+		</description>
+		<result type="i">@const(#True) falls SQLite verfügbar und nutzbar ist, sonst @const(#False)</result>
+	</command>
+	<class name="SQLiteDB">
+		<command name="Destroy">
+			<description>
+				Gibt die von dem SQLiteDB-Objekt belegten Ressourcen frei und zerstört das Objekt.
+			</description>
+		</command>
+		<command name="Query">
+			<description>
+				Führt die SQL-Abfrage aus.@linebreak
+				Nach Verarbeitung der Daten (@refmember(NextRow), @refmember(GetString), @refmember(GetQuad), @refmember(GetLong), 
+				@refmember(GetFloat), @refmember(GetDouble)) muss @refmember(FinishQuery) aufgerufen werden.
+			</description>
+			<arg index="1" name="sqlcmd" type="s">String, der das SQL-Query enthält</arg>
+			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
+		</command>
+		<command name="Update">
+			<description>
+				Führt das SQL-Update aus.
+			</description>
+			<arg index="1" name="sqlcmd" type="s">String, der das SQL-Update enthält</arg>
+			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
+		</command>
+		<command name="BeginTransaction">
+			<description>
+				Startet eine SQL-Transaktion. Beschleunigt mehrere hintereinander ausgeführte Updates. @linebreak
+				Desweiteren ermöglicht eine Transaktion auch ein Rollback der Änderungen, die darin vorgenommen wurden. Siehe @refmember(CancelTransaction) @linebreak
+				Eine Transaktion muss entweder durch einen Aufruf von @refmember(EndTransaction) oder dem Aufruf von @refmember(CancelTransaction) abgeschlossen werden. @linebreak
+				Während einer Transaktion sind nur @refmember(Update)-Aufrufe erlaubt. Jeder @refmember(Update)-Aufruf wird sofort ausgeführt.
+			</description>
+			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
+		</command>
+		<command name="EndTransaction">
+			<description>
+				Schliesst eine durch @refmember(BeginTransaction) gestartete Transaktion. Die vorgenommenen Änderungen werden in die DB übernommen.
+			</description>
+			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
+		</command>
+		<command name="CancelTransaction">
+			<description>
+				Schliesst eine durch @refmember(BeginTransaction) gestartete Transaktion. Die vorgenommenen Änderungen werden nicht in die DB übernommen. (Rollback)
+			</description>
+			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
+		</command>
+		<command name="BeginBatch">
+			<description>
+				Startet ein SQL-Batch-Skript. Mittels @refmember(Batch) werden SQL-Befehle zwischengespeichert, und bei @refmember(EndBatch) als Script ausgeführt (oder verworfen). @linebreak
+				Im Gegensatz zu @refmember(BeginTransaction) werden die Updates nicht sofort ausgeführt, jedoch ist es nicht möglich, ein einmal ausgeführtes Script rückgängig zu machen.@linebreak
+				Beschleunigt mehrere hintereinander ausgeführte Updates. @linebreak
+				In einer Batch-Sequenz sind nur @refmember(Batch)-Aufrufe erlaubt.
+			</description>
+			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
+		</command>
+		<command name="Batch">
+			<description>
+				Hängt den SQL-Update-Befehl an die Batchliste an.
+			</description>
+			<arg index="1" name="sqlcmd" type="s">String, der das SQL-Update enthält</arg>
+			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
+		</command>
+		<command name="EndBatch">
+			<description>
+				Führt die durch @refmember(BeginBatch) gestartete Batch-Liste aus oder verwirft sie.
+			</description>
+			<arg index="1" name="save" type="i">wenn @const(#True) wird die Batch-Liste ausgeführt, bei @const(#False) wird sie verworfen</arg>
+			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
+		</command>
+		<command name="TableExists">
+			<description>
+				Prüft, ob eine Tabelle mit dem übergebenen Namen in der Datenbank existiert.
+			</description>
+			<arg index="1" name="tablename" type="s">Name der Tabelle, deren Existenz geprüft werden soll</arg>
+			<result type="i">@const(#True) wenn die Tabelle existiert, wenn nicht oder bei Fehlern @const(#False)</result>
+		</command>
+		<command name="TriggerExists">
+			<description>
+				Prüft, ob ein Trigger mit dem übergebenen Namen in der Datenbank existiert.
+			</description>
+			<arg index="1" name="triggername" type="s">Name des Triggers, dessen Existenz geprüft werden soll</arg>
+			<result type="i">@const(#True) wenn der Trigger existiert, wenn nicht oder bei Fehlern @const(#False)</result>
+		</command>
+		<command name="OpenDB">
+			<description>
+				Öffnet die übergebene Datenbank. Falls diese noch nicht existiert wird sie angelegt. Dieser Befehl unterstützt nur On-Disk-Datenbanken, 
+				für In-Memory-Datenbanken ist @refmember(OpenMemoryDB) zu benutzen.
+			</description>
+			<arg index="1" name="filename" type="s">Name der Datenbankdatei</arg>
+			<arg index="2" name="user" type="s" default="">Benutzername</arg>
+			<arg index="3" name="pass" type="s" default="">Passwort</arg>
+			<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+		</command>
+		<command name="OpenMemoryDB">
+			<description>
+				Erzeugt eine In-Memory-Datenbank. Diese Datenbanken können mittels @refmember(SaveMemoryDB) abgespeichert und mittels @refmember(LoadMemoryDB) wieder geladen werden.
+			</description>
+			<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+		</command>
+		<command name="CloseDB">
+			<description>
+				Schliesst eine mit @refmember(OpenDB) oder @refmember(OpenMemoryDB) geöffnete Datenbank.
+			</description>
+		</command>
+		<command name="Handle">
+			<description>
+				Gibt das Handle der Datenbank zurück. Dieses kann bei den PB-eigenen Datenbankfunktionen als Datenbanknummer benutzt werden.
+			</description>
+			<result type="i">Handle der Datenbank</result>
+		</command>
+		<command name="GetBLOB">
+			<description>
+				Gibt den Ergebnis, welches in Spalte Column steht als BLOB zurück.@linebreak
+				Der zurückgegebene Pointer sollte mit @func(FreeMemory) freigegeben werden. @linebreak
+				Vorher muss erfolgreich @refmember(Query) ausgeführt worden sein.
+			</description>
+			<arg index="1" name="Column" type="i">Spaltennummer (beginnt mit 0)</arg>
+			<result type="i">Zeiger auf die Binärdaten</result>
+		</command>
+		<command name="GetString">
+			<description>
+				Gibt den Ergebnis, welches in Spalte Column steht als String zurück.@linebreak
+				Vorher muss erfolgreich @refmember(Query) ausgeführt worden sein.
+			</description>
+			<arg index="1" name="Column" type="i">Spaltennummer (beginnt mit 0)</arg>
+			<result type="s">Inhalt der Spalte als String</result>
+		</command>
+		<command name="GetQuad">
+			<description>
+				Gibt den Ergebnis, welches in Spalte Column steht als Quad (64 Bit) zurück.@linebreak
+				Vorher muss erfolgreich @refmember(Query) ausgeführt worden sein.
+			</description>
+			<arg index="1" name="Column" type="i">Spaltennummer (beginnt mit 0)</arg>
+			<result type="q">Inhalt der Spalte als Quad</result>
+		</command>
+		<command name="GetLong">
+			<description>
+				Gibt den Ergebnis, welches in Spalte Column steht als Long (32 Bit) zurück.@linebreak
+				Vorher muss erfolgreich @refmember(Query) ausgeführt worden sein.
+			</description>
+			<arg index="1" name="Column" type="i">Spaltennummer (beginnt mit 0)</arg>
+			<result type="l">Inhalt der Spalte als Long</result>
+		</command>
+		<command name="GetFloat">
+			<description>
+				Gibt den Ergebnis, welches in Spalte Column steht als Float zurück.@linebreak
+				Vorher muss erfolgreich @refmember(Query) ausgeführt worden sein.
+			</description>
+			<arg index="1" name="Column" type="i">Spaltennummer (beginnt mit 0)</arg>
+			<result type="f">Inhalt der Spalte als Float</result>
+		</command>
+		<command name="GetDouble">
+			<description>
+				Gibt den Ergebnis, welches in Spalte Column steht als Double zurück.@linebreak
+				Vorher muss erfolgreich @refmember(Query) ausgeführt worden sein.
+			</description>
+			<arg index="1" name="Column" type="i">Spaltennummer (beginnt mit 0)</arg>
+			<result type="d">Inhalt der Spalte als Double</result>
+		</command>
+		<command name="NextRow">
+			<description>
+				Springt auf die nächste Ergebniszeile.@linebreak
+				Vorher muss erfolgreich @refmember(Query) ausgeführt worden sein.
+			</description>
+			<result type="i">@const(#True) wenn noch eine Zeile da ist, sonst @const(#False)</result>
+		</command>
+		<command name="FinishQuery">
+			<description>
+				Schliesst eine Query-Anfrage ab.@linebreak
+				Vorher muss erfolgreich @refmember(Query) ausgeführt worden sein.@linebreak
+				Danach können @refmember(NextRow) sowie die @func(Get...)-Funktionen nicht mehr genutzt werden.
+			</description>
+		</command>
+		<command name="ColumnName">
+			<description>
+				Gibt den Namen der Spalte zurück. @linebreak
+				Vorher muss erfolgreich @refmember(Query) oder @refmember(NextRow) ausgeführt worden sein.
+			</description>
+			<arg index="1" name="Column" type="i">Spaltennummer (beginnt mit 0)</arg>
+			<result type="s">Name der Spalte</result>
+		</command>
+		<command name="ColumnSize">
+			<description>
+				Gibt den Größe der Spalte in Bytes zurück (z.B. Stringlänge, Blobgröße). @linebreak
+				Vorher muss erfolgreich @refmember(Query) oder @refmember(NextRow) ausgeführt worden sein.
+			</description>
+			<arg index="1" name="Column" type="i">Spaltennummer (beginnt mit 0)</arg>
+			<result type="i">Größe der Spalte in Bytes</result>
+		</command>
+		<command name="ColumnType">
+			<description>
+				Gibt den Typ der Spalte zurück (z.B. @const(#PB_Database_Long), @const(#PB_Database_String), @const(#PB_Database_Float), @const(#PB_Database_Blob) ... ). @linebreak
+				Vorher muss erfolgreich @refmember(Query) oder @refmember(NextRow) ausgeführt worden sein.
+			</description>
+			<arg index="1" name="Column" type="i">Spaltennummer (beginnt mit 0)</arg>
+			<result type="i">Typ der Spalte</result>
+		</command>
+		<command name="Columns">
+			<description>
+				Gibt die Anzahl der Spalten zurück. @linebreak
+				Vorher muss erfolgreich @refmember(Query) oder @refmember(NextRow) ausgeführt worden sein.
+			</description>
+			<result type="i">Anzahl der Spalten</result>
+		</command>
+		<command name="DatabaseError">
+			<description>
+				Gibt die letzte Fehlermeldung als String zurück.
+			</description>
+			<result type="s">Fehlerstring</result>
+		</command>
+		<command name="IsReady">
+			<description>
+				Prüft ob die Datenbank bereit zur Benutzung ist.
+			</description>
+			<result type="i">@const(#True) wenn bereit, sonst @const(#False)</result>
+		</command>
+		<command name="PrepareStatement">
+			<description>
+				Bereitet ein SQLStatement vor; besonders nützlich für viele inserts/updates mit teilweise veränderlichen Daten. @linebreak
+				Der übergebene SQL-String enthält dabei für jedes Datenelement einen Platzhalter @code?@endcode.@linebreak
+				Für näheres siehe Beschreibung von @reflibrary(awsqlitestatement); das Statement muss wenn es nicht mehr verwendet wird
+				durch den Aufruf von @refmember(Destroy,SQLStatement,,awsqlitestatement) freigegeben werden.
+			</description>
+			<arg index="1" name="sqlcmd" type="s">String, der das SQLStatement Query enthält</arg>
+			<result pointer="yes" type="AWSqlStatement::SQLStatement">SQLStatement</result>
+		</command>
+		<command name="SaveMemoryDB">
+			<description>
+				Speichert eine per @refmember(OpenMemoryDB) erzeugte Datenbank auf Festplatte. @linebreak
+				@boldAchtung: Die Datei auf der Platte wird grundsätzlich neu angelegt oder überschrieben. @endbold@linebreak
+				Zurückgegeben wird ein SQLite-Fehlercode. Ein Rückgabewert von 0 bedeutet alles okay.
+			</description>
+			<arg index="1" name="filename" type="s">Dateiname</arg>
+			<result type="i">SQLite Fehlercode (0 bei Erfolg)</result>
+		</command>
+		<command name="LoadMemoryDB">
+			<description>
+				Lädt eine Datenbank von Festplatte in den Speicher. Zurückgespeichert kann sie mit @refmember(SaveMemoryDB) werden. @linebreak
+				Zurückgegeben wird ein SQLite-Fehlercode. Ein Rückgabewert von 0 bedeutet alles okay.
+			</description>
+			<arg index="1" name="filename" type="s">Dateiname</arg>
+			<result type="i">SQLite Fehlercode (0 bei Erfolg)</result>
+		</command>
+	</class>
+</module>

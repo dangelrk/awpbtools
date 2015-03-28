@@ -1,0 +1,167 @@
+<module name="AWMediaInfo">
+	<globalos>Windows</globalos>
+	<globalos>Linux</globalos>
+	<version>Version 0.4</version>
+	<description>
+		Das AWMediaInfo-Modul enthält Funktionen, um die MediaInfo.dll bzw libmediainfo.so zu benutzen.@linebreak
+		@linebreak@linebreak
+		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWMediaInfo, AWPBTools_Settings) definiert werden.
+	</description>
+	<command name="InitLibrary">
+		<description>
+			Initialisiert die Library. Unter Windows wird versucht die Datei "mediainfo.dll" zu öffnen, unter Linux wird die "libmediainfo.so" verwendet. Unter Linux wird nach "libmediainfo.so", "./libmediainfo.so" und "/usr/lib/mediainfo.so" gesucht.@linebreak
+			Alternativ kann der Name der Library inklusive vollständigem Pfad übergeben werden.@linebreak
+			Die Library sollte am Programmende durch Aufruf von @refcommand(FreeMediainfo) geschlossen werden.
+		</description>
+		<arg index="1" name="alternatepath" type="s" default="">alternativer Pfad zur Bibliothek</arg>
+		<result type="i">bei Erfolg @const(#True) sonst @const(#False)</result>
+	</command>
+	<command name="FreeLibrary">
+		<description>
+			Schliesst die Library.
+		</description>
+	</command>
+	<command name="AllocMediaInfo">
+		<description>
+			Initialisiert ein MediaInfo-Objekt, mittels dem Dateien unterscht werden können.@linebreak
+			Es kann ein Objekt für mehrere Dateien (nacheinander) verwendet werden; für gleichzeitig benötigte müssen mehrere Instanzen erzeugt werden.
+			Die Freigabe erfolgt durch den Aufruf von @refmember(Destroy,MediaInfo).
+		</description>
+		<result result="Ergebnis" type="AWMediaInfo::MediaInfo" pointer="yes">Ein Zeiger auf das initialisierte MediaInfo-Objekt.</result>
+	</command>
+	<class name="MediaInfo">
+		<command name="Destroy">
+			<description>
+				Gibt die von dem MediaInfo-Objekt belegten Ressourcen frei und zerstört das Objekt. Diese Funktion sollte vor dem Programmende aufgerufen werden, da es auch eine noch evtl geöffnete Datei korrekt schließt.
+			</description>
+		</command>
+		<command name="Open">
+			<description>
+				Öffnet die übergebene Datei und analysiert sie. FileName sollte den kompletten Pfad enthalten. @linebreak
+				Die Datei sollte via @refmember(Close) geschlossen werden. 
+			</description>
+			<arg index="1" name="FileName" type="s">Dateiname inklusive kompletten Pfad</arg>
+			<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+		</command>
+		<command name="Close">
+			<description>
+				Schliesst die geöffnete Datei
+			</description>
+		</command>
+		<command name="Version">
+			<description>
+				Gibt die Version der MediaInfo-Library zurück
+			</description>
+			<result type="s">Version der Library als String</result>
+		</command>
+		<command name="GetInfoBasePlain">
+			<description>
+				Gibt eine Kurzanalyse der Datei als einfachen Text formatiert zurück.
+			</description>
+			<result type="s">Analyseergebnis als String</result>
+		</command>
+		<command name="GetInfoFullPlain">
+			<description>
+				Gibt eine Komplettanalyse der Datei als einfachen Text formatiert zurück.
+			</description>
+			<result type="s">Analyseergebnis als String</result>
+		</command>
+		<command name="GetInfoBaseXML">
+			<description>
+				Gibt eine Kurzanalyse der Datei als XML formatiert zurück.
+			</description>
+			<result type="s">Analyseergebnis als XML-String</result>
+		</command>
+		<command name="GetInfoFullXML">
+			<description>
+				Gibt eine Komplettanalyse der Datei als XML formatiert zurück.
+			</description>
+			<result type="s">Analyseergebnis als XML-String</result>
+		</command>
+		<command name="GetInfoBaseHTML">
+			<description>
+				Gibt eine Kurzanalyse der Datei als HTML formatiert zurück.
+			</description>
+			<result type="s">Analyseergebnis als HTML-String</result>
+		</command>
+		<command name="GetInfoFullHTML">
+			<description>
+				Gibt eine Komplettanalyse der Datei als HTML formatiert zurück.
+			</description>
+			<result type="s">Analyseergebnis als HTML-String</result>
+		</command>
+		<command name="GetFileSize">
+			<description>
+				Gibt die Dateigröße in Bytes zurück.
+			</description>
+			<result type="i">Dateigröße</result>
+		</command>
+		<command name="MediaInfoA_Get">
+			<description>
+				Direktzugriff auf die entsprechende MediaInfo-Funktion.
+				@linebreak
+				Die Parameter können der MediaInfo-Anleitung entnommen werden.
+			</description>
+			<arg index="1" name="StreamKind" type="i"></arg>
+			<arg index="2" name="StreamNumber" type="i"></arg>
+			<arg index="3" name="Parameter" type="s"></arg>
+			<arg index="4" name="InfoKind" type="i"></arg>
+			<arg index="5" name="SearchKind" type="i"></arg>
+			<result type="s"></result>
+		</command>
+		<command name="MediaInfoA_GetI">
+			<description>
+				Direktzugriff auf die entsprechende MediaInfo-Funktion.
+				@linebreak
+				Die Parameter können der MediaInfo-Anleitung entnommen werden.
+			</description>
+			<arg index="1" name="StreamKind" type="i"></arg>
+			<arg index="2" name="StreamNumber" type="i"></arg>
+			<arg index="3" name="Parameter" type="i"></arg>
+			<arg index="4" name="InfoKind" type="i"></arg>
+			<result type="s"></result>
+		</command>
+		<command name="MediaInfoA_Inform">
+			<description>
+				Direktzugriff auf die entsprechende MediaInfo-Funktion.
+				@linebreak
+				Die Parameter können der MediaInfo-Anleitung entnommen werden.
+			</description>
+			<arg index="1" name="Reserved" type="i"></arg>
+			<result type="s"></result>
+		</command>
+		<command name="MediaInfoA_Option">
+			<description>
+				Direktzugriff auf die entsprechende MediaInfo-Funktion.
+				@linebreak
+				Die Parameter können der MediaInfo-Anleitung entnommen werden.
+			</description>
+			<arg index="1" name="Option" type="s"></arg>
+			<arg index="2" name="Value" type="s"></arg>
+			<result type="s"></result>
+		</command>
+	</class>
+	<constant name="Stream_General" />
+	<constant name="Stream_Video" />
+	<constant name="Stream_Audio" />
+	<constant name="Stream_Text" />
+	<constant name="Stream_Chapters" />
+	<constant name="Stream_Image" />
+	<constant name="Stream_Menu" />
+	<constant name="Stream_Max" />
+	<constant name="Info_Name" />
+	<constant name="Info_Text" />
+	<constant name="Info_Measure" />
+	<constant name="Info_Options" />
+	<constant name="Info_NameText" />
+	<constant name="Info_MeasureText" />
+	<constant name="Info_Info" />
+	<constant name="Info_HowTo" />
+	<constant name="Info_Max" />
+	<constant name="Option_ShowInInform" />
+	<constant name="Option_Reserved" />
+	<constant name="Option_ShowInSupported" />
+	<constant name="Option_TypeOfValue" />
+	<constant name="Option_Max" />	
+</module>

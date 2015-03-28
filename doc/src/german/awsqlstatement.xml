@@ -1,0 +1,94 @@
+<module name="AWSqlStatement">
+	<version>Version 0.4</version>
+	<description>
+		Ein SQLStatement ist besonders nützlich für viele inserts/updates mit teilweise veränderlichen Daten. @linebreak
+		Der übergebene SQL-String enthält dabei für jedes Datenelement einen Platzhalter @code?@endcode.
+		@linebreak@linebreak
+		Um dieses Modul zu benutzen, kann in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWSqlStatement, AWPBTools_Settings) definiert werden, das Modul wird in jedem Fall eingebunden,
+		wenn das Modul @refmodule(AWSQLiteDB) benutzt wird.
+	</description>
+	<command name="AllocSQLStatement">
+		<description>
+			Initialisiert ein SQLStatement-Objekt, das für den Zugriff auf eine Datenbank dient. @linebreak
+			Alternativ kann ein Objekt auch mit der PrepareStatement()-Funktion der @reflibrary(awsqlitedb)-Bibliothek erzeugt werden. @linebreak
+			Das Objekt muss nach der Benutzung mit der Member-Funktion @refmember(Destroy,SQLStatement) freigegeben werden.
+		</description>
+		<result pointer="yes" type="SQLStatement">Ein Zeiger auf das initialisierte SQLiteDB-Objekt.</result>
+	</command>
+	<class name="SQLStatement">
+		<command name="Destroy">
+			<description>
+				Gibt die von dem SQLStatement-Objekt belegten Ressourcen frei und zerstört das Objekt.
+			</description>
+		</command>
+		<command name="SetSQL">
+			<description>
+				Ändert den SQLString eines SQLStatements @linebreak
+				Der übergebene SQL-String enthält dabei für jedes Datenelement einen Platzhalter @code?@endcode.@linebreak
+				Noch gespeicherte Daten (@codeBind...@endcode) werden gelöscht.
+			</description>
+			<arg index="1" name="sqlquery" type="s">String, der das SQLStatement Query enthält</arg>
+		</command>
+		<command name="BindQuad">
+			<description>
+				Weist dem durch @codeindex@endcode bezeichneten Platzhalter @code?@endcode den Quad-Wert (64 Bit) @codevalue@endcode zu.
+			</description>
+			<arg index="1" name="index" type="i">Index des zu nutzenden Platzhalters, erster Index ist 0</arg>
+			<arg index="2" name="value" type="q">Wert der an Stelle des Indizes eingetragen wird</arg>
+		</command>
+		<command name="BindLong">
+			<description>
+				Weist dem durch @codeindex@endcode bezeichneten Platzhalter @code?@endcode den Long-Wert (32 Bit) @codevalue@endcode zu.
+			</description>
+			<arg index="1" name="index" type="i">Index des zu nutzenden Platzhalters, erster Index ist 0</arg>
+			<arg index="2" name="value" type="l">Wert der an Stelle des Indizes eingetragen wird</arg>
+		</command>
+		<command name="BindFloat">
+			<description>
+				Weist dem durch @codeindex@endcode bezeichneten Platzhalter @code?@endcode den Float-Wert @codevalue@endcode zu.
+			</description>
+			<arg index="1" name="index" type="i">Index des zu nutzenden Platzhalters, erster Index ist 0</arg>
+			<arg index="2" name="value" type="f">Wert der an Stelle des Indizes eingetragen wird</arg>
+		</command>
+		<command name="BindDouble">
+			<description>
+				Weist dem durch @codeindex@endcode bezeichneten Platzhalter @code?@endcode den Double-Wert @codevalue@endcode zu.
+			</description>
+			<arg index="1" name="index" type="i">Index des zu nutzenden Platzhalters, erster Index ist 0</arg>
+			<arg index="2" name="value" type="d">Wert der an Stelle des Indizes eingetragen wird</arg>
+		</command>
+		<command name="BindString">
+			<description>
+				Weist dem durch @codeindex@endcode bezeichneten Platzhalter @code?@endcode den String @codevalue@endcode zu.@linebreak
+				Ggf. nötige Anpassungen wie Sonderzeichen zu maskieren werden automatisch vorgenommen.
+			</description>
+			<arg index="1" name="index" type="i">Index des zu nutzenden Platzhalters, erster Index ist 0</arg>
+			<arg index="2" name="value" type="s">Wert der an Stelle des Indizes eingetragen wird</arg>
+		</command>
+		<command name="BindBLOB">
+			<description>
+				Weist dem durch @codeindex@endcode bezeichneten Platzhalter @code?@endcode den String @codevalue@endcode zu.@linebreak
+				Ggf. nötige Anpassungen wie Sonderzeichen zu maskieren werden automatisch vorgenommen.
+			</description>
+			<arg index="1" name="index" type="i">Index des zu nutzenden Platzhalters, erster Index ist 0</arg>
+			<arg index="2" name="*value">Zeiger auf das Binärobjekt das an Stelle des Indizes eingetragen wird</arg>
+			<arg index="3" name="length" type="i">Größe des binären Blocks in Bytes</arg>
+		</command>
+		<command name="GetSQL">
+			<description>
+				Der SQL-String wird zusammengesetzt und als String zurückgegeben. Dieser kann direct als Input für die Query- und Update-Funktionen der aswsqlitedb Library genutzt werden. @linebreak
+				Wird ein Parameter mit @func(Bind...) geändert, muss GetSQL erneut aufgerufen werden. @linebreak
+				Platzhalter ohne Zuweisung werden als @codeNULL@endcode in den SQL-String eingefügt.
+			</description>
+			<result type="s">SQL-Command Line</result>
+		</command>
+		<command name="Reset">
+			<description>
+				Löscht alle Bindungen. Der übergebene SQL-String mit den Platzhaltern wird nicht gelöscht.@linebreak
+				Nützlich, wenn für neuen Aufruf nicht alle Platzhalter eine Zuweisung bekommen.
+			</description>
+			<result type="s">SQL-Command Line</result>
+		</command>
+	</class>
+</module>

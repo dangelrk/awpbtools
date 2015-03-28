@@ -1,0 +1,75 @@
+;{   mediainfo_demo.pb
+;    Version 0.2 [2014/11/25]
+;    Copyright (C) 2011-14 Ronny Krueger
+;
+;    This file is part of AWPB-Tools.
+;
+;    AWPB-Tools is free software: you can redistribute it and/or modify
+;    it under the terms of the GNU Lesser General Public License as published by
+;    the Free Software Foundation, either version 3 of the License, or
+;    (at your option) any later version.
+;
+;    AWPB-Tools is distributed in the hope that it will be useful,
+;    but WITHOUT ANY WARRANTY; without even the implied warranty of
+;    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;    GNU Lesser General Public License for more details.
+;
+;    You should have received a copy of the GNU Lesser General Public License
+;    along with AWPB-Tools.  If not, see <http://www.gnu.org/licenses/>.
+;}
+
+EnableExplicit
+
+DeclareModule AWPBTools_Settings
+  #Use_AWMediaInfo = 1
+EndDeclareModule
+XIncludeFile "../include/awpbtools/awpbtools.pbi"
+
+OpenConsole()
+
+PrintN("AWPB-Tools MediaInfoLib-Demo")
+PrintN("")
+
+Define *mi.AWMediaInfo::MediaInfo, filename.s
+
+Print("Opening libmediainfo.so / mediainfo.dll ... ")
+If AWMediaInfo::InitLibrary("E:\Dev\EMPIS\src\AWPBTools\examples")
+	PrintN("success")
+
+	Print("Allocating MediaInfo-Object ... ")
+	*mi = AWMediaInfo::AllocMediaInfo()
+	If *mi
+		PrintN("success")
+		PrintN("Dateiname (mit absoluten oder relativen Pfad) eingeben: ")
+		filename = OpenFileRequester("MediaInfo select file", "", "All files (*.*)|*.*", 0)
+	  Print("Opening " + filename + " ... ")
+	  If *mi\Open(filename)
+	  	PrintN("success")
+	  	PrintN("FileSize: " + Str(*mi\GetFileSize()))	  	
+	  	PrintN("Plain info: " +Chr(10)+ *mi\GetInfoBasePlain())
+	  	
+	  	PrintN("Press return to continue")
+			Input()
+			
+			PrintN("XML info: " +Chr(10)+ *mi\GetInfoBaseXML())
+	  	
+	  	PrintN("Press return to continue")
+			Input()
+			
+	  	PrintN("HTML info: " +Chr(10)+ *mi\GetInfoBaseHTML())
+	  	
+	  Else
+	  	PrintN("failed")
+		EndIf
+	  *mi\Destroy()
+	Else
+	  PrintN("failed")
+	EndIf
+Else
+	PrintN("failed")
+EndIf
+
+PrintN("Press return to exit")
+Input()
+
+

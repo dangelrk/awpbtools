@@ -1,0 +1,34 @@
+<module name="AWRegExSup">
+	<version>Version 0.3</version>
+	<description>
+		Diese Bibliothek bietet verschiedene Funktionen, die reguläre Ausdrücke einsetzen.
+	</description>
+	<command name="CreateMailAdrList">
+		<description>
+			Ermittelt alle eMail-Adressen in einem übergebenen String, und gibt diese formatiert zurück.
+			Doppelte Adressen werden dabei ignoriert.
+		</description>
+		<arg index="1" name="adr" type="s">Text mit eMail-Adressen</arg>
+		<arg index="2" name="separator" type="s" default=":">Trennzeichen, mit dem die Adressen getrennt werden sollen</arg>
+		<arg index="3" name="brackets" type="i" default="AWRegExSup::#NO_BACKETS">Klammerntyp bzw Quotestyp, in dem die eMail-Adressen eingeschlossen weren. Zur Wahl stehen:@linebreak
+		  @indent
+			@const(AWRegExSup::#NO_BRACKETS) @linebreak
+			@const(AWRegExSup::#ANGLE_BRACKETS) - @lt@gt@linebreak
+			@const(AWRegExSup::#ROUND_BRACKETS) - ()@linebreak
+			@const(AWRegExSup::#SQUARE_BRACKETS) - []@linebreak
+			@const(AWRegExSup::#CURLY_BRACKETS) - {}@linebreak
+			@const(AWRegExSup::#SINGLE_QUOTES) - ''@linebreak
+			@const(AWRegExSup::#DOUBLE_QUOTES) - ""
+		  @endindent
+		</arg>
+		<result type="s">Liste der extrahierten eMail-Adressen, getrennt mit dem Separator und eingeschlossen in die Brackets</result>
+	</command>
+	<constant name="NO_BRACKETS" />
+	<constant name="ANGLE_BRACKETS" />
+	<constant name="ROUND_BRACKETS" />
+	<constant name="SQUARE_BRACKETS" />
+	<constant name="CURLY_BRACKETS" />
+	<constant name="SINGLE_QUOTES" />
+	<constant name="DOUBLE_QUOTES" />
+</module>
+	

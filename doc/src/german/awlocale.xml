@@ -1,0 +1,55 @@
+<module name="AWLocale">
+	<version>Version 0.3</version>
+	<description>
+		Das awlocale-Include enthält Funktionen, um der Anwendung mehrere Sprachen hinzuzufügen. Es kann immer nur eine Sprache geöffnet sein,
+		diese kann jedoch während des Programmablaufes problemlos ausgetauscht werden.
+		@linebreak@linebreak
+		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWLocale, AWPBTools_Settings) definiert werden.
+	</description>
+	<command name="LoadCatalog">
+		<description>
+			Lädt eine Sprachdatei. Abhängig vom Format der Datei muss der format-Parameter gesetzt sein, da das laden sonst fehlschlägt oder merkwürdige Ergebnisse liefert.
+		</description>
+		<arg index="1" name="filename" type="s">Name der Katalogdatei</arg>
+		<arg index="2" name="format" type="i" default="#PB_Ascii">Format der Katalogdatei @const(#PB_Ascii) / @const(#PB_Unicode) / @const(#PB_UTF8)</arg>
+		<result type="i">bei Erfolg @const(#True) sonst @const(#False)</result>
+	</command>
+	<command name="AppendCatalog">
+		<description>
+			Lädt eine Sprachdatei und hängt sie an die aktuellen Daten an. Dadurch kann die Sprache aus mehreren Dateien bestehen. Abhängig vom Format der Datei muss der format-Parameter gesetzt sein, da das laden sonst fehlschlägt oder merkwürdige Ergebnisse liefert.
+		</description>
+		<arg index="1" name="filename" type="s">Name der Katalogdatei</arg>
+		<arg index="2" name="format" type="i" default="#PB_Ascii">Format der Katalogdatei @const(#PB_Ascii) / @const(#PB_Unicode) / @const(#PB_UTF8)</arg>
+		<result type="i">bei Erfolg @const(#True) sonst @const(#False)</result>
+	</command>
+	<command name="Text">
+		<description>
+			Gibt einen Katalogeintrag zurück. Existiert dieser nicht (z.b. keine Datei geladen), wird @code deftext @endcode zurückgegeben.
+		</description>
+		<arg index="1" name="key" type="s">Schlüssel des Spracheintrags</arg>
+		<arg index="2" name="deftext" type="s">Vorgabe, wenn kein Eintrag existiert</arg>
+		<result type="i">bei Erfolg @const(#True) sonst @const(#False)</result>
+	</command>
+	<command name="ReplaceText">
+		<description>
+			Ersetzt einen Katalogeintrag bzw fügt ihn bei Nichtexistenz hinzu.
+		</description>
+		<arg index="1" name="key" type="s">Schlüssel des Spracheintrags</arg>
+		<arg index="2" name="text" type="s">der neue Spracheintrag</arg>
+		<result type="i">bei Erfolg @const(#True) sonst @const(#False)</result>
+	</command>
+	<command name="ClearCatalog">
+		<description>
+			Löscht alle Katalogeinträge.
+		</description>
+	</command>
+	<command name="CatchCatalog">
+		<description>
+			Erzeugt den Sprachkatalog aus einem String oder einer inkludierten Textdatei; auf diese Art kann ein (oder mehrere) Sprachkatalog(e) auch 
+			in das Programm integriert werden. Der Aufbau bleibt dabei aber identisch zur Dateiversion.
+		</description>
+		<arg index="1" name="text" type="s">String, der den kompletten Sprach-Katalog enthält</arg>
+		<result type="i">bei Erfolg @const(#True) sonst @const(#False)</result>
+	</command>
+</module>

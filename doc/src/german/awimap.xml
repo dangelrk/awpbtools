@@ -1,0 +1,499 @@
+<module name="AWImap">
+	<globalos>Windows</globalos>
+	<globalos>Linux</globalos>
+	<version>Version 0.1</version>
+	<description>
+		Das AWImap-Modul enthält Funktionen, um auf einen IMAP-Server zuzugreifen, ein Parse für die 
+		Serverantworten ist nicht enthalten.@linebreak
+		Soll die OpenSSL-Unterstützung aktiviert werden, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Enable_AWOpenSSL, AWPBTools_Settings) definiert werden.
+		@linebreak@linebreak
+		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWImap, AWPBTools_Settings) definiert werden.
+	</description>
+	<command name="AllocIMAPClient">
+		<description>
+			Initialisiert ein IMAPClient-Objekt, das den IMAP Clienten darstellt und die Funktionen zum Zugriff
+			auf einen IMAP-Server zur Verfügung stellt.
+			Das Objekt muss nach der Benutzung mit der Member-Funktion @refmember(Destroy,IMAPClient) freigegeben werden.
+		</description>
+		<result type="AWImap::IMAPClient" pointer="yes">Ein Zeiger auf das initialisierte IMAPClient-Objekt.</result>
+	</command>
+	<command name="OpenSSLAvailable">
+		<description>
+			Gibt @const(#True) zurück, falls OpenSSL zur Verfügung steht, ansonsten @const(#False).
+		</description>
+		<result type="i">OpenSSL Verfügbarkeit</result>
+	</command>
+	<class name="IMAPClient">
+		<command name="Destroy">
+			<description>
+				Gibt die von dem IMAPClientobjekt belegten Ressourcen frei und zerstört das Objekt.
+			</description>
+		</command>
+		<command name="Connect">
+			<description>
+				Stellt eine Verbindung mit dem IMAP-Server her. Vorher müssen die Verbindungsdaten gesetzt werden. 
+				Siehe hierzu @refmember(SetHost), @refmember(SetLogin) und @refmember(SetTimeOut).
+			</description>
+			<arg index="1" name="flags" type="i" default="AWPop3::#CONN_DEFAULT">
+				Verbindungseinstellungen, folgende Werte sind mit @code|@endcode verknüpft nutzbar: @linebreak
+				@indent
+				@const(#CONN_AUTO) @linebreak
+				@const(#SSL_NONE) - kein SSL nutzen @linebreak
+				@const(#SSL_TRY) - SSL per STARTTLS versuchen @linebreak
+				@const(#SSL_FORCE) - SSL per STARTTLS erzwingen @linebreak
+				@const(#SSL_FULL) - komplette SSL-Verschlüsselung der Verbindung erzwingen @linebreak
+				@const(#CONN_DEFAULT) - SSL per STARTTLS wird versucht, aber nicht erzwungen (Standard)@linebreak
+				@endindent
+			</arg>
+			<result type="i">
+				@indent
+				@const(#ERR_NONE) - kein Fehler @linebreak
+				@const(#ERR_FAIL) - allgemeiner Fehler @linebreak
+				@const(#ERR_LOGIN) - Fehler beim Login @linebreak
+				@endindent
+			</result>
+		</command>
+		<command name="DisConnect">
+			<description>
+				Trennt die Verbindung vom IMAP-Server.
+			</description>
+		</command>
+		<command name="SetHost">
+			<description>
+				Setzt die Serveradresse und den Port.
+			</description>
+			<arg index="1" name="Host" type="s">Hostname der Servers</arg>
+			<arg index="2" name="Port" type="i">Port des Servers</arg>
+		</command>
+		<command name="SetLogin">
+			<description>
+				Setzt die Logindaten.
+			</description>
+			<arg index="1" name="User" type="s">Benutzername</arg>
+			<arg index="2" name="Pass" type="s">Passwort</arg>
+		</command>
+		<command name="SetProxyHost">
+			<description>
+				Setzt die Serveradresse, den Port und den Typ des Proxyservers.
+			</description>
+			<arg index="1" name="Type" type="i">Art des Proxys, entweder @refconstant(PROXY_SOCKS4, AWNetwork) oder @refconstant(PROXY_SOCKS5, AWNetwork)</arg>
+			<arg index="2" name="Host" type="s">Hostname der Servers</arg>
+			<arg index="3" name="Port" type="i">Port des Servers</arg>
+		</command>
+		<command name="SetProxyLogin">
+			<description>
+				Setzt die Logindaten des Proxyservers.
+			</description>
+			<arg index="1" name="User" type="s">Benutzername</arg>
+			<arg index="2" name="Pass" type="s">Passwort</arg>
+		</command>
+		<command name="SetTimeOut">
+			<description>
+				Setzt die Timeout-Zeit in Millisekunden, die der Client auf Antworten wartet.
+			</description>
+			<arg index="1" name="Timeout" type="i" default="15000">Zeit in Millisekunden</arg>
+		</command>
+		<command name="SetSSLMethod">
+			<description>
+				Setzt die für die SSL-Verbindung zu nutzende Methode.@linebreak
+				Diese Funktion steht nur zur Verfügung, wenn OpenSSL aktivert wurde.
+			</description>
+			<arg index="1" name="sslmethod" type="i">
+				SSL-Methode, die genutzt werden soll. Mögliche Werte sind: @linebreak
+				@indent
+				@const(AWNetwork::#SSL_METHOD_NONE) - kein SSL (Standard) @linebreak
+				@const(AWNetwork::#SSL_METHOD_V2) - SSL V2 @linebreak
+				@const(AWNetwork::#SSL_METHOD_V3) - SSL V3 @linebreak
+				@const(AWNetwork::#SSL_METHOD_V23) - SSL V2 / V3 und TLS V1.0 Unterstützung (Standard, wenn OpenSSL aktiviert wurde)@linebreak
+				@const(AWNetwork::#SSL_METHOD_TLSV1) - TLS V1.0 @linebreak
+				@const(AWNetwork::#SSL_METHOD_TLSV1_1) - TLS V1.1 @linebreak
+				@const(AWNetwork::#SSL_METHOD_TLSV1_2) - TLS V1.2 @linebreak
+				@endindent
+				@linebreak
+			</arg>
+		</command>
+		<command name="GetLastError">
+			<description>
+				Gibt den letzten Fehler als String zurück.
+			</description>
+			<result type="s">String, der die letzte Fehler enthält</result>
+		</command>
+		<command name="ClearLastError">
+			<description>
+				Löscht die letzten Fehlerinformationen.
+			</description>
+		</command>
+		<command name="GetLog">
+			<description>
+				Gibt die mitgeloggten Daten als String zurück.
+			</description>
+			<result type="s">Log-Daten</result>
+		</command>
+		<command name="ClearLog">
+			<description>
+				Löscht die geloggten Daten.
+			</description>
+		</command>
+		<command name="EnableLog">
+			<description>
+				Aktiviert/Deaktiviert das Logging.
+			</description>
+			<arg index="1" name="enabled" type="i">@const(#True) zum aktivieren, @const(#False) zum deaktivieren</arg>
+		</command>
+		<command name="GetReceivedString">
+			<description>
+				Gibt die empfangenen Daten seit dem letzten Befehl als String zurück.
+			</description>
+			<result type="s">empfangene Daten</result>
+		</command>
+		<command name="NOOP">
+			<description>
+				Sendet den NOOP-Befehl an den IMAP-Server.
+			</description>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="LIST">
+			<description>
+				Sendet den LIST-Befehl an den IMAP-Server.
+			</description>
+			<arg index="1" name="reference" type="s">Referenzpfad</arg>
+			<arg index="2" name="mailbox" type="s" default="*">Mailboxname</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="LSUB">
+			<description>
+				Sendet den LSUB-Befehl an den IMAP-Server.
+			</description>
+			<arg index="1" name="reference" type="s">Referenzpfad</arg>
+			<arg index="2" name="mailbox" type="s" default="*">Mailboxname</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="CREATE">
+			<description>
+				Sendet den CREATE-Befehl an den IMAP-Server.
+			</description>
+			<arg index="1" name="mailbox" type="s">Mailboxname</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="DELETE">
+			<description>
+				Sendet den DELETE-Befehl an den IMAP-Server.
+			</description>
+			<arg index="1" name="mailbox" type="s">Mailboxname</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="RENAME">
+			<description>
+				Sendet den RENAME-Befehl an den IMAP-Server.
+			</description>
+			<arg index="1" name="mailbox_old" type="s">alter Mailboxname</arg>
+			<arg index="2" name="mailbox_new" type="s">neuer Mailboxname</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="SUBSCRIBE">
+			<description>
+				Sendet den SUBSCRIBE-Befehl an den IMAP-Server.
+			</description>
+			<arg index="1" name="mailbox" type="s">Mailboxname</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="UNSUBSCRIBE">
+			<description>
+				Sendet den UNSUBSCRIBE-Befehl an den IMAP-Server.
+			</description>
+			<arg index="1" name="mailbox" type="s">Mailboxname</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="SELECT">
+			<description>
+				Sendet den SELECT-Befehl an den IMAP-Server.
+			</description>
+			<arg index="1" name="mailbox" type="s">Mailboxname</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="EXAMINE">
+			<description>
+				Sendet den EXAMINE-Befehl an den IMAP-Server.
+			</description>
+			<arg index="1" name="mailbox" type="s">Mailboxname</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="CLOSE">
+			<description>
+				Sendet den CLOSE-Befehl an den IMAP-Server.
+			</description>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="EXPUNGE">
+			<description>
+				Sendet den EXPUNGE-Befehl an den IMAP-Server.
+			</description>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="CHECK">
+			<description>
+				Sendet den CHECK-Befehl an den IMAP-Server.
+			</description>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="STATUS">
+			<description>
+				Sendet den STATUS-Befehl an den IMAP-Server.
+			</description>
+			<arg index="1" name="mailbox" type="s">Mailboxname</arg>
+			<arg index="2" name="req" type="i">
+				Anfragen-Flags, eines oder mehrere durch | verknüpfte aus folgender Liste: 
+				@refconstant(REQ_MESSAGES) @refconstant(REQ_RECENT) @refconstant(REQ_UIDNEXT) @refconstant(REQ_UIDVALIDITY) @refconstant(REQ_UNSEEN).
+			</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="APPEND">
+			<description>
+				Sendet den APPEND-Befehl an den IMAP-Server.
+			</description>
+			<arg index="1" name="mailbox" type="s">Mailboxname</arg>
+			<arg index="2" name="message" type="s">Nachricht</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="STORE">
+			<description>
+				Sendet den STORE-Befehl an den IMAP-Server.
+			</description>
+			<arg index="1" name="sequence" type="s">Sequenz</arg>
+			<arg index="2" name="operation" type="s">Operation</arg>
+			<arg index="3" name="value" type="s">Wert</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="FETCH">
+			<description>
+				Sendet den FETCH-Befehl an den IMAP-Server.@linebreak
+				Ruft damit die betroffene Nachricht ab.
+			</description>
+			<arg index="1" name="index" type="i">Index</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="FETCH_Range">
+			<description>
+				Sendet den FETCH-Befehl an den IMAP-Server.@linebreak
+				Ruft damit die betroffenen Nachrichten ab.
+			</description>
+			<arg index="1" name="index_from" type="i">Start-Index</arg>
+			<arg index="2" name="index_to" type="i">End-Index</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="FETCH_Header">
+			<description>
+				Sendet den FETCH-Befehl an den IMAP-Server.@linebreak
+				Ruft damit den betroffenen Nachrichtheader ab.
+			</description>
+			<arg index="1" name="index" type="i">Index</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="FETCH_Header_Range">
+			<description>
+				Sendet den FETCH-Befehl an den IMAP-Server.@linebreak
+				Ruft damit die betroffenen Nachrichtenheader ab.
+			</description>
+			<arg index="1" name="index_from" type="i">Start-Index</arg>
+			<arg index="2" name="index_to" type="i">End-Index</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="FETCH_Flags">
+			<description>
+				Sendet den FETCH-Befehl an den IMAP-Server.@linebreak
+				Ruft damit die Flags der betroffenen Nachricht ab.
+			</description>
+			<arg index="1" name="index" type="i">Index</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="FETCH_Flags_Range">
+			<description>
+				Sendet den FETCH-Befehl an den IMAP-Server.@linebreak
+				Ruft damit die Flags der betroffenen Nachrichten ab.
+			</description>
+			<arg index="1" name="index_from" type="i">Start-Index</arg>
+			<arg index="2" name="index_to" type="i">End-Index</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="FETCH_Size">
+			<description>
+				Sendet den FETCH-Befehl an den IMAP-Server.@linebreak
+				Ruft damit die Größe der betroffenen Nachricht ab.
+			</description>
+			<arg index="1" name="index" type="i">Index</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="FETCH_Size_Range">
+			<description>
+				Sendet den FETCH-Befehl an den IMAP-Server.@linebreak
+				Ruft damit die Größen der betroffenen Nachrichten ab.
+			</description>
+			<arg index="1" name="index_from" type="i">Start-Index</arg>
+			<arg index="2" name="index_to" type="i">End-Index</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="FETCH_UID">
+			<description>
+				Sendet den FETCH-Befehl an den IMAP-Server.@linebreak
+				Ruft damit die UID der betroffenen Nachricht ab.
+			</description>
+			<arg index="1" name="index" type="i">Index</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="FETCH_UID_Range">
+			<description>
+				Sendet den FETCH-Befehl an den IMAP-Server.@linebreak
+				Ruft damit die UIDs der betroffenen Nachrichten ab.
+			</description>
+			<arg index="1" name="index_from" type="i">Start-Index</arg>
+			<arg index="2" name="index_to" type="i">End-Index</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="COPY">
+			<description>
+				Sendet den COPY-Befehl an den IMAP-Server.@linebreak
+				Kopiert die betroffenen Nachricht in die angegebene Mailbox.
+			</description>
+			<arg index="1" name="index" type="i">Index</arg>
+			<arg index="2" name="mailbox" type="s">Mailbox</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="COPY_Range">
+			<description>
+				Sendet den COPY-Befehl an den IMAP-Server.@linebreak
+				Kopiert die betroffenen Nachrichten in die angegebene Mailbox.
+			</description>
+			<arg index="1" name="index_from" type="i">Start-Index</arg>
+			<arg index="2" name="index_to" type="i">End-Index</arg>
+			<arg index="3" name="mailbox" type="s">Mailbox</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="SEARCH">
+			<description>
+				Sendet den SEARCH-Befehl an den IMAP-Server.
+			</description>
+			<arg index="1" name="criteria" type="s">Suchkriterien</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="SetFlags">
+			<description>
+				Setzt die Flags für die angegebene Nachricht.
+			</description>
+			<arg index="1" name="index" type="i">Index</arg>
+			<arg index="2" name="flags" type="i">Flags @const(#FLAG_...)</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="SetFlags_Range">
+			<description>
+				Setzt die Flags für die angegebene Nachrichten.
+			</description>
+			<arg index="1" name="index_from" type="i">Start-Index</arg>
+			<arg index="2" name="index_to" type="i">End-Index</arg>
+			<arg index="3" name="flags" type="i">Flags @const(#FLAG_...)</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="AddFlags">
+			<description>
+				Fügt Flags für die angegebene Nachricht hinzu.
+			</description>
+			<arg index="1" name="index" type="i">Index</arg>
+			<arg index="2" name="flags" type="i">Flags @const(#FLAG_...)</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="AddFlags_Range">
+			<description>
+				Fügt Flags für die angegebene Nachrichten hinzu.
+			</description>
+			<arg index="1" name="index_from" type="i">Start-Index</arg>
+			<arg index="2" name="index_to" type="i">End-Index</arg>
+			<arg index="3" name="flags" type="i">Flags @const(#FLAG_...)</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="DelFlags">
+			<description>
+				Löscht Flags für die angegebene Nachricht.
+			</description>
+			<arg index="1" name="index" type="i">Index</arg>
+			<arg index="2" name="flags" type="i">Flags @const(#FLAG_...)</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="DelFlags_Range">
+			<description>
+				Löscht Flags für die angegebene Nachrichten.
+			</description>
+			<arg index="1" name="index_from" type="i">Start-Index</arg>
+			<arg index="2" name="index_to" type="i">End-Index</arg>
+			<arg index="3" name="flags" type="i">Flags @const(#FLAG_...)</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="DeleteMessage">
+			<description>
+				Löscht die angegebene Nachricht.
+			</description>
+			<arg index="1" name="index" type="i">Index</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="DeleteMessage_Range">
+			<description>
+				Löscht die angegebene Nachrichten.
+			</description>
+			<arg index="1" name="index_from" type="i">Start-Index</arg>
+			<arg index="2" name="index_to" type="i">End-Index</arg>
+			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>			
+		</command>
+		<command name="GetSELECTResult">
+			<description>
+				Gibt nach einem Aufruf von @refmember(SELECT) einen Zeiger auf die Ergebnisstruktur @refstruct(sResSELECT) zurück.
+			</description>
+			<result pointer="yes" type="AWImap::sResSELECT">Zeiger auf Ergebis</result>
+		</command>
+		<command name="GetEXAMINEResult">
+			<description>
+				Gibt nach einem Aufruf von @refmember(EXAMINE) einen Zeiger auf die Ergebnisstruktur @refstruct(sResSELECT) zurück.
+			</description>
+			<result pointer="yes" type="AWImap::sResSELECT">Zeiger auf Ergebis</result>
+		</command>
+	</class>
+	<structure name="sResSELECT">
+		<description>
+			Enthält nach dem Aufruf von @refmember(SELECT,AWImap) bzw @refmember(EXAMINE,AWImap) das geparste Ergebnis.@linebreak
+			Der Zeiger auf diese Daten wird mittels @refmember(GetSELECTResult,AWImap), bzw @refmember(GetEXAMINEResult,AWImap) angefordert.@linebreak
+			Die Angaben beziehen sich auf die gewählte Mailbox.
+		</description>		
+		<element offset="0" name="exists" type="l">Gesamtanzahl der Nachrichten</element>
+		<element offset="4" name="recent" type="l">Anzahl der Nachrichten, bei denen das \Recent-Flag gesetzt ist</element>
+		<element offset="8" name="permanentflags" type="l">permanent änderbare Flags</element>
+		<element offset="12" name="flags" type="l">definierte Flags</element>
+		<element offset="16" name="uidvalidity" type="q">der UID Validity-Wert</element>
+		<element offset="24" name="uidnext" type="q">nächster UID</element>
+		<element offset="32" name="unseen" type="q">Sequenznummer der ersten ungelesenen Nachricht</element>
+		<element offset="40" name="writable" type="b">@const(#True) wenn die Mailbox schreibbar ist, sonst @const(#False)</element>
+	</structure>
+	<constant name="CONN_AUTO" />
+	<constant name="SSL_NONE" />
+	<constant name="SSL_TRY" />
+	<constant name="SSL_FORCE" />
+	<constant name="SSL_FULL" />
+	<constant name="CONN_DEFAULT" />
+	<constant name="ERR_NONE" />
+	<constant name="ERR_FAIL" />
+	<constant name="ERR_LOGIN" />
+	<constant name="ERR_USER" />
+	<constant name="ERR_PASS" />
+	<constant name="ERR_TIMEOUT" />
+	<constant name="FLAG_NONE" />
+	<constant name="FLAG_SEEN" />
+	<constant name="FLAG_ANSWERED" />
+	<constant name="FLAG_FLAGGED" />
+	<constant name="FLAG_DELETED" />
+	<constant name="FLAG_DRAFT" />
+	<constant name="FLAG_RECENT" />
+	<constant name="REQ_MESSAGES" />
+	<constant name="REQ_RECENT" />
+	<constant name="REQ_UIDNEXT" />
+	<constant name="REQ_UIDVALIDITY" />
+	<constant name="REQ_UNSEEN" />
+	
+</module>

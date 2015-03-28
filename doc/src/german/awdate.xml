@@ -1,0 +1,24 @@
+<module name="AWDate">
+	<version>Version 0.3</version>
+	<description>
+		Das AWDate-Modul enthält Funktionen, um ein Datum in das RFC2822-Format umzuwandeln bzw andersrum.
+		@linebreak@linebreak
+		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWDate, AWPBTools_Settings) definiert werden.
+	</description>
+	<command name="DateToRFC2822">
+		<description>
+			Kovertiert das übergebene Datum/Zeit in einen RFC2822-konformen String.
+		</description>
+		<arg index="1" name="text" type="i">der zu konvertierende Datumswert im PureBasic-Datums-Format</arg>
+		<result type="s">das RFC-2822-kodierte Datum</result>
+	</command>
+	<command name="RFC2822ToDate">
+		<description>
+			Kovertiert das übergebene RFC2822-Datum/Zeit in das PureBasic-Format, welches mit den 
+			PureBasic-Datumsfunktionen weiterbearbeitet werden kann.
+		</description>
+		<arg index="1" name="text" type="s">das RFC-2822-kodierte Datum</arg>
+		<result type="i">PureBasic Datumswert</result>
+	</command>	
+</module>

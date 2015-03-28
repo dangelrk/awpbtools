@@ -1,0 +1,88 @@
+<module name="AWClamAV">
+	<globalos>Linux</globalos>
+	<version>Version 0.1</version>
+	<description>
+		Das AWClamAV-Modul enthält Funktionen, um einen Speicherbereich mit ClamAV auf Viren und ähnliches zu prüfen.
+		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWClamAV, AWPBTools_Settings) definiert werden.@linebreak @linebreak
+		Da die Windows-Version der Bibliothek leider einige Funktionen nicht zur Verfügung stellt, ist dieses Modul
+		nur unter Linux einsetzbar. @linebreak
+		Es wird mindestens Version 0.98 der libclamav benötigt.
+	</description>
+	<command name="InitLibrary">
+		<description>
+			Öffnet die libclamav.dll bzw libclamav.so und initialisiert den Zugriff. @linebreak
+			Die Bibliothek sollte wenn sie nicht mehr genutzt wird mit @refcommand(FreeLibrary) wieder geschlossen werden.
+		</description>
+		<arg index="1" name="altLibPath" type="s" default="">alternativer Pfad zur Bibliothek</arg>
+		<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+	</command>
+	<command name="FreeLibrary">
+		<description>
+			Schließt die Bibliothek und gibt die belegten Ressourcen frei.
+		</description>
+	</command>
+	<command name="InitEngine">
+		<description>
+			Lädt die Signaturdatenbanken und initialisiert die AV Engine.
+			@linebreak @indent
+			@refconstant(CL_DB_BYTECODE) @linebreak
+			@refconstant(CL_DB_PHISHING_URLS) @linebreak
+			@refconstant(CL_DB_PHISHING) @linebreak
+			@refconstant(CL_DB_STDOPT) (Default, umfasst alle drei Optionen)@linebreak
+			@endindent
+		</description>
+		<arg index="1" name="scanoptions" type="l" default="#CL_DB_STDOPT">Scanoptionen</arg>
+		<arg index="2" name="altDbPath" type="s" default="">alternativer Pfad zur Signaturdatenbank</arg>
+		<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+	</command>
+	<command name="FreeEngine">
+		<description>
+			Schließt die Engine und gibt die belegten Ressourcen frei.
+		</description>
+	</command>
+	<command name="ScanMemory">
+		<description>
+			Scant den angegebenen Speicherblock.@linebreak
+			Ist die Datei infiziert, kann mit der Funktion @refcommand(GetVirusName) der Name des Virus geholt werden.
+		</description>
+		<arg index="1" name="*buf">Zeiger auf den zu prüfenden Speicherblock</arg>
+		<arg index="2" name="bufsize" type="i">Größe des Speicherblocks in Bytes</arg>
+		<result type="i">@refconstant(ERR_CLEAN) wenn die Datei sauber ist, @refconstant(ERR_INFECTED) bei Infektion oder einen Fehlercode (@refconstant(#ERR_NOTINITIALIZED), @refconstant(#ERR_NODATA), @refconstant(#ERR_MEMORY))  </result>
+	</command>
+	<command name="GetVirusName">
+		<description>
+			Gibt den Namen des gefundenen Virus zurück.
+		</description>
+		<result type="s">Name des gefundenen Virus</result>
+	</command>
+	<command name="GetLastError">
+		<description>
+			Gibt den letzten Fehler als lesbaren Text zurück.
+		</description>
+		<result type="s">letzte Fehlermeldung</result>
+	</command>
+	<command name="GetSignatureCount">
+		<description>
+			Gibt die Anzahl der vorhandenen Signaturen zurück.
+		</description>
+		<result type="i">Signaturanzahl</result>
+	</command>
+
+	<constant name="ERR_NONE" />
+	<constant name="ERR_INITDB" />
+	<constant name="ERR_LOADSIG" />
+	<constant name="ERR_INITENGINE" />
+	<constant name="ERR_INITCLAMAV" />
+	<constant name="ERR_NOTINITIALIZED" />
+	<constant name="ERR_NODATA" />
+	<constant name="ERR_MEMORY" />
+	<constant name="ERR_INFECTED" />
+	<constant name="ERR_CLEAN" />
+	<constant name="ERR_FAIL" />
+	<constant name="CL_DB_PHISHING" />
+	<constant name="CL_DB_PHISHING_URLS" />
+	<constant name="CL_DB_BYTECODE" />
+	<constant name="CL_DB_STDOPT" />
+	
+</module>

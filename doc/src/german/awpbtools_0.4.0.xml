@@ -1,0 +1,80 @@
+<doc title="AWPB-Tools" lang="de">
+	<author>Ronny Krüger</author>
+	<license>LGPL V3</license>
+	<copyright>(c) 2010-14 Ronny Krüger</copyright>
+	<version>Version 0.4.0</version>
+	<description>
+		Bei den AWPB-Tools handelt es sich um eine Sammlung von Includes für PureBasic.
+	</description>
+	<catalog>
+		Macros = Makros
+		Syntax = Syntax
+		Description = Beschreibung
+		Result = Ergebnis
+		Parameters = Parameter
+		Parameter = Argument
+		History = Geschichte
+		deprecated = veraltet
+		Functions = Funktionen
+		Examples = Beispiele
+		References = Referenzen
+		all = alle
+		Elements = Elemente
+		Offset = Offset
+		Name = Name
+		Library = Bibliothek
+		Introduction = Einleitung
+		Index = Übersicht
+		Author = Autor
+		Licence = Lizenz
+		Copyright = Copyright
+		Libraries = Bibliotheken
+		Structures = Strukturen
+		Constants = Konstanten
+		Classes = Klassen
+		Commands = Befehle
+		Modules = Module
+		supportedsystems = Unterstützte Systeme
+		allbut = alle, außer
+		classoverview = Klassenübersicht
+		commandoverview = Befehlsübersicht
+		structureoverview = Strukturübersicht
+		constantoverview = Konstantenübersicht
+		libraryoverview = Bibliotheksübersicht
+		macrooverview = Makroübersicht
+		moduleoverview = Modulübersicht
+	</catalog>
+	<library name="awpbtools">
+		<globalos>Windows</globalos>
+		<globalos>Linux</globalos>
+		<version>Version 0.4.0</version>
+		<description>
+			Zur Nutzung der AWPBTools muss die Datei awpbtools.pbi inkludiert werden. Diese 
+			enthält das Modul @refmodule(AWPBTools_Settings), mittels dessen die benötigten Funktionalitäten
+			gewählt werden. Alle anderen nötigen includes werden automatisch eingebunden, sofern
+			daraus Funktionalitäten verwendet werden.
+		</description>
+		<import file="awpbtools.xml" />
+		<import file="awziparc.xml" />
+		<import file="awzip.xml" />
+		<import file="awsupport.xml" />
+		<import file="awsqlstatement.xml" />
+		<import file="awsqlitedb.xml" />
+		<import file="awregexsup.xml" />
+		<import file="awmessage.xml" />
+		<import file="awlocale.xml" />
+		<import file="awgnupg.xml" />
+		<import file="awdate.xml" />
+		<import file="awcode.xml" />
+		<import file="awchunkyfile.xml" />
+		<import file="awcharset.xml" />
+		<import file="awnetwork.xml" />
+		<import file="awsmtp.xml" />
+		<import file="awpop3.xml" />
+		<import file="awmediainfo.xml" />
+		<import file="awcustomcrypt.xml" />
+		<import file="awimap.xml" />
+		<import file="awclamav.xml" />
+		<import file="awrandom.xml" />
+	</library>
+</doc>

@@ -1,0 +1,163 @@
+<module name="AWCharset">
+	<description>
+		Das AWCharset-Modul enthält unterstützende Funktionen, um Charsets in Mails zu ermitteln und zu setzen.@linebreak
+		Mögliche Charset-Code-Namen Kombinationen
+		@paragraph
+			@const(#CS_UNKNOWN) - unbekanntes Charset @linebreak
+			@const(#CS_ISO_8859_15) - iso-8859-15 @linebreak
+		@endparagraph
+		@linebreak@linebreak
+		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWCharset, AWPBTools_Settings) definiert werden.
+	</description>
+	<version>Version 0.4</version>
+	<command name="GetCharsetCode">
+		<description>
+			 Ermittelt den Code des Charsets. Falls das Charset unbekannt ist, wird @const(#CS_UNKNOWN) zurückgegeben.			
+		</description>
+		<arg index="1" name="name" type="s">der Name des Charsets</arg>
+		<result type="i">Charset-Code</result>
+	</command>
+	<command name="GetCharsetName">
+		<description>
+			Gibt den Namen des als Code übergebenen Charsets zurück. Falls das Charset unbekannt ist, wird "unknown" zurückgegeben.
+		</description>
+		<arg index="1" name="code" type="i">der Code des Charsets</arg>
+		<result type="s">Charset-Name</result>
+	</command>
+	<command name="GetHTMLCharsetName">
+		<description>
+			Gibt den Namen des im HTML-Code verwendeten Charsets zurück. Falls das Charset nicht zu ermitteln ist oder unbekannt ist, wird ein leerer String zurückgegeben.
+		</description>
+		<arg index="1" name="html" type="s">HTML-Quelltext</arg>
+		<result type="s">Charset-Name</result>
+	</command>
+	<command name="GetHTMLCharsetCode">
+		<description>
+			Gibt den Code des im HTML-Code verwendeten Charsets zurück. Falls das Charset nicht zu ermitteln ist oder unbekannt ist, wird @const(#CS_UNKNOWN) zurückgegeben.
+		</description>
+		<arg index="1" name="html" type="s">HTML-Quelltext</arg>
+		<result type="i">Charset-Code</result>
+	</command>
+	<command name="GetSysCharsetName">
+		<description>
+			Gibt den Namen des aktuell verwendeten Charsets des Betriebssystems zurück. Im Fehlerfall wird ein leerer String zurückgegeben.
+		</description>
+		<result type="s">Charset-Name</result>
+	</command>
+	<command name="GetSysCharsetCode">
+		<description>
+			 Gibt den Code des aktuell verwendeten Charsets des Betriebssystems zurück. Im Fehlerfall wird @const(#CS_UNKNOWN) zurückgegeben.
+		</description>
+		<result type="i">Charset-Code</result>
+	</command>
+	<constant name="CS_UNKNOWN"><description>unbekanntes Charset</description></constant>
+	<constant name="CS_ISO_8859_1" />
+	<constant name="CS_ISO_8859_2" />
+	<constant name="CS_ISO_8859_3" />
+	<constant name="CS_ISO_8859_4" />
+	<constant name="CS_ISO_8859_5" />
+	<constant name="CS_ISO_8859_6" />
+	<constant name="CS_ISO_8859_7" />
+	<constant name="CS_ISO_8859_8" />
+	<constant name="CS_ISO_8859_9" />
+	<constant name="CS_ISO_8859_10" />
+	<constant name="CS_ISO_8859_13" />
+	<constant name="CS_ISO_8859_14" />
+	<constant name="CS_ISO_8859_15" />
+	<constant name="CS_CP1250" />
+	<constant name="CS_CP1251" />
+	<constant name="CS_CP1252" />
+	<constant name="CS_CP1253" />
+	<constant name="CS_CP1254" />
+	<constant name="CS_CP1255" />
+	<constant name="CS_CP1256" />
+	<constant name="CS_CP1257" />
+	<constant name="CS_CP1258" />
+	<constant name="CS_KOI8_R" />
+	<constant name="CS_CP895" />
+	<constant name="CS_CP852" />
+	<constant name="CS_UCS_2" />
+	<constant name="CS_UCS_4" />
+	<constant name="CS_UTF_8" />
+	<constant name="CS_UTF_7" />
+	<constant name="CS_UTF_7mod" />
+	<constant name="CS_UCS_2LE" />
+	<constant name="CS_UCS_4LE" />
+	<constant name="CS_UTF_16" />
+	<constant name="CS_UTF_16LE" />
+	<constant name="CS_UTF_32" />
+	<constant name="CS_UTF_32LE" />
+	<constant name="CS_C99" />
+	<constant name="CS_JAVA" />
+	<constant name="CS_ISO_8859_16" />
+	<constant name="CS_KOI8_U" />
+	<constant name="CS_KOI8_RU" />
+	<constant name="CS_CP862" />
+	<constant name="CS_CP866" />
+	<constant name="CS_MAC" />
+	<constant name="CS_MACCE" />
+	<constant name="CS_MACICE" />
+	<constant name="CS_MACCRO" />
+	<constant name="CS_MACRO" />
+	<constant name="CS_MACCYR" />
+	<constant name="CS_MACUK" />
+	<constant name="CS_MACGR" />
+	<constant name="CS_MACTU" />
+	<constant name="CS_MACHEB" />
+	<constant name="CS_MACAR" />
+	<constant name="CS_MACTH" />
+	<constant name="CS_ROMAN8" />
+	<constant name="CS_NEXTSTEP" />
+	<constant name="CS_ARMASCII" />
+	<constant name="CS_GEORGIAN_AC" />
+	<constant name="CS_GEORGIAN_PS" />
+	<constant name="CS_KOI8_T" />
+	<constant name="CS_MULELAO" />
+	<constant name="CS_CP1133" />
+	<constant name="CS_TIS620" />
+	<constant name="CS_CP874" />
+	<constant name="CS_VISCII" />
+	<constant name="CS_TCVN" />
+	<constant name="CS_ISO_IR_14" />
+	<constant name="CS_JIS_X0201" />
+	<constant name="CS_JIS_X0208" />
+	<constant name="CS_JIS_X0212" />
+	<constant name="CS_GB1988_80" />
+	<constant name="CS_GB2312_80" />
+	<constant name="CS_ISO_IR_165" />
+	<constant name="CS_ISO_IR_149" />
+	<constant name="CS_EUC_JP" />
+	<constant name="CS_SHIFT_JIS" />
+	<constant name="CS_CP932" />
+	<constant name="CS_ISO_2022_JP" />
+	<constant name="CS_ISO_2022_JP1" />
+	<constant name="CS_ISO_2022_JP2" />
+	<constant name="CS_GB2312" />
+	<constant name="CS_CP936" />
+	<constant name="CS_GB18030" />
+	<constant name="CS_ISO_2022_CN" />
+	<constant name="CS_ISO_2022_CNE" />
+	<constant name="CS_HZ" />
+	<constant name="CS_EUC_TW" />
+	<constant name="CS_BIG5" />
+	<constant name="CS_CP950" />
+	<constant name="CS_BIG5_HKSCS" />
+	<constant name="CS_EUC_KR" />
+	<constant name="CS_CP949" />
+	<constant name="CS_CP1361" />
+	<constant name="CS_ISO_2022_KR" />
+	<constant name="CS_CP737" />
+	<constant name="CS_CP775" />
+	<constant name="CS_CP853" />
+	<constant name="CS_CP855" />
+	<constant name="CS_CP857" />
+	<constant name="CS_CP858" />
+	<constant name="CS_CP860" />
+	<constant name="CS_CP861" />
+	<constant name="CS_CP863" />
+	<constant name="CS_CP864" />
+	<constant name="CS_CP865" />
+	<constant name="CS_CP869" />
+	<constant name="CS_CP1125" />
+</module>

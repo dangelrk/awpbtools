@@ -1,0 +1,113 @@
+<module name="AWGnuPG">
+	<version>Version 0.4</version>
+	<description>
+		Das awgnupg-Include enthält Funktionen, um auf GnuPG zuzugreifen, um Daten zu ent- und verschlüsseln, zu signieren bzw
+		die Signatur zu prüfen. @linebreak
+		Wann immer ein Key gefordert wird, kann das die HEX-Darstellung sein oder die eMail-Adresse.@linebreak
+		Der jeweils zu verschlüsselnde Text muss ASCII-Text sein.
+		@linebreak@linebreak
+		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWGnuPG, AWPBTools_Settings) definiert werden.
+	</description>
+	<command name="GetAvailableMailAdresses">
+		<description>
+			Gibt eine Liste von eMail-Adressen zurück zu denen ein öffentlicher Key vorhanden ist.
+			Die Auswahl wird vorher in einem Requester angezeigt, und kann vom Benutzer geändert werden.@linebreak
+			Die einzelnen Adressen werden durch : getrennt.
+		</description>
+		<arg index="1" name="GnuPGCmd" type="s">Pfad zum GnuPG Executable (inkl. Name der Exe)</arg>
+		<result type="s">bei Erfolg die Adressliste sonst ein leerer String</result>
+	</command>
+	<command name="GetAvailableSecretMailAdresses">
+		<description>
+			Gibt eine Liste von eMail-Adressen zurück zu denen ein privater Key vorhanden ist.
+			Die Auswahl wird vorher in einem Requester angezeigt, und kann vom Benutzer geändert werden.@linebreak
+			Die einzelnen Adressen werden durch : getrennt.
+		</description>
+		<arg index="1" name="GnuPGCmd" type="s">Pfad zum GnuPG Executable (inkl. Name der Exe)</arg>
+		<result type="s">bei Erfolg die Adressliste sonst ein leerer String</result>
+	</command>
+	<command name="GetAllAvailableMailAdresses">
+		<description>
+			Gibt eine Liste von eMail-Adressen zurück zu denen ein öffentlicher Key vorhanden ist.
+			Die einzelnen Adressen werden durch : getrennt.
+		</description>
+		<arg index="1" name="GnuPGCmd" type="s">Pfad zum GnuPG Executable (inkl. Name der Exe)</arg>
+		<result type="s">bei Erfolg die Adressliste sonst ein leerer String</result>
+	</command>
+	<command name="GetAllAvailableSecretMailAdresses">
+		<description>
+			Gibt eine Liste von eMail-Adressen zurück zu denen ein privater Key vorhanden ist.
+			Die einzelnen Adressen werden durch : getrennt.
+		</description>
+		<arg index="1" name="GnuPGCmd" type="s">Pfad zum GnuPG Executable (inkl. Name der Exe)</arg>
+		<result type="s">bei Erfolg die Adressliste sonst ein leerer String</result>
+	</command>
+	<command name="Encrypt">
+		<description>
+			Verschlüsselt den übergebenen Text für die übergebenen Empfänger. Zurückgegeben wird der verschlüsselte Text in ANSI-Form, die auch als Mailbody benutzt werden kann.
+		</description>
+		<arg index="1" name="GnuPGCmd" type="s">Pfad zum GnuPG Executable (inkl. Name der Exe)</arg>
+		<arg index="2" name="ClearText" type="s">zu verschlüsselnder Text</arg>
+		<arg index="3" name="KeyIDs" type="s">Liste von öffentlichen IDs/eMails. @linebreak Die einzelnen Einträge müssen durch einen Doppelpunkt (:) getrennt werden.</arg>
+		<result type="s">bei Erfolg der verschlüsselte Text sonst ein leerer String</result>
+	</command>
+	<command name="Decrypt">
+		<description>
+			Entschlüsselt den übergebenen Text mit dem übergebenen Passwort.
+		</description>
+		<arg index="1" name="GnuPGCmd" type="s">Pfad zum GnuPG Executable (inkl. Name der Exe)</arg>
+		<arg index="2" name="CryptedText" type="s">zu entschlüsselnder Text. Der Text muss in ASCII-Form vorliegen.</arg>
+		<arg index="3" name="Password" type="s">Passwort eines der Empfänger des Textes</arg>
+		<result type="s">bei Erfolg der entschlüsselte Text sonst ein leerer String</result>
+	</command>
+	<command name="SignText">
+		<description>
+			Signiert den übergebenen Text mit dem übergebenen ID/Passwort-Kombination. Die ID muss sich auf einen privaten Schlüssel beziehen.
+		</description>
+		<arg index="1" name="GnuPGCmd" type="s">Pfad zum GnuPG Executable (inkl. Name der Exe)</arg>
+		<arg index="2" name="ClearText" type="s">zu signierender Text. Der Text muss in ASCII-Form vorliegen</arg>
+		<arg index="3" name="OwnKeyID" type="s">ID/eMail des Signierenden</arg>
+		<arg index="4" name="Password" type="s">Passwort zur ID des Signierenden</arg>
+		<result type="s">bei Erfolg der signierte Text sonst ein leerer String</result>
+	</command>
+	<command name="SignAndEncrypt">
+		<description>
+			Signiert und verschlüsselt den übergebenen Text mit dem übergebenen ID/Passwort-Kombination für die übergebenen Empfänger. Die ID muss sich auf einen privaten Schlüssel beziehen.
+		</description>
+		<arg index="1" name="GnuPGCmd" type="s">Pfad zum GnuPG Executable (inkl. Name der Exe)</arg>
+		<arg index="2" name="ClearText" type="s">zu signierender Text. Der Text muss in ASCII-Form vorliegen</arg>
+		<arg index="3" name="OwnKeyID" type="s">ID/eMail des Signierenden</arg>
+		<arg index="4" name="Password" type="s">Passwort zur ID des Signierenden</arg>
+		<result type="s">bei Erfolg der signierte, verschlüsselte Text sonst ein leerer String</result>
+	</command>
+	<command name="VerifySignature">
+		<description>
+			Überprüft die Signatur des übergebenen Textes.
+		</description>
+		<arg index="1" name="GnuPGCmd" type="s">Pfad zum GnuPG Executable (inkl. Name der Exe)</arg>
+		<arg index="2" name="SignedText" type="s">zu prüfender Text. Der Text muss in ASCII-Form vorliegen.</arg>
+		<result type="i">@const(#True) falls Signatur verifiziert, @const(#False) bei Fehler oder nicht verifiziert</result>
+	</command>
+	<command name="KeyExists">
+		<description>
+			Überprüft ob ein öffentlicher Schlüssel für die übergebene ID/eMail existiert.
+		</description>
+		<arg index="1" name="GnuPGCmd" type="s">Pfad zum GnuPG Executable (inkl. Name der Exe)</arg>
+		<arg index="2" name="KeyID" type="s">ID oder eMail-Adresse</arg>
+		<result type="i">@const(#True) falls Schlüssel existiert, @const(#False) bei Fehler oder nicht vorhanden</result>
+	</command>
+	<command name="SelectGPGRequester">
+		<description>
+			Zeigt einen Requester zur Auswahl des GnuPG-Executables. Zurückgegeben wird der vollständige Pfad zum gewählten GnuPG-Executable. Dieser kann direkt als GnuPGCmd benutzet werden.
+		</description>
+		<result type="s">GnuPGCmd bzw ein leerer String bei Fehler / nicht vorhanden</result>
+	</command>
+	<command name="GetVersion">
+		<description>
+			Ermittelt die Version des übergebenen GnuPG-Executables.
+		</description>
+		<arg index="1" name="GnuPGCmd" type="s">Pfad zum GnuPG Executable (inkl. Name der Exe)</arg>
+		<result type="s">Version der GnuPG-Exe bzw ein leerer String bei Fehler</result>
+	</command>
+</module>

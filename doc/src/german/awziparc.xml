@@ -1,0 +1,123 @@
+<module name="AWZipArc">
+	<description>
+		Das AWZipArc-Modul enthält Funktionen, um kleine ZIP-Archive zu erstellen, die z.B. als eMail-Anhänge
+		genutzt werden können. Die Archive werden vollständig im Speicher erstellt.
+		@linebreak@linebreak
+		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWZipArc, AWPBTools_Settings) definiert werden.
+	</description>
+	<version>Version 0.4</version>
+	<command name="AllocZIPArchive">
+		<description>
+			Initialisiert ein ZIPArchive-Objekt, das das ZIP-Archiv darstellt und die Funktionen zum Hinzufügen
+			von Dateien zur Verfügung stellt.
+			Das Objekt muss nach der Benutzung mit der Member-Funktion @refmember(Destroy,ZIPArchive) freigegeben werden.
+		</description>
+		<result pointer="yes" type="ZIPArchive">Ein Zeiger auf das initialisierte ZIPArchive-Objekt</result>
+	</command>
+	<class name="ZIPArchive">
+		<command name="Destroy">
+			<description>
+				Gibt die von dem Objekt belegten Ressourcen frei und zerstört es.
+			</description>
+		</command>
+		<command name="Clear">
+			<description>
+				Gibt die von dem Objekt belegten Ressourcen frei. Danach kann es benutzt werden, um ein neues Archiv zu erzeugen.
+			</description>
+			<arg index="1" name="onlybuild" type="i" default="#False">wenn @const(#True) wird nur das generierte Archiv freigegeben, bei @const(#False) auch die hinzugefügten Dateien</arg>
+		</command>
+		<command name="SetComment">
+			<description>
+				Setzt den Kommentar des ZIP-Archivs.
+			</description>
+			<arg index="1" name="comment" type="s">Kommentar</arg>
+		</command>
+		<command name="AddFile">
+			<description>
+				Fügt dem ZIP-Archiv eine Datei hinzu. Es kann optional ein Kommentar und die Kompressionsstufe angegeben werden.
+				Es ist möglich, im Archiv eine Ordnerstruktur zu erzeugen, indem der EntryName mit einem Pfad versehen wird.
+			</description>
+			<arg index="1" name="FileName" type="s">Dateiname mit kompletten Pfad, die hinzugefügt werden soll</arg>
+			<arg index="2" name="EntryName" type="s" default="Dateiname mit Endung aus FileName">Name der Datei im Archiv, kann einen relativen Pfad enthalten</arg>
+			<arg index="3" name="Comment" type="s" default="">Kommentar für die Datei</arg>
+			<arg index="4" name="CompressionRatio" type="i" default="AWZip::#COMP_MAX">
+				Kompressionsstufe, mögliche Werte sind @linebreak
+				  @indent
+					@const(AWZip::#COMP_0) @linebreak
+					@const(AWZip::#COMP_1) @linebreak
+					@const(AWZip::#COMP_2) @linebreak
+					@const(AWZip::#COMP_3) @linebreak
+					@const(AWZip::#COMP_4) @linebreak
+					@const(AWZip::#COMP_5) @linebreak
+					@const(AWZip::#COMP_6) @linebreak
+					@const(AWZip::#COMP_7) @linebreak
+					@const(AWZip::#COMP_8) @linebreak
+					@const(AWZip::#COMP_9) @linebreak
+					@const(AWZip::#COMP_NONE) @linebreak
+					@const(AWZip::#COMP_STORE) @linebreak
+					@const(AWZip::#COMP_FAST) @linebreak
+					@const(AWZip::#COMP_NORMAL) @linebreak
+					@const(AWZip::#COMP_MAX) (Vorgabe)
+				  @endindent
+			</arg>
+			<result type="i">@const(#True) bei Erfolg, @const(#False) bei Fehler</result>
+		</command>
+		<command name="AddBinary">
+			<description>
+				Fügt dem ZIP-Archiv einen Speicherbereich hinzu. Es kann optional ein Kommentar und die Kompressionsstufe angegeben werden.
+				Es ist möglich, im Archiv eine Ordnerstruktur zu erzeugen, indem der EntryName mit einem Pfad versehen wird.
+			</description>
+			<arg index="1" name="*binary">Adresse der Binärdaten</arg>
+			<arg index="2" name="binsize" type="i">Länge der Binärdaten</arg>
+			<arg index="3" name="EntryName" type="s">Name der Datei im Archiv, kann einen relativen Pfad enthalten</arg>
+			<arg index="4" name="Comment" type="s" default="">Kommentar für die Datei</arg>
+			<arg index="5" name="CompressionRatio" type="i" default="AWZip::#COMP_MAX">
+				Kompressionsstufe, mögliche Werte sind @linebreak
+				  @indent
+					@const(AWZip::#COMP_0) @linebreak
+					@const(AWZip::#COMP_1) @linebreak
+					@const(AWZip::#COMP_2) @linebreak
+					@const(AWZip::#COMP_3) @linebreak
+					@const(AWZip::#COMP_4) @linebreak
+					@const(AWZip::#COMP_5) @linebreak
+					@const(AWZip::#COMP_6) @linebreak
+					@const(AWZip::#COMP_7) @linebreak
+					@const(AWZip::#COMP_8) @linebreak
+					@const(AWZip::#COMP_9) @linebreak
+					@const(AWZip::#COMP_NONE) @linebreak
+					@const(AWZip::#COMP_STORE) @linebreak
+					@const(AWZip::#COMP_FAST) @linebreak
+					@const(AWZip::#COMP_NORMAL) @linebreak
+					@const(AWZip::#COMP_MAX) (Vorgabe)
+				  @endindent
+			</arg>
+			<result type="i">@const(#True) bei Erfolg, @const(#False) bei Fehler</result>
+		</command>
+		<command name="Build">
+			<description>
+				Erzeugt das ZIP-Archiv im Speicher.
+			</description>
+			<result type="i">@const(#True) bei Erfolg, @const(#False) bei Fehler</result>
+		</command>
+		<command name="GetZIP">
+			<description>
+				Gibt die Adresse des erzeugten Archives zurück. Um die Länge zu erhalten siehe @refmember(GetZIPSize).
+			</description>
+			<result pointer="yes">Adresse des Archives</result>
+		</command>
+		<command name="GetZIPSize">
+			<description>
+				Gibt die Größe des erzeugten Archives zurück. Um die Adresse zu erhalten siehe @refmember(GetZIP).
+			</description>
+			<result type="i">Größe des Archives</result>
+		</command>
+		<command name="SaveZIP">
+			<description>
+				Speichert das erzeugte Archiv in eine Datei.
+			</description>
+			<arg index="1" name="filename" type="s">Dateiname inkl. Pfad und Endung der Datei</arg>
+			<result type="i">@const(#True) bei Erfolg, @const(#False) bei Fehler</result>
+		</command>
+	</class>
+</module>

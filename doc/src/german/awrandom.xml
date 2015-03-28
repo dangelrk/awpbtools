@@ -1,0 +1,93 @@
+<module name="AWRandom">
+	<description>
+		Das AWRandom-Modul enthält Funktionen, um Pseudo-Zufallszahlen zu erzeugen. Die Reihenfolge der erzeugten Zahlen ist
+		bei gleichem Initialisierungswert gleich.
+		@linebreak@linebreak
+		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWRandom, AWPBTools_Settings) definiert werden.
+	</description>
+	<version>Version 0.1</version>
+	<command name="SeedQ">
+		<description>
+			(Re-)Initialisiert den Zufallsgenerator mit einem Quad-Wert.
+		</description>
+		<arg index="1" name="value" type="q">Wert zur Initialisierung</arg>
+		<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+	</command>
+	<command name="SeedA">
+		<description>
+			(Re-)Initialisiert den Zufallsgenerator mit einem ASCII-String.
+		</description>
+		<arg index="1" name="value" type="s">Wert zur Initialisierung</arg>
+		<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+	</command>
+	<command name="SeedW">
+		<description>
+			(Re-)Initialisiert den Zufallsgenerator mit einem Unicode-String.
+		</description>
+		<arg index="1" name="value" type="s">Wert zur Initialisierung</arg>
+		<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+	</command>
+	<command name="SeedB">
+		<description>
+			(Re-)Initialisiert den Zufallsgenerator mit einem Speicherbereich.
+		</description>
+		<arg index="1" name="*buf">Zeiger auf Speicherblock</arg>
+		<arg index="2" name="bufsize" type="i">Größe des Speicherblocks</arg>
+		<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+	</command>
+	<command name="Rnd">
+		<description>
+			Erzeugt eine 63-Bit-Zufallszahl im Bereich [min; max], wobei gilt:@linebreak
+			0 @lt= min @lt max @lt= $7FFFFFFFFFFFFFFF
+		</description>
+		<arg index="1" name="max" type="q">Größter Wert</arg>
+		<arg index="2" name="min" type="q" default="0">kleinster Wert</arg>
+		<result type="q">Pseudozufallszahl im Bereich [min; max]</result>
+	</command>
+	<command name="RandomStringA">
+		<description>
+			Erzeugt einen Zufallsstring, der kein Null-Byte enthält aus allen andern ASCII-Zeichen. @linebreak
+			Wertebereich $01 - $FF
+		</description>
+		<arg index="1" name="length" type="i">Zeichenanzahl</arg>
+		<result type="s">Zufallsstring</result>
+	</command>
+	<command name="RandomStringW">
+		<description>
+			Erzeugt einen Zufallsstring, der kein Null-Byte enthält aus allen andern UniCode-Zeichen. @linebreak
+			Wertebereich $0001 - $FFFF
+		</description>
+		<arg index="1" name="length" type="i">Zeichenanzahl</arg>
+		<result type="s">Zufallsstring</result>
+	</command>
+	<command name="RandomStringAlpha">
+		<description>
+			Erzeugt einen Zufallsstring aus den Buchstaben a-z sowie A-Z.
+		</description>
+		<arg index="1" name="length" type="i">Zeichenanzahl</arg>
+		<result type="s">Zufallsstring</result>
+	</command>
+	<command name="RandomStringAlphaNum">
+		<description>
+			Erzeugt einen Zufallsstring aus den Buchstaben a-z, A-Z und den Ziffern 0-9.
+		</description>
+		<arg index="1" name="length" type="i">Zeichenanzahl</arg>
+		<result type="s">Zufallsstring</result>
+	</command>
+	<command name="RandomStringNum">
+		<description>
+			Erzeugt einen Zufallsstring aus den Ziffern 0-9.
+		</description>
+		<arg index="1" name="length" type="i">Zeichenanzahl</arg>
+		<result type="s">Zufallsstring</result>
+	</command>
+	<command name="RandomBuffer">
+		<description>
+			Füllt einen Speicherbereich mit Zufallswerten.
+		</description>
+		<arg index="1" name="*buf">Zeiger auf zu füllenden Speicherblock</arg>
+		<arg index="2" name="bufsize" type="i">Größe des Speicherblocks</arg>
+		<result type="s">Zufallsstring</result>
+	</command>
+</module>
