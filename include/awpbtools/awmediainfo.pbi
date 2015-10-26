@@ -1,6 +1,6 @@
 ;{   awmediainfo.pbi
-;    Version 0.4 [2014/11/13]
-;    Copyright (C) 2011-14 Ronny Krueger
+;    Version 0.5 [2015/10/26]
+;    Copyright (C) 2011-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -66,16 +66,16 @@ DeclareModule AWMediaInfo
     MediaInfoA_Inform.s (Reserved.i)
   EndInterface
   
-  Declare.i AllocMediaInfo()
+  Declare.i New()
   Declare.i InitLibrary(alternatepath.s = "")
   Declare   FreeLibrary()
 EndDeclareModule
 
 Module AWMediaInfo
-  ;{ Prototypes evtl C ?
+  ;{ Prototypes
   Prototype.i Proto_MediaInfo_New()
   Prototype   Proto_MediaInfo_Delete(*Handle)
-  Prototype.i Proto_MediaInfoA_Open(*Handle, File.p-utf8)
+  Prototype.i Proto_MediaInfo_Open(*Handle, File.p-unicode)
   Prototype.i Proto_MediaInfoA_Get(*Handle, StreamKind.i, StreamNumber.i, Parameter.p-utf8, InfoKind.i, SearchKind.i)
   Prototype.i Proto_MediaInfoA_GetI(*Handle, StreamKind.i, StreamNumber.i, Parameter.i, InfoKind.i)
   Prototype.i Proto_MediaInfoA_Inform(*Handle, Reserved.i)
@@ -95,7 +95,7 @@ Module AWMediaInfo
     LibHandle.i
     MediaInfo_New.Proto_MediaInfo_New
     MediaInfo_Delete.Proto_MediaInfo_Delete
-    MediaInfoA_Open.Proto_MediaInfoA_Open
+    MediaInfo_Open.Proto_MediaInfo_Open
     MediaInfoA_Inform.Proto_MediaInfoA_Inform
     MediaInfoA_Option.Proto_MediaInfoA_Option
     MediaInfoA_Close.Proto_MediaInfoA_Close
@@ -158,7 +158,7 @@ Module AWMediaInfo
         \MediaInfo_New        = GetFunction(\LibHandle, "MediaInfo_New")
         \MediaInfoA_Close     = GetFunction(\LibHandle, "MediaInfoA_Close")
         \MediaInfoA_Inform    = GetFunction(\LibHandle, "MediaInfoA_Inform")
-        \MediaInfoA_Open      = GetFunction(\LibHandle, "MediaInfoA_Open")
+        \MediaInfo_Open       = GetFunction(\LibHandle, "MediaInfo_Open")
         \MediaInfoA_Option    = GetFunction(\LibHandle, "MediaInfoA_Option")
         \MediaInfoA_Get		    = GetFunction(\LibHandle, "MediaInfoA_Get")
         \MediaInfoA_GetI	    = GetFunction(\LibHandle, "MediaInfoA_GetI")
@@ -173,7 +173,7 @@ Module AWMediaInfo
   	ProcedureReturn #False
   EndProcedure
   
-  Procedure.i AllocMediaInfo()
+  Procedure.i New()
     Protected *this.sMediaInfo
     
     *this = AllocateStructure(sMediaInfo)
@@ -202,12 +202,15 @@ Module AWMediaInfo
   Procedure   Destroy(*this.sMediaInfo)
     Close(*this)
     LibMediaInfo\MediaInfo_Delete(*this\Handle)
+    
+    FreeStructure(*this)
   EndProcedure
   Procedure.i Open(*this.sMediaInfo, FileName.s)
     Close(*this)
     
     If FileName <> ""
-      If LibMediaInfo\MediaInfoA_Open(*this\Handle, FileName)
+;       If LibMediaInfo\MediaInfoA_Open(*this\Handle, FileName)
+      If LibMediaInfo\MediaInfo_Open(*this\Handle, FileName)
         *this\IsOpen = #True
         ProcedureReturn #True
       EndIf
@@ -401,3 +404,10 @@ Module AWMediaInfo
 EndModule
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 205
+; FirstLine = 198
+; Folding = -----
+; EnableUnicode
+; EnableXP

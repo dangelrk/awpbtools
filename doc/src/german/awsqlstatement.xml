@@ -8,7 +8,7 @@
 		@refconstant(Use_AWSqlStatement, AWPBTools_Settings) definiert werden, das Modul wird in jedem Fall eingebunden,
 		wenn das Modul @refmodule(AWSQLiteDB) benutzt wird.
 	</description>
-	<command name="AllocSQLStatement">
+	<command name="New">
 		<description>
 			Initialisiert ein SQLStatement-Objekt, das für den Zugriff auf eine Datenbank dient. @linebreak
 			Alternativ kann ein Objekt auch mit der PrepareStatement()-Funktion der @reflibrary(awsqlitedb)-Bibliothek erzeugt werden. @linebreak

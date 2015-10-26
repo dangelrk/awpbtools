@@ -1,5 +1,5 @@
 ;{ 	 gpg_demo.pb
-;	 Version 0.3 [2014/11/25]
+;	 	 Version 0.3 [2014/11/25]
 ;    Copyright (C) 2011-14 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
@@ -34,3 +34,8 @@ If GnuPGCmd
 EndIf
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; Folding = -
+; EnableUnicode
+; EnableXP

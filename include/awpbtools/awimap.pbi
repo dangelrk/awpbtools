@@ -1,6 +1,6 @@
 ;{   awimap.pbi
-;    Version 0.1 [2014/11/26]
-;    Copyright (C) 2014 Ronny Krueger
+;    Version 0.2 [2015/10/26]
+;    Copyright (C) 2014-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -121,7 +121,7 @@ DeclareModule AWImap
     
   EndInterface
   
-  Declare.i AllocIMAPClient()
+  Declare.i New()
   Declare.i OpenSSLAvailable()
 EndDeclareModule
 
@@ -142,14 +142,14 @@ Module AWImap
     resSELECT.sResSELECT
   EndStructure
   
-  Procedure.i AllocIMAPClient()
+  Procedure.i New()
     Protected *this.sIMAPClient, *ci.AWNetwork::ConnInfo
   
-    *this = AllocateMemory(SizeOf(sIMAPClient))
+    *this = AllocateStructure(sIMAPClient)
     If *this
       *this\vt      = ?IMAPClient_VT
       *this\Caps    = ""
-      *this\Conn    = AWNetwork::AllocConnection()
+      *this\Conn    = AWNetwork::New()
       If *this\Conn
         *this\Conn\ClearLog()
         *ci          = *this\Conn\GetConnInfo()
@@ -162,7 +162,7 @@ Module AWImap
         
         ProcedureReturn *this
       EndIf
-      FreeMemory(*this)
+      FreeStructure(*this)
     EndIf
   
     ProcedureReturn #Null
@@ -1147,7 +1147,7 @@ Module AWImap
   Procedure   Destroy(*this.sIMAPClient)
     DisConnect(*this)
     If *this\Conn : *this\Conn\Destroy() : EndIf
-    FreeMemory(*this)
+    FreeStructure(*this)
   EndProcedure
   Procedure.s GetLog(*this.sIMAPClient)
 		ProcedureReturn *this\Conn\GetLog()
@@ -1230,3 +1230,9 @@ Module AWImap
 EndModule
 
  
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 151
+; FirstLine = 147
+; Folding = --------------
+; EnableUnicode
+; EnableXP

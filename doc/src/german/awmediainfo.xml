@@ -22,7 +22,7 @@
 			Schliesst die Library.
 		</description>
 	</command>
-	<command name="AllocMediaInfo">
+	<command name="New">
 		<description>
 			Initialisiert ein MediaInfo-Objekt, mittels dem Dateien unterscht werden können.@linebreak
 			Es kann ein Objekt für mehrere Dateien (nacheinander) verwendet werden; für gleichzeitig benötigte müssen mehrere Instanzen erzeugt werden.

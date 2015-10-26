@@ -51,11 +51,11 @@ Else
 EndIf
 
 Print("Allocating Message ... ")
-*msg = AWMessage::AllocMessage()
+*msg = AWMessage::New()
 If *msg <> #Null
   PrintN("success")
   Print("Allocating IMAP-Client ... ")
-  *imap = AWImap::AllocIMAPClient()
+  *imap = AWImap::New()
   If *imap
     PrintN("success")
     *imap\SetHost("HOST", 143)                        ;- Set  Mailserver und Port eintragen
@@ -90,3 +90,10 @@ PrintN("Press return to exit")
 Input()
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 57
+; FirstLine = 42
+; Folding = -
+; EnableUnicode
+; EnableXP

@@ -1,5 +1,5 @@
 ;{	 clamav_demo.pb
-;	 Version 0.1 [2014/11/28]
+;	   Version 0.1 [2014/11/28]
 ;    Copyright (C) 2014 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
@@ -58,3 +58,9 @@ EndIf
 PrintN("Press return to exit")
 Input()
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 1
+; Folding = -
+; EnableUnicode
+; EnableXP

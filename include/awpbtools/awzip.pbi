@@ -1,6 +1,6 @@
 ;{   awzip.pbi
-;    Version 0.2 [2014/08/11]
-;    Copyright (C) 2011-14 Ronny Krueger
+;    Version 0.3 [2015/10/26]
+;    Copyright (C) 2011-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -119,3 +119,9 @@ Module AWZip
 EndModule
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 2
+; Folding = --
+; EnableUnicode
+; EnableXP

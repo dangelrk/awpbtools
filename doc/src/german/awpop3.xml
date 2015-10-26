@@ -11,7 +11,7 @@
 		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
 		@refconstant(Use_AWPop3, AWPBTools_Settings) definiert werden.
 	</description>
-	<command name="AllocPOP3Client">
+	<command name="New">
 		<description>
 			Initialisiert ein POP3Client-Objekt, das den POP3 Clienten darstellt und die Funktionen zum Zugriff
 			auf einen POP3-Server zur Verfügung stellt.

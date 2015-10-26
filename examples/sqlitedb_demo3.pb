@@ -32,7 +32,7 @@ PrintN("AWPB_SQLiteDB Demo 3")
 PrintN("SQLite-Lib Version: " + AWSQLiteDB::SQLiteLibVersion())
 PrintN("")
 Print("Creating SQLiteDB Object ... ")
-*db = AWSQLiteDB::AllocSQLiteDB()
+*db = AWSQLiteDB::New()
 If *db
 	PrintN("success")
 	Print("Opening database file ... ")
@@ -128,3 +128,10 @@ Input()
 CloseConsole()
 End
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 34
+; FirstLine = 31
+; Folding = -
+; EnableUnicode
+; EnableXP

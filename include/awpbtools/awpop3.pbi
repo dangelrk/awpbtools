@@ -1,6 +1,6 @@
 ;{   awpop3.pbi
-;    Version 0.8 [2014/11/21]
-;    Copyright (C) 2011-14 Ronny Krueger
+;    Version 0.10 [2015/10/26]
+;    Copyright (C) 2011-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -79,7 +79,7 @@ DeclareModule AWPop3
     
   EndInterface
   
-  Declare.i AllocPOP3Client()
+  Declare.i New()
   Declare.i OpenSSLAvailable()
 EndDeclareModule
 
@@ -97,14 +97,14 @@ Module AWPop3
     TimeStamp.s
   EndStructure
   
-  Procedure.i AllocPOP3Client()
+  Procedure.i New()
     Protected *this.sPOP3Client, *ci.AWNetwork::ConnInfo
   
-    *this = AllocateMemory(SizeOf(sPOP3Client))
+    *this = AllocateStructure(sPOP3Client)
     If *this
       *this\vt   = ?POP3Client_VT
       *this\Caps = ""
-      *this\Conn = AWNetwork::AllocConnection()
+      *this\Conn = AWNetwork::New()
       If *this\Conn
         *this\Conn\ClearLog()
         *ci          = *this\Conn\GetConnInfo()
@@ -116,7 +116,7 @@ Module AWPop3
         
         ProcedureReturn *this
       EndIf
-      FreeMemory(*this)
+      FreeStructure(*this)
     EndIf
   
     ProcedureReturn #Null
@@ -675,7 +675,7 @@ Module AWPop3
   Procedure   Destroy(*this.sPOP3Client)
     DisConnect(*this)
     If *this\Conn : *this\Conn\Destroy() : EndIf
-    FreeMemory(*this)
+    FreeStructure(*this)
   EndProcedure
   Procedure.s GetLog(*this.sPOP3Client)
 		ProcedureReturn *this\Conn\GetLog()
@@ -756,3 +756,9 @@ Module AWPop3
 EndModule
 
   
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 106
+; FirstLine = 102
+; Folding = ----------
+; EnableUnicode
+; EnableXP

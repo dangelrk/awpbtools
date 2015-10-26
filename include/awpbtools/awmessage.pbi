@@ -1,6 +1,6 @@
 ;{   awmessage.pbi
-;    Version 0.11 [2014/11/12]
-;    Copyright (C) 2014 Ronny Krueger
+;    Version 0.12 [2015/10/26]
+;    Copyright (C) 2014-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -179,7 +179,7 @@ DeclareModule AWMessage
     GetPlainPart.i          (*part.MimePart)
   EndInterface
   
-  Declare.i AllocMessage()
+  Declare.i New()
 EndDeclareModule
 
 Module AWMessage
@@ -347,7 +347,7 @@ Module AWMessage
       EndIf
     EndIf
   
-    If charset = #NULL$ : charset = AWCharset::GetSysCharsetName() : EndIf
+    If charset = #Null$ : charset = AWCharset::GetSysCharsetName() : EndIf
     codelen = Len(charset) + 7
     pos     = 1
     tlen    = Len(text)
@@ -445,15 +445,14 @@ Module AWMessage
     ProcedureReturn LastCharset
   EndProcedure
   
-  Procedure.i AllocMessage()
+  Procedure.i New()
     Protected *this.sMessage
   
-    *this = AllocateMemory(SizeOf(sMessage))
+    *this = AllocateStructure(sMessage)
     If *this
       *this\vt  = ?Message_VT
-      *this\msg = AllocateMemory(SizeOf(sMsg))
+      *this\msg = AllocateStructure(sMsg)
       If *this\msg
-        InitializeStructure(*this\msg, sMsg)
         *this\msg\bcc       = ""
         *this\msg\decoded   = #False
         *this\msg\mhdecoded = #False
@@ -923,7 +922,7 @@ Module AWMessage
       Default                   :   AddHeader(*this, *part, "Content-Type", "text/plain")
     EndSelect
   
-    If charset = #NULL$: charset = AWCharset::GetSysCharsetName() : EndIf
+    If charset = #Null$: charset = AWCharset::GetSysCharsetName() : EndIf
   
     AddHeaderValue(*this, *part, "Content-Type", "charset", AddQuotesIfNeeded(charset))
   
@@ -1112,7 +1111,7 @@ Module AWMessage
     Protected file.i, length.i, bytes.i
   
     Clear(*this)
-    If filename <> #NULL$
+    If filename <> #Null$
       *this\msg\mhdecoded = #False
       *this\msg\decoded   = #False
       file                = ReadFile(#PB_Any, filename)
@@ -1140,7 +1139,7 @@ Module AWMessage
   Procedure.i SaveEML(*this.sMessage, filename.s)                                                    ; eine Mail im Plain-Text-Format screiben (EML, ASCII); OHNE bcc daten
     Protected file.i
   
-    If filename <> #NULL$
+    If filename <> #Null$
   	  If *this\msg\src
   	    file = CreateFile(#PB_Any, filename)
   	    If IsFile(file)
@@ -1160,8 +1159,8 @@ Module AWMessage
     *this\msg\mhdecoded = #False
     *this\msg\decoded   = #False
     res                 = #False
-    If filename <> #NULL$
-      *f = AWChunkyFile::AllocChunkyFile()
+    If filename <> #Null$
+      *f = AWChunkyFile::New()
       If *f
         If *f\Open(FileName, "MAIL", AWChunkyFile::#MODE_READ)
           While *f\NextChunk()
@@ -1194,8 +1193,8 @@ Module AWMessage
     Protected *f.AWChunkyFile::ChunkyFile, res.i
   
     res = #False
-    If *this\msg\src And (filename <> #NULL$)
-      *f = AWChunkyFile::AllocChunkyFile()
+    If *this\msg\src And (filename <> #Null$)
+      *f = AWChunkyFile::New()
       If *f
         If *f\Open(FileName, "MAIL", AWChunkyFile::#MODE_WRITE)
           If *this\msg\bcc
@@ -1554,11 +1553,10 @@ Module AWMessage
   
     ProcedureReturn 0
   EndProcedure
-  Procedure.i Destroy(*this.sMessage)
+  Procedure   Destroy(*this.sMessage)
     Clear(*this)
-    FreeMemory(*this\msg)
-    FreeMemory(*this)
-    ProcedureReturn #Null
+    FreeStructure(*this\msg)
+    FreeStructure(*this)
   EndProcedure
   CompilerIf Defined(AWPBT_EnableMessageAES, #PB_Module)
   	Procedure.i LoadAESCrypted(*this.sMessage, filename.s, *key, *initializationvector, bits.i)                                                       ; eine Mail im binären format laden; MIT bcc daten
@@ -1568,8 +1566,8 @@ Module AWMessage
   	  *this\msg\decoded   = #False
   	  *this\msg\mhdecoded = #False
   	  res                 = #False
-  	  If (filename <> #NULL$) And (*key <> #Null) And (*initializationvector <> #Null)
-  	    *f = AWChunkyFile::AllocChunkyFile()
+  	  If (filename <> #Null$) And (*key <> #Null) And (*initializationvector <> #Null)
+  	    *f = AWChunkyFile::New()
   	    If *f
   	    	If *f\InitAES(*key, *initializationvector, bits)
   	    		If *f\EnableAES()
@@ -1606,8 +1604,8 @@ Module AWMessage
   	  Protected *f.AWChunkyFile::ChunkyFile, res.i
   
   	  res = #False
-  	  If (*this\msg\src <> #Null) And (filename <> #NULL$) And (*key <> #Null) And (*initializationvector <> #Null)
-  	    *f = AWChunkyFile::AllocChunkyFile()
+  	  If (*this\msg\src <> #Null) And (filename <> #Null$) And (*key <> #Null) And (*initializationvector <> #Null)
+  	    *f = AWChunkyFile::New()
   	    If *f
   	    	If *f\InitAES(*key, *initializationvector, bits)
   	    		If *f\EnableAES()
@@ -1704,3 +1702,9 @@ EndModule
  
  
  
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 1607
+; FirstLine = 1604
+; Folding = ---------------
+; EnableUnicode
+; EnableXP

@@ -1,5 +1,5 @@
 ;{	 chunkyfile_demo.pb
-;	 Version 0.4 [2014/11/25]
+;	   Version 0.4 [2014/11/25]
 ;    Copyright (C) 2011-14 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
@@ -33,7 +33,7 @@ PrintN("")
 Define *cf.AWChunkyFile::ChunkyFile
 
 Print("Allocating ChunkyFile ... ")
-*cf = AWChunkyFile::AllocChunkyFile()
+*cf = AWChunkyFile::New()
 If *cf
   PrintN("success")
   Print("Creating file ... ")
@@ -128,3 +128,9 @@ PrintN("Press return to exit")
 Input()
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 1
+; Folding = -
+; EnableUnicode
+; EnableXP

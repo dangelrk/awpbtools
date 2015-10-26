@@ -1,5 +1,5 @@
 ;{	 attmail_demo.pb
-;	 Version 0.4 [2014/11/25]
+;	   Version 0.4 [2014/11/25]
 ;    Copyright (C) 2011-14 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
@@ -33,7 +33,7 @@ PrintN("")
 Define *msg.AWMessage::Message, file.s
 
 Print("Allocating Message ... ")
-*msg = AWMessage::AllocMessage()
+*msg = AWMessage::New()
 If *msg
   PrintN("success")
   Print("Building Message ... ")
@@ -87,3 +87,10 @@ PrintN("Press return to exit")
 Input()
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 35
+; FirstLine = 32
+; Folding = -
+; EnableUnicode
+; EnableXP

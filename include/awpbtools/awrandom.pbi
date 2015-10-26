@@ -1,6 +1,6 @@
 ﻿;{   awrandom.pbi
-;    Version 0.1 [2014/12/02]
-;    Copyright (C) 2014 Ronny Krueger
+;    Version 0.2 [2015/10/26]
+;    Copyright (C) 2014-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -17,6 +17,9 @@
 ;    You should have received a copy of the GNU Lesser General Public License
 ;    along with AWPB-Tools.  If not, see <http://www.gnu.org/licenses/>.
 ;}
+
+UseMD5Fingerprint()
+UseCRC32Fingerprint()
 
 DeclareModule AWRandom
   Declare.i SeedQ(value.q)          ; Quad-Value
@@ -93,12 +96,12 @@ Module AWRandom
   Procedure.i InitSeed()
     Protected md5.s, i.i, crc64.i
     
-    md5     = LCase(MD5Fingerprint(*seed, slen))      ; 32 Bytes
+    md5     = LCase(Fingerprint(*seed, slen, #PB_Cipher_MD5))      ; 32 Bytes
     key\b\a = Val("$" + Left(md5, 8))
     key\b\b = Val("$" +  Mid(md5, 9, 8))
     key\b\c = Val("$" +  Mid(md5, 17, 8))
     key\b\d = Val("$" +  Mid(md5, 25, 8))
-    key\c   = CRC32Fingerprint(*seed, slen)
+    key\c   = Val("$" + Fingerprint(*seed, slen, #PB_Cipher_CRC32))
     crc64   = (key\c << 32) | key\c
     
     current\a = (key\b\a << 32) | key\b\b
@@ -122,7 +125,7 @@ Module AWRandom
     If (*buf <> #Null) And (bufsize > 0)
       *seed = AllocateMemory(bufsize + 32)
       If *seed <> #Null
-        md5 = LCase(MD5Fingerprint(*buf, bufsize))
+        md5 = LCase(Fingerprint(*buf, bufsize, #PB_Cipher_MD5))
         PokeS(*buf, md5, -1, #PB_Ascii | #PB_String_NoZero) 
         CopyMemory(*buf, *seed + 32, bufsize)
         slen = bufsize + 32
@@ -310,3 +313,9 @@ Module AWRandom
     EndIf
   EndProcedure
 EndModule
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 2
+; Folding = ----
+; EnableUnicode
+; EnableXP

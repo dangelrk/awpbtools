@@ -29,7 +29,7 @@ XIncludeFile "../include/awpbtools/awpbtools.pbi"
 
 Define *message.AWMessage::Message
 
-*message = AWMessage::AllocMessage()
+*message = AWMessage::New()
 If *message = #Null : End : EndIf
 
 ; Load a plain email from disk (you can use the generated from message_demo1 or some other eml-file (maybe an exported thunderbird mail)
@@ -60,3 +60,10 @@ Debug("Body Text (max 256B): >" + Left(*message\Getplain(), 256) + "<")
 
 End
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 31
+; FirstLine = 12
+; Folding = -
+; EnableUnicode
+; EnableXP

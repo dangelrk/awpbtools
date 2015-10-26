@@ -33,7 +33,7 @@ PrintN("")
 Define *msg.AWMessage::Message, mailtext.s
 
 Print("Allocating Message ... ")
-*msg = AWMessage::AllocMessage()
+*msg = AWMessage::New()
 If *msg
   PrintN("success")
   Print("Building Message ... ")
@@ -81,3 +81,10 @@ EndIf
 PrintN("Press return to exit")
 Input()
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 35
+; FirstLine = 32
+; Folding = -
+; EnableUnicode
+; EnableXP

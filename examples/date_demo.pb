@@ -1,5 +1,5 @@
 ;{	 date_demo.pb
-;	 Version 0.3 [2014/11/25]
+;	   Version 0.3 [2014/11/25]
 ;    Copyright (C) 2011 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
@@ -46,3 +46,9 @@ PrintN("Press return to exit")
 Input()
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 1
+; Folding = -
+; EnableUnicode
+; EnableXP

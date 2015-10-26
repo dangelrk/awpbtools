@@ -219,3 +219,12 @@ CompilerEndIf
 UnuseModule AWPBTools_Settings
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 21
+; FirstLine = 17
+; Folding = -------
+; EnableUnicode
+; EnableThread
+; EnableXP
+; EnablePurifier

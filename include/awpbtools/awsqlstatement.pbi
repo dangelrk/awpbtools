@@ -1,6 +1,6 @@
 ;{   awsqlstatement.pbi
-;    Version 0.4 [2014/11/06]
-;    Copyright (C) 2012-14 Ronny Krueger
+;    Version 0.5 [2015/10/26]
+;    Copyright (C) 2012-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -32,7 +32,7 @@ DeclareModule AWSqlStatement
     Reset      ()
   EndInterface
   
-  Declare.i AllocSQLStatement()
+  Declare.i New()
 EndDeclareModule
 
 Module AWSqlStatement
@@ -45,12 +45,11 @@ Module AWSqlStatement
     compiled.s
   EndStructure
   
-  Procedure.i AllocSQLStatement()
+  Procedure.i New()
     Protected *this.sSQLStatement
   
-    *this = AllocateMemory(SizeOf(sSQLStatement))
+    *this = AllocateStructure(sSQLStatement)
     If *this
-      InitializeStructure(*this, sSQLStatement)
       *this\vt       = ?VT_SQLStatement
       *this\sql      = ""
       *this\compiled = ""
@@ -60,10 +59,9 @@ Module AWSqlStatement
   
     ProcedureReturn #Null
   EndProcedure
-  Procedure.i SQLStatement_Destroy(*this.sSQLStatement)
+  Procedure SQLStatement_Destroy(*this.sSQLStatement)
     ClearMap(*this\bound())
-    FreeMemory(*this)
-    ProcedureReturn #Null
+    FreeStructure(*this)
   EndProcedure
   Procedure   SQLStatement_SetSQL(*this.sSQLStatement, sqlcmd.s)
     *this\sql      = sqlcmd
@@ -147,3 +145,8 @@ EndModule
 
   
 	
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 2
+; Folding = ---
+; EnableUnicode
+; EnableXP

@@ -1,6 +1,6 @@
 ;{   awnetwork.pbi
-;    Version 0.7 [2014/11/24]
-;    Copyright (C) 2013-14 Ronny Krueger
+;    Version 0.8 [2015/10/26]
+;    Copyright (C) 2013-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -137,7 +137,7 @@ DeclareModule AWNetwork
     Execute.i               (cmd.s, CheckEndMode.i, retries.i = 1)
   EndInterface
   
-  Declare.i AllocConnection()
+  Declare.i New()
   
   Define initialized.i
 EndDeclareModule
@@ -215,10 +215,10 @@ Module AWNetwork
     Int(X / 256) + (Int(Mod(X, 256)) << 8)
   EndMacro
   
-  Procedure.i AllocConnection()
+  Procedure.i New()
     Protected *this.sConnection
   
-    *this = AllocateMemory(SizeOf(sConnection))
+    *this = AllocateStructure(sConnection)
     If *this
       *this\vt               = ?Connection_VT
       *this\Received         = #Null
@@ -240,7 +240,7 @@ Module AWNetwork
       If *this\Buffer <> #Null
         ProcedureReturn *this
       Else
-        FreeMemory(*this)
+        FreeStructure(*this)
       EndIf
     EndIf
   
@@ -970,8 +970,7 @@ Debug text + " (Error Code: " + Str(errcode) + ")"
   Procedure   Destroy(*this.sConnection)
     ResetReceiveBuffer(*this)
     If *this\Buffer : FreeMemory(*this\Buffer) : EndIf
-    ClearStructure(*this, sConnection)
-    FreeMemory(*this)
+    FreeStructure(*this)
   EndProcedure
 
   DataSection
@@ -1008,3 +1007,10 @@ EndModule
 AWNetwork::initialized = InitNetwork()
 ;}
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 972
+; FirstLine = 959
+; Folding = -----------
+; EnableUnicode
+; EnableXP

@@ -29,7 +29,7 @@ XIncludeFile "../include/awpbtools/awpbtools.pbi"
 
 Define *message.AWMessage::Message
 
-*message = AWMessage::AllocMessage()
+*message = AWMessage::New()
 If *message = #Null : End : EndIf
 
 ; Create an email message, basic usage
@@ -56,3 +56,10 @@ End
 
 ; done, check the created file
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 31
+; FirstLine = 8
+; Folding = -
+; EnableUnicode
+; EnableXP

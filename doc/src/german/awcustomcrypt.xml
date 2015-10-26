@@ -39,7 +39,7 @@
 			char *LibLicence()@linebreak
 		@endcode @endindent
 	</description>
-	<command name="AllocCustomCrypt">
+	<command name="New">
 		<description>
 			Initialisiert ein CustomCrypt-Objekt.
 			Das Objekt muss nach der Benutzung mit der Member-Funktion @refmember(Destroy) freigegeben werden.

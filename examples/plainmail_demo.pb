@@ -33,7 +33,7 @@ PrintN("")
 Define *msg.AWMessage::Message
 
 Print("Allocating Message ... ")
-*msg = AWMessage::AllocMessage()
+*msg = AWMessage::New()
 If *msg
   PrintN("success")
   Print("Building Message ... ")
@@ -75,3 +75,10 @@ PrintN("Press return to exit")
 Input()
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 35
+; FirstLine = 27
+; Folding = -
+; EnableUnicode
+; EnableXP

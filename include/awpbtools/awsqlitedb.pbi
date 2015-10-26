@@ -1,6 +1,6 @@
 ;{   awsqlitedb.pbi
-;    Version 0.5 [2014/10/24]
-;    Copyright (C) 2012-14 Ronny Krueger
+;    Version 0.6 [2015/10/26]
+;    Copyright (C) 2012-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -60,7 +60,7 @@ DeclareModule AWSQLiteDB
     LoadMemoryDB.i			(filename.s)
   EndInterface
   
-  Declare.i AllocSQLiteDB()
+  Declare.i New()
   Declare.s SQLiteLibVersion()
   Declare.i SQLiteAvailable()
 EndDeclareModule
@@ -202,10 +202,10 @@ Module AWSqliteDB
     TransactionActive.i
   EndStructure
   
-  Procedure.i AllocSQLiteDB()
+  Procedure.i New()
     Protected *this.sSQLiteDB
   
-    *this = AllocateMemory(SizeOf(sSQLiteDB))
+    *this = AllocateStructure(sSQLiteDB)
     If *this
       *this\vt                = ?SQLiteDB_VT
       *this\Handle            = #Null
@@ -386,11 +386,10 @@ Module AWSqliteDB
   
   	ProcedureReturn #False
   EndProcedure
-  Procedure.i SQLiteDB_Destroy(*this.sSQLiteDB)
+  Procedure   SQLiteDB_Destroy(*this.sSQLiteDB)
     SQLiteDB_CloseDB(*this)
   
-    FreeMemory(*this)
-    ProcedureReturn #Null
+    FreeStructure(*this)
   EndProcedure
   Procedure.i SQLiteDB_Handle(*this.sSQLiteDB)
     ProcedureReturn *this\Handle
@@ -440,7 +439,7 @@ Module AWSqliteDB
   Procedure.i SQLiteDB_PrepareStatement(*this.sSQLiteDB, sqlcmd.s)
     Protected *stat.AWSqlStatement::SQLStatement
   
-    *stat = AWSqlStatement::AllocSQLStatement()
+    *stat = AWSqlStatement::New()
     If *stat
       *stat\SetSQL(sqlcmd)
     EndIf
@@ -598,3 +597,10 @@ CompilerElse
   UseSQLiteDatabase()
 CompilerEndIf
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 441
+; FirstLine = 437
+; Folding = --------------
+; EnableUnicode
+; EnableXP

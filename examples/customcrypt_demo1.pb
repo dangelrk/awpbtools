@@ -1,5 +1,5 @@
 ﻿;{	 customcrypt_demo1.pb
-;	 Version 0.3 [2014/11/25]
+;	   Version 0.3 [2014/11/25]
 ;    Copyright (C) 2011 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
@@ -35,7 +35,7 @@ PrintN("AWPB-Tools CustomCrypt-Demo")
 PrintN("")
 
 Print("Allocating Object & Opening Library ... ")
-*lib = AWCustomCrypt::AllocCustomCrypt("CusCrypt1.dll")
+*lib = AWCustomCrypt::New("CusCrypt1.dll")
 If *lib
   PrintN("success")
   PrintN("Library Name:      " + *lib\LibName())
@@ -65,3 +65,10 @@ PrintN("Press return to exit")
 Input()
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 37
+; FirstLine = 17
+; Folding = -
+; EnableUnicode
+; EnableXP

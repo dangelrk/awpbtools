@@ -37,7 +37,7 @@ If AWMediaInfo::InitLibrary("E:\Dev\EMPIS\src\AWPBTools\examples")
 	PrintN("success")
 
 	Print("Allocating MediaInfo-Object ... ")
-	*mi = AWMediaInfo::AllocMediaInfo()
+	*mi = AWMediaInfo::New()
 	If *mi
 		PrintN("success")
 		PrintN("Dateiname (mit absoluten oder relativen Pfad) eingeben: ")
@@ -73,3 +73,10 @@ PrintN("Press return to exit")
 Input()
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 39
+; FirstLine = 25
+; Folding = -
+; EnableUnicode
+; EnableXP

@@ -1,6 +1,6 @@
 ﻿;{   awcustomcrypt.pbi
-;    Version 0.1 [2014/11/05]
-;    Copyright (C) 2014 Ronny Krüger
+;    Version 0.2 [2015/10/26]
+;    Copyright (C) 2014-15 Ronny Krüger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -54,7 +54,7 @@ DeclareModule AWCustomCrypt
     DecodeStr.s    (*buf, buflen.i, *userdata = #Null)
   EndInterface
   
-  Declare.i AllocCustomCrypt(libname.s, altpath.s = "")
+  Declare.i New(libname.s, altpath.s = "")
 EndDeclareModule
 
 Module AWCustomCrypt
@@ -111,7 +111,7 @@ Module AWCustomCrypt
   	
   	ProcedureReturn res
   EndProcedure
-  Procedure.i AllocCustomCrypt(libname.s, altpath.s = "")
+  Procedure.i New(libname.s, altpath.s = "")
     Protected *this.sCustomCrypt
   
     *this = AllocateStructure(sCustomCrypt)
@@ -307,3 +307,9 @@ Module AWCustomCrypt
 EndModule
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 2
+; Folding = ----
+; EnableUnicode
+; EnableXP

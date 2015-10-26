@@ -11,7 +11,7 @@
 		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
 		@refconstant(Use_AWImap, AWPBTools_Settings) definiert werden.
 	</description>
-	<command name="AllocIMAPClient">
+	<command name="New">
 		<description>
 			Initialisiert ein IMAPClient-Objekt, das den IMAP Clienten darstellt und die Funktionen zum Zugriff
 			auf einen IMAP-Server zur Verfügung stellt.

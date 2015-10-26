@@ -1,6 +1,6 @@
 ;{ awsupport.pbi
-;  Version 0.5 [2014/08/11]
-;  Copyright (C) 2014 Ronny Krueger
+;  Version 0.6 [2015/10/26]
+;  Copyright (C) 2014-15 Ronny Krueger
 ;
 ;  This file is part of AWPB-Tools.
 ;
@@ -17,6 +17,8 @@
 ;  You should have received a copy of the GNU Lesser General Public License
 ;  along with AWPB-Tools.  If not, see <http://www.gnu.org/licenses/>.
 ;}
+
+UseMD5Fingerprint()
 
 DeclareModule AWSupport
   #IP_NONE    = 0
@@ -223,21 +225,24 @@ EndProcedure
     EndIf
   EndProcedure
   Procedure.s CalcMD5(string.s, type.i = #PB_Ascii)
-    Protected res.s, *bin, len.i, buflen.i
-    
-    res    = ""
-    len    = Len(string)
-    buflen = StringByteLength(string, type)
-    If (len > 0) And (buflen > 0)
-      *bin = AllocateMemory(buflen + 2)
-      If *bin <> #Null
-        PokeS(*bin, string, len, type)
-        res = MD5Fingerprint(*bin, buflen)
-        FreeMemory(*bin)
-      EndIf
-    EndIf
-    
-    ProcedureReturn res
+		Protected res.s
+;  		, *bin, len.i, buflen.i
+;     
+;     res    = ""
+;     len    = Len(string)
+;     buflen = StringByteLength(string, type)
+;     If (len > 0) And (buflen > 0)
+;       *bin = AllocateMemory(buflen + 2)
+;       If *bin <> #Null
+;         PokeS(*bin, string, len, type)
+;         res = Fingerprint(*bin, buflen, #PB_Cipher_MD5)
+;         FreeMemory(*bin)
+;       EndIf
+;     EndIf
+  	
+  	res = StringFingerprint(string, #PB_Cipher_MD5, 0, type)
+  	
+  	ProcedureReturn res
   EndProcedure
   Procedure.s GetLine(txt.s, start.i, *newstart)
     Protected res.s, p.i, l.i
@@ -342,8 +347,8 @@ EndProcedure
     *HMAC   = AllocateMemory(SizeOf(HMAC_DATA))
     *NewKey = AllocateMemory(#HashBlockSize)
     If KeySize > #HashBlockSize
-      Fingerprint = ExamineMD5Fingerprint(#PB_Any)
-      NextFingerprint(Fingerprint, *Key, KeySize)
+      Fingerprint = StartFingerprint(#PB_Any, #PB_Cipher_MD5)
+      AddFingerprintBuffer(Fingerprint, *Key, KeySize)
       HashString  = FinishFingerprint(Fingerprint)
       *Hash       = ConvertHexToBin(HashString)
       CopyMemory(*Hash, *NewKey, #HashByteSize)
@@ -358,24 +363,24 @@ EndProcedure
       PokeB(*IKeyPad + Index, PeekB(*NewKey + Index) ! $36)
     Next
     FreeMemory(*NewKey)
-    *HMAC\Fingerprint = ExamineMD5Fingerprint(#PB_Any)
-    NextFingerprint(*HMAC\Fingerprint, *IKeyPad, #HashBlockSize)
+    *HMAC\Fingerprint = StartFingerprint(#PB_Any, #PB_Cipher_MD5)
+    AddFingerprintBuffer(*HMAC\Fingerprint, *IKeyPad, #HashBlockSize)
     FreeMemory(*IKeyPad)
     
     ProcedureReturn *HMAC
   EndProcedure
   Procedure   NextHMAC(*HMAC.HMAC_DATA, *Message, MessageSize.i = -1)
     If MessageSize = -1 : MessageSize = MemorySize(*Message) : EndIf
-    If MessageSize > 0 : NextFingerprint(*HMAC\Fingerprint, *Message, MessageSize) : EndIf
+    If MessageSize > 0 : AddFingerprintBuffer(*HMAC\Fingerprint, *Message, MessageSize) : EndIf
   EndProcedure
   Procedure.s FinishHMAC(*HMAC.HMAC_DATA)
     Protected HashString.s, *Hash, Fingerprint.i
     
     HashString  = FinishFingerprint(*HMAC\Fingerprint)
     *Hash       = ConvertHexToBin(HashString)
-    Fingerprint = ExamineMD5Fingerprint(#PB_Any)
-    NextFingerprint(Fingerprint, *HMAC\OKeyPad, #HashBlockSize)
-    NextFingerprint(Fingerprint, *Hash, #HashByteSize)
+    Fingerprint = StartFingerprint(#PB_Any, #PB_Cipher_MD5)
+    AddFingerprintBuffer(Fingerprint, *HMAC\OKeyPad, #HashBlockSize)
+    AddFingerprintBuffer(Fingerprint, *Hash, #HashByteSize)
     HashString = FinishFingerprint(Fingerprint)
     FreeMemory(*Hash)
     FreeMemory(*HMAC\OKeyPad)
@@ -410,3 +415,8 @@ EndModule
   
 	
 	
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 2
+; Folding = -----
+; EnableUnicode
+; EnableXP

@@ -1,4 +1,4 @@
-;{    awlocale.pbi
+;{   awlocale.pbi
 ;    Version 0.3 [2014/08/11]
 ;    Copyright (C) 2011-14 Ronny Krueger
 ;
@@ -140,3 +140,9 @@ Module AWLocale
 EndModule
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; FirstLine = 27
+; Folding = --
+; EnableUnicode
+; EnableXP

@@ -7,7 +7,7 @@
 		@refconstant(Use_AWZipArc, AWPBTools_Settings) definiert werden.
 	</description>
 	<version>Version 0.4</version>
-	<command name="AllocZIPArchive">
+	<command name="New">
 		<description>
 			Initialisiert ein ZIPArchive-Objekt, das das ZIP-Archiv darstellt und die Funktionen zum Hinzufügen
 			von Dateien zur Verfügung stellt.

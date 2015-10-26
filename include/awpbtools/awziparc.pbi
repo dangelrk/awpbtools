@@ -1,6 +1,6 @@
 ;{   awziparc.pbi
-;    Version 0.4 [2014/08/12]
-;    Copyright (C) 2011-14 Ronny Krueger
+;    Version 0.5 [2015/10/26]
+;    Copyright (C) 2011-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -20,6 +20,8 @@
 
 XIncludeFile "awzip.pbi"
 
+UseCRC32Fingerprint()
+
 DeclareModule AWZipArc
   Interface ZIPArchive
     Destroy        ()
@@ -33,7 +35,7 @@ DeclareModule AWZipArc
     SaveZIP.i      (filename.s)
   EndInterface
   
-  Declare.i AllocZIPArchive()
+  Declare.i New()
 EndDeclareModule
 
 Module AWZipArc
@@ -146,24 +148,23 @@ Module AWZipArc
     ProcedureReturn res
   EndProcedure
   
-  Procedure.i AllocZIPArchive()
+  Procedure.i New()
     Protected *this.sZIPArchive
     
-    *this = AllocateMemory(SizeOf(sZIPArchive))
+    *this = AllocateStructure(sZIPArchive)
     If *this 
       *this\vt    = ?VT_ZIPArchive
       *this\build = #Null
-      *this\arc   = AllocateMemory(SizeOf(Archive))
+      *this\arc   = AllocateStructure(Archive)
       If *this\arc
-        InitializeStructure(*this\arc, Archive)
         ProcedureReturn *this
       EndIf
-      FreeMemory(*this)
+      FreeStructure(*this)
     EndIf
     
     ProcedureReturn #Null
   EndProcedure
-  Procedure   Clear(*this.sZIPArchive, onlybuild.i)
+  Procedure   ZipArc_Clear(*this.sZIPArchive, onlybuild.i)
     If Not onlybuild
       ForEach *this\arc\Files()
         If *this\arc\Files()\CompData
@@ -176,11 +177,11 @@ Module AWZipArc
       Next
       ClearList(*this\arc\Files())
       ClearList(*this\arc\CDir())  
-      InitializeStructure(*this\arc, Archive)
+      ClearStructure(*this\arc, Archive)
     EndIf
     If *this\build : FreeMemory(*this\build) : *this\build = #Null : EndIf
   EndProcedure
-  Procedure.i CalcArcSize(*this.sZIPArchive)
+  Procedure.i ZipArc_CalcArcSize(*this.sZIPArchive)
     Protected res.i
     
     ; Berechnung der Größe des resultierenden Archives
@@ -197,12 +198,12 @@ Module AWZipArc
     
     ProcedureReturn res
   EndProcedure
-  Procedure   SetComment(*this.sZIPArchive, comment.s)
+  Procedure   ZipArc_SetComment(*this.sZIPArchive, comment.s)
     If *this\arc
       *this\arc\EOCDir\Comment = comment
     EndIf
   EndProcedure
-  Procedure.i AddFile(*this.sZIPArchive, FileName.s, EntryName.s, Comment.s, CompressionRatio.i)
+  Procedure.i ZipArc_AddFile(*this.sZIPArchive, FileName.s, EntryName.s, Comment.s, CompressionRatio.i)
     Protected file.i, length.i, *buf, ok.i, destLen.i, *dest, c2.i, store.b, filedate.i, fileflags.l
     
     If CompressionRatio < AWZip::#COMP_NONE : CompressionRatio = AWZip::#COMP_NONE : EndIf
@@ -211,7 +212,7 @@ Module AWZipArc
     ok   = #False
     *buf = #Null
     If FileName
-      If EntryName = #NULL$
+      If EntryName = #Null$
         EntryName = GetFilePart(FileName)
       EndIf
       
@@ -241,7 +242,7 @@ Module AWZipArc
         \Method     = 8                                         ; Deflate (or 0 if not compressed)
         \ModTime    = TimeToDosTime(filedate)
         \ModDate    = DateToDosDate(filedate)
-        \Crc32      = CRC32Fingerprint(*buf, length)
+        \Crc32      = Val("$" + Fingerprint(*buf, length, #PB_Cipher_CRC32))
         \CompSize   = 0
         \OrgSize    = length
         \FNameLen   = Len(EntryName)
@@ -283,7 +284,7 @@ Module AWZipArc
     
     ProcedureReturn ok
   EndProcedure
-  Procedure.i AddBinary(*this.sZIPArchive, *binary, binsize.i, EntryName.s, Comment.s, CompressionRatio.i)
+  Procedure.i ZipArc_AddBinary(*this.sZIPArchive, *binary, binsize.i, EntryName.s, Comment.s, CompressionRatio.i)
     Protected file.i, length.i, *buf, ok.i, destLen.i, *dest, c2.i, store.b, filedate.i, fileflags.l
     
     If CompressionRatio < AWZip::#COMP_NONE : CompressionRatio = AWZip::#COMP_NONE : EndIf
@@ -291,7 +292,7 @@ Module AWZipArc
         
     ok   = #False
     *buf = #Null
-    If *binary And binsize And EntryName <> #NULL$
+    If *binary And binsize And EntryName <> #Null$
       filedate  = Date()
       fileflags = 0
       *buf      = *binary
@@ -304,7 +305,7 @@ Module AWZipArc
         \Method     = 8                                         ; Deflate (or 0 if not compressed)
         \ModTime    = TimeToDosTime(filedate)
         \ModDate    = DateToDosDate(filedate)
-        \Crc32      = CRC32Fingerprint(*buf, length)
+        \Crc32      = Val("$" + Fingerprint(*buf, length, #PB_Cipher_CRC32))
         \CompSize   = 0
         \OrgSize    = length
         \FNameLen   = Len(EntryName)
@@ -351,7 +352,7 @@ Module AWZipArc
     
     ProcedureReturn ok
   EndProcedure
-  Procedure.i Build(*this.sZIPArchive)
+  Procedure.i ZipArc_Build(*this.sZIPArchive)
     Protected len.i, i.i, *buf
     
     ; erzeugt das ZIP-Archiv komplett im Speicher
@@ -359,7 +360,7 @@ Module AWZipArc
     len = 0
     If *this\build : FreeMemory(*this\build) : *this\build = #Null : EndIf
     If ListSize(*this\arc\Files())
-      *this\build = AllocateMemory(CalcArcSize(*this) + 2)
+      *this\build = AllocateMemory(ZipArc_CalcArcSize(*this) + 2)
       *buf        = *this\build
       If *buf
         ClearList(*this\arc\CDir())                                ; CentralDirectory des Archivs erzeugen
@@ -436,13 +437,13 @@ Module AWZipArc
     
     ProcedureReturn #False
   EndProcedure
-  Procedure.i GetZIP(*this.sZIPArchive)
+  Procedure.i ZipArc_GetZIP(*this.sZIPArchive)
     ProcedureReturn *this\build
   EndProcedure
-  Procedure.i GetZIPSize(*this.sZIPArchive)
+  Procedure.i ZipArc_GetZIPSize(*this.sZIPArchive)
     ProcedureReturn *this\buildsize
   EndProcedure
-  Procedure.i SaveZIP(*this.sZIPArchive, filename.s)
+  Procedure.i ZipArc_SaveZIP(*this.sZIPArchive, filename.s)
     Protected file.i
     
     If *this\build And *this\buildsize
@@ -456,26 +457,32 @@ Module AWZipArc
     
     ProcedureReturn #False
   EndProcedure
-  Procedure.i Destroy(*this.sZIPArchive)
-    Clear(*this, #False)
-    FreeMemory(*this\arc)  
-    FreeMemory(*this)
-    ProcedureReturn #Null
+  Procedure ZipArc_Destroy(*this.sZIPArchive)
+    ZipArc_Clear(*this, #False)
+    FreeStructure(*this\arc)
+    FreeStructure(*this)
   EndProcedure
   
   DataSection
     VT_ZIPArchive:
-      Data.i @Destroy()
-      Data.i @Clear()
-      Data.i @SetComment()
-      Data.i @AddFile()
-      Data.i @AddBinary()
-      Data.i @Build()  
-      Data.i @GetZIP()
-      Data.i @GetZIPSize()
-      Data.i @SaveZIP()
-      Data.i @CalcArcSize()
+      Data.i @ZipArc_Destroy()
+      Data.i @ZipArc_Clear()
+      Data.i @ZipArc_SetComment()
+      Data.i @ZipArc_AddFile()
+      Data.i @ZipArc_AddBinary()
+      Data.i @ZipArc_Build()  
+      Data.i @ZipArc_GetZIP()
+      Data.i @ZipArc_GetZIPSize()
+      Data.i @ZipArc_SaveZIP()
+      Data.i @ZipArc_CalcArcSize()
   EndDataSection
 EndModule
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 161
+; FirstLine = 147
+; Folding = ----
+; EnableUnicode
+; EnableXP

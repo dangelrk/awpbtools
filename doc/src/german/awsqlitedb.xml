@@ -11,7 +11,7 @@
 		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
 		@refconstant(Use_AWSQLiteDB, AWPBTools_Settings) definiert werden.
 	</description>
-	<command name="AllocSQLiteDB">
+	<command name="New">
 		<description>
 			Initialisiert ein SQLiteDB-Objekt, das für den Zugriff auf eine Datenbank dient. @linebreak
 			Das Objekt muss nach der Benutzung mit der Member-Funktion @refmember(Destroy,SQLiteDB) freigegeben werden.

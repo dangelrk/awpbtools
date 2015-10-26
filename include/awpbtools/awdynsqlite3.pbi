@@ -502,3 +502,9 @@ Module AWDynSQLite
 EndModule
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 1
+; Folding = ------
+; EnableUnicode
+; EnableXP

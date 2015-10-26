@@ -33,7 +33,7 @@ PrintN("")
 Define *msg.AWMessage::Message, file.s, loaded.b, *attlist.AWMessage::AttList, *attit.AWMessage::AttList, folder.s
 
 Print("Allocating Message ... ")
-*msg = AWMessage::AllocMessage()
+*msg = AWMessage::New()
 If *msg
   PrintN("success")
   file = OpenFileRequester("Mail auswählen", "", "EML-Files (*.EML)|*.EML|Binary MailFiles (*.BIN)|*.BIN", 0)
@@ -101,3 +101,10 @@ PrintN("Press return to exit")
 Input()
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 35
+; FirstLine = 32
+; Folding = -
+; EnableUnicode
+; EnableXP

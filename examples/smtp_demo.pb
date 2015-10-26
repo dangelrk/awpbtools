@@ -51,7 +51,7 @@ Else
 EndIf
   
 Print("Allocating Message ... ")
-*msg = AWMessage::AllocMessage()
+*msg = AWMessage::New()
 If *msg
   PrintN("success")
   file = OpenFileRequester("Please choose file to load", "", "EML-Files (*.eml)|*.eml", 0)
@@ -60,7 +60,7 @@ If *msg
     If *msg\LoadEML(file)  
       PrintN("done")
       Print("Allocating SMTP-Client ... ")
-      *smtp = AWSmtp::AllocSMTPClient()
+      *smtp = AWSmtp::New()
       If *smtp
         PrintN("success")
         *smtp\SetHost("HOST", 25)    ;- Set  Mailserver und Port eintragen
@@ -114,3 +114,10 @@ PrintN("Press return to exit")
 Input()
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 62
+; FirstLine = 59
+; Folding = -
+; EnableUnicode
+; EnableXP

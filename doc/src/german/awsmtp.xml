@@ -11,7 +11,7 @@
 		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
 		@refconstant(Use_AWSmtp, AWPBTools_Settings) definiert werden.
 	</description>
-	<command name="AllocSMTPClient">
+	<command name="New">
 		<description>
 			Initialisiert ein SMTPClient-Objekt, das den SMTP Clienten darstellt und die Funktionen zum Zugriff
 			auf den SMTP-Server zur Verfügung stellt.

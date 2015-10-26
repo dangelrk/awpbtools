@@ -1,6 +1,6 @@
 ;{   awchunkyfile.pbi
-;    Version 0.4 [2014/11/05]
-;    Copyright (C) 2011-14 Ronny Krüger
+;    Version 0.5 [2015/10/26]
+;    Copyright (C) 2011-15 Ronny Krüger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -19,6 +19,8 @@
 ;}
 
 XIncludeFile "awzip.pbi"
+
+UseCRC32Fingerprint()
 
 CompilerIf Defined(AWPBT_EnableChunkyFileCustomEncryption, #PB_Module)
   XIncludeFile "awcustomcrypt.pbi"
@@ -79,7 +81,7 @@ DeclareModule AWChunkyFile
     CompilerEndIf
   EndInterface
   
-  Declare.i AllocChunkyFile()
+  Declare.i New()
 EndDeclareModule
 
 Module AWChunkyFile
@@ -129,6 +131,7 @@ Module AWChunkyFile
     ChunkHdr.sChunkHeader
     ChunkOpen.b
     LastBlockLen.i
+    ChunkCRC.i
     CompilerIf Defined(AWPBT_EnableChunkyFileAES, #PB_Module)
     	UseAES.b
      	*AESKey
@@ -174,14 +177,15 @@ Module AWChunkyFile
   
     ProcedureReturn res
   EndProcedure
-  Procedure.i AllocChunkyFile()
+  Procedure.i New()
     Protected *this.sChunkyFile
   
-    *this = AllocateMemory(SizeOf(sChunkyFile))
+    *this = AllocateStructure(sChunkyFile)
     If *this
       *this\vt                       = ?VT_ChunkyFile
       *this\Mode                     = #MODE_NONE
       *this\Handle                   = #Null
+      *this\ChunkCRC								 = #Null
       *this\ChunkOffset              = -1
       *this\FileHdr\Flags            = 0
       *this\FileHdr\Header           = MakeHdr("####")
@@ -248,12 +252,14 @@ Module AWChunkyFile
   CompilerEndIf
   Procedure.i CloseChunk(*this.sChunkyFile)
     If *this\ChunkOpen
-      If IsFile(*this\Handle)
+    	If IsFile(*this\Handle)
+    		*this\ChunkHdr\CRC32 					 = Val("$" + FinishFingerprint(*this\ChunkCRC))
         *this\ChunkHdr\NextChunkOffset = Loc(*this\Handle)
         FileSeek(*this\Handle, *this\ChunkOffset)
         WriteData(*this\Handle, @*this\ChunkHdr, SizeOf(sChunkHeader))
         FileSeek(*this\Handle, *this\ChunkHdr\NextChunkOffset)
         *this\ChunkOpen = #False
+        *this\ChunkCRC  = #Null
         ProcedureReturn #True
       EndIf
     EndIf
@@ -269,6 +275,7 @@ Module AWChunkyFile
         CloseFile(*this\Handle)
       EndIf
     EndIf
+  	*this\ChunkCRC 								 = #Null
     *this\Mode                     = #MODE_NONE
     *this\Handle                   = #Null
     *this\ChunkOffset              = -1
@@ -288,6 +295,7 @@ Module AWChunkyFile
       If mode = #MODE_WRITE
         *this\Handle = CreateFile(#PB_Any, filename)
         If IsFile(*this\Handle)
+        	*this\ChunkCRC								 = #Null
           *this\FileHdr\Flags            = 0
           *this\FileHdr\Header           = MakeHdr("AWCF")
           *this\FileHdr\UserHeader       = MakeHdr(hdr)
@@ -323,7 +331,8 @@ Module AWChunkyFile
   EndProcedure
   Procedure.i OpenChunk(*this.sChunkyFile, hdr.s)
     If IsFile(*this\Handle) And (*this\mode = #MODE_WRITE)
-      If *this\ChunkOpen : CloseChunk(*this) : EndIf
+    	If *this\ChunkOpen : CloseChunk(*this) : EndIf
+    	*this\ChunkCRC                 = StartFingerprint(#PB_Any, #PB_Cipher_CRC32)
       *this\ChunkHdr\Offset          = Loc(*this\Handle)
       *this\ChunkHdr\CRC32           = 0
       *this\ChunkHdr\DataSize        = 0
@@ -340,7 +349,7 @@ Module AWChunkyFile
   Procedure.i WriteData_(*this.sChunkyFile, *Binary, BinLen.i)
     If *Binary And IsFile(*this\Handle) And (*this\mode = #MODE_WRITE)
       If *this\ChunkOpen
-        *this\ChunkHdr\CRC32    = CRC32Fingerprint(*Binary, BinLen, *this\ChunkHdr\CRC32)
+        AddFingerprintBuffer(*this\ChunkCRC, *Binary, BinLen)
         *this\ChunkHdr\DataSize + BinLen
         If WriteData(*this\Handle, *Binary, BinLen) = BinLen
         	ProcedureReturn #True
@@ -409,7 +418,7 @@ Module AWChunkyFile
       If *this\ChunkOpen And IsFile(*this\Handle)
         dlen = 0
         *dst = #Null
-        scrc = CRC32Fingerprint(*src, slen)   ; Prüfsumme der Originaldaten berechnen
+        scrc = Val("$" + Fingerprint(*src, slen, #PB_Cipher_CRC32))		; Prüfsumme der Originaldaten berechnen
         If complevel < AWZip::#COMP_NONE : complevel = AWZip::#COMP_NONE : EndIf
         If complevel > AWZip::#COMP_MAX  : complevel = AWZip::#COMP_MAX  : EndIf
         If complevel
@@ -437,7 +446,7 @@ Module AWChunkyFile
   					WriteData_(*this, *src, slen)  ; data
   				CompilerEndIf
         Else                                                ; erfolgreich komprimiert
-          dcrc = CRC32Fingerprint(*dst, dlen)               ; Prüfsumme der gepackten Daten berechnen
+        	dcrc = Val("$" + Fingerprint(*dst, dlen, #PB_Cipher_CRC32))	; Prüfsumme der gepackten Daten berechnen
           hdr\OriginalCRC32  = scrc
           hdr\OriginalLength = slen
           hdr\PackedCRC32    = dcrc
@@ -583,7 +592,7 @@ Module AWChunkyFile
   	      	EndIf
   
   	      	If rlen = slen
-  	          crc = CRC32Fingerprint(*src, slen)
+  	          crc = Val("$" + Fingerprint(*src, slen, #PB_Cipher_CRC32))
   	          If crc = scrc
   	            *dst = AWZip::UnpackMemory(*src, slen, @len)
   	            FreeMemory(*src)
@@ -625,7 +634,7 @@ Module AWChunkyFile
   	  EndIf
   
       If (len = dlen) And (len <> 0) And (dlen <> 0)
-        crc = CRC32Fingerprint(*dst, dlen)
+        crc = Val("$" + Fingerprint(*dst, dlen, #PB_Cipher_CRC32))
         If crc = dcrc
           *this\lastblocklen = len
         Else
@@ -736,7 +745,7 @@ Module AWChunkyFile
       *src = AllocateMemory(*this\ChunkHdr\DataSize)
       If *src
         ReadData(*this\Handle, *src, *this\ChunkHdr\DataSize)
-        scrc = CRC32Fingerprint(*src, *this\ChunkHdr\DataSize)
+        scrc = Val("$" + Fingerprint(*src, *this\ChunkHdr\DataSize, #PB_Cipher_CRC32))
         FreeMemory(*src)
         If scrc = *this\ChunkHdr\CRC32
           res = #True
@@ -752,7 +761,7 @@ Module AWChunkyFile
     CompilerIf Defined(AWPBT_EnableChunkyFileAES, #PB_Module)
     	FreeAES(*this)
     CompilerEndIf
-    FreeMemory(*this)
+    FreeStructure(*this)
   EndProcedure
   CompilerIf Defined(AWPBT_EnableChunkyFileJSON, #PB_Module)
     Procedure.i WriteJSON(*this.sChunkyFile, json.i, complevel.i = AWZip::#COMP_STORE)
@@ -976,3 +985,9 @@ EndModule
   
 	
 	
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 764
+; FirstLine = 755
+; Folding = --------------
+; EnableUnicode
+; EnableXP

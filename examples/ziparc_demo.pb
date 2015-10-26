@@ -33,7 +33,7 @@ PrintN("")
 Define *zip.AWZipArc::ZIPArchive
 
 Print("Allocating ZIPArchive ... ")
-*zip = AWZipArc::AllocZIPArchive()
+*zip = AWZipArc::New()
 If *zip
   PrintN("success")
   PrintN("Creating Structured Demo-Archive")
@@ -69,3 +69,10 @@ EndIf
 PrintN("Press return to exit")
 Input()
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 35
+; FirstLine = 21
+; Folding = -
+; EnableUnicode
+; EnableXP

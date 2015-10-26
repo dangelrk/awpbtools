@@ -30,7 +30,7 @@ Define *db.AWSQLiteDB::SQLiteDB, a.i
 OpenConsole()
 PrintN("AWPB_SQLiteDB Demo 1")
 Print("Creating SQLiteDB Object ... ")
-*db = AWSQLiteDB::AllocSQLiteDB()
+*db = AWSQLiteDB::New()
 If *db
 	PrintN("success")
 	Print("Opening database file ... ")
@@ -92,3 +92,10 @@ Input()
 CloseConsole()
 End
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 32
+; FirstLine = 29
+; Folding = -
+; EnableUnicode
+; EnableXP

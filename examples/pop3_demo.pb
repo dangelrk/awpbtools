@@ -49,11 +49,11 @@ Else
 EndIf
   
 Print("Allocating Message ... ")
-*msg = AWMessage::AllocMessage()
+*msg = AWMessage::New()
 If *msg <> #Null
   PrintN("success")
   Print("Allocating POP3-Client ... ")
-  *pop = AWPop3::AllocPOP3Client()
+  *pop = AWPop3::New()
   If *pop
     PrintN("success")
     *pop\SetHost("HOST", 110)                        ;- Set  Mailserver und Port eintragen
@@ -119,3 +119,10 @@ PrintN("Press return to exit")
 Input()
 
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 55
+; FirstLine = 52
+; Folding = -
+; EnableUnicode
+; EnableXP

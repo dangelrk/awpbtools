@@ -1,6 +1,6 @@
 ;{   awsmtp.pbi
-;    Version 0.9 [2014/11/21]
-;    Copyright (C) 2011-14 Ronny Krueger
+;    Version 0.10 [2015/10/26]
+;    Copyright (C) 2011-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -67,7 +67,7 @@ DeclareModule AWSmtp
     
   EndInterface
   
-  Declare.i AllocSMTPClient()
+  Declare.i New()
   Declare.i OpenSSLAvailable()
 EndDeclareModule
 
@@ -84,14 +84,14 @@ Module AWSmtp
     Caps.s
   EndStructure
   
-  Procedure.i AllocSMTPClient()
+  Procedure.i New()
     Protected *this.sSMTPClient, *ci.AWNetwork::ConnInfo
   
-    *this = AllocateMemory(SizeOf(sSMTPClient))
+    *this = AllocateStructure(sSMTPClient)
     If *this
       *this\vt   = ?SMTPClient_VT
       *this\Caps = ""
-      *this\Conn = AWNetwork::AllocConnection()
+      *this\Conn = AWNetwork::New()
       If *this\Conn
         *this\Conn\ClearLog()
         *ci          = *this\Conn\GetConnInfo()
@@ -103,7 +103,7 @@ Module AWSmtp
         
         ProcedureReturn *this
       EndIf
-      FreeMemory(*this)
+      FreeStructure(*this)
     EndIf
   
     ProcedureReturn #Null
@@ -731,7 +731,7 @@ Module AWSmtp
   Procedure   Destroy(*this.sSMTPClient)
     DisConnect(*this)
     If *this\Conn : *this\Conn\Destroy() : EndIf
-    FreeMemory(*this)
+    FreeStructure(*this)
   EndProcedure
   Procedure.s GetLog(*this.sSMTPClient)
 		ProcedureReturn *this\Conn\GetLog()
@@ -776,3 +776,10 @@ Module AWSmtp
   EndDataSection
 EndModule
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 93
+; FirstLine = 89
+; Folding = ---------
+; EnableUnicode
+; EnableXP

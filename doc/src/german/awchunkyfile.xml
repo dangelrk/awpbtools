@@ -17,7 +17,7 @@
 		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
 		@refconstant(Use_AWChunkyFile, AWPBTools_Settings) definiert werden.
 	</description>
-	<command name="AllocChunkyFile">
+	<command name="New">
 		<description>
 			Initialisiert ein ChunkyFile-Objekt, das die Funktionen zum Erzeugen und Lesen dieser Dateien zur Verfügung stellt.
 			Das Objekt muss nach der Benutzung mit der Member-Funktion @refmember(Destroy, ChunkyFile) freigegeben werden.

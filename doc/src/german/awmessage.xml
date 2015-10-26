@@ -11,7 +11,7 @@
 		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
 		@refconstant(Use_AWMessage, AWPBTools_Settings) definiert werden.
 	</description>
-	<command name="AllocMessage">
+	<command name="New">
 		<description>
 			Initialisiert ein Message-Objekt, das die eMail darstellt und die Funktionen zur Bearbeitung
 			der Mail zur Verfügung stellt.
@@ -45,7 +45,7 @@
 			<arg index="1" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result pointer="yes" type="AttList">Zeiger auf eine AWMessage::AttList - Struktur.</result>
 			<example name="Beispiel.pb">
-*msgobj.AWMessage::Message = AWMessage::AllocMessage()
+*msgobj.AWMessage::Message = AWMessage::New()
 *liste.AWMessage::AttList = *msgobj\BuildAttachmentList()
 If *liste
 	While *liste
