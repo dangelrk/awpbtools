@@ -19,6 +19,7 @@
 ;}
 
 XIncludeFile "awsupport.pbi"
+XIncludeFile "awinternal.pbi"
 
 ;- Library-Definition
 ; { ProcedureC.i InitLib(*userdata)
@@ -119,28 +120,12 @@ Module AWCustomCrypt
       *this\vt                       = ?VT_CustomCrypt
       *this\lib\Handle               = #Null
       
-      CompilerSelect #PB_Compiler_OS
-        CompilerCase #PB_OS_Windows
-          If altpath <> ""
-            *this\lib\Handle = OpenLibrary(#PB_Any, AWSupport::CombinePath(altpath, libname))
-        	EndIf
-  				If Not IsLibrary(*this\lib\Handle)
-  				  *this\lib\Handle = OpenLibrary(#PB_Any, libname)
-  				EndIf
-        CompilerCase #PB_OS_Linux
-        	If altpath <> ""
-            *this\lib\Handle = OpenLibrary(#PB_Any, AWSupport::CombinePath(altpath, libname))
-        	EndIf
-          If Not IsLibrary(*this\lib\Handle)
-            *this\lib\Handle = OpenLibrary(#PB_Any, libname)
-  	        If Not IsLibrary(*this\lib\Handle)
-              *this\lib\Handle = OpenLibrary(#PB_Any, "./" + libname)
-  	          If Not IsLibrary(*this\lib\Handle)
-                *this\lib\Handle = OpenLibrary(#PB_Any, "/usr/lib/" + libname)
-  	          EndIf
-  	        EndIf
-  	      EndIf
-      CompilerEndSelect
+	    CompilerSelect #PB_Compiler_OS
+	      CompilerCase #PB_OS_Windows
+	      	*this\lib\Handle = AWInternal::OpenSharedLibrary(libname, altpath)
+	      CompilerCase #PB_OS_Linux
+	      	*this\lib\Handle = AWInternal::OpenSharedLibrary(libname, altpath)
+	    CompilerEndSelect
 
       If IsLibrary(*this\lib\Handle)
       	With *this\lib
@@ -309,7 +294,8 @@ EndModule
 
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 2
+; CursorPosition = 22
+; FirstLine = 1
 ; Folding = ----
 ; EnableUnicode
 ; EnableXP

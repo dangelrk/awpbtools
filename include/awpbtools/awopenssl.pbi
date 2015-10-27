@@ -153,7 +153,7 @@
 ; Note: this is a reduced interface just to satisfy use with pop3/smtp
 ;}
 
-XIncludeFile "awpbtools.pbi"
+XIncludeFile "awinternal.pbi"
 
 DeclareModule AWOpenSSL
   #SSL_ERROR_NONE             = 0
@@ -306,50 +306,16 @@ Debug "Entry " + Str(a) + " = " + Str(PeekI(*p))
   Procedure.i Init(alternatepath.s = "")
     ClearStructure(@LibSSL, libssl_table)
     ClearStructure(@LibSSLUtil, libsslutil_table)
-
+    
     CompilerSelect #PB_Compiler_OS
       CompilerCase #PB_OS_Windows
-      	If alternatepath <> ""
-      		LibSSL\LibHandle = OpenLibrary(#PB_Any, alternatepath + "\ssleay32.dll")
-      		If Not IsLibrary(LibSSL\LibHandle)
-        		LibSSL\LibHandle = OpenLibrary(#PB_Any, alternatepath + "\libssl32.dll")
-      		EndIf
-      		LibSSLUtil\LibHandle = OpenLibrary(#PB_Any, alternatepath + "\libeay32.dll")
-      	EndIf
-        If Not IsLibrary(LibSSL\LibHandle)
-          LibSSL\LibHandle = OpenLibrary(#PB_Any, "ssleay32.dll")
-          If Not IsLibrary(LibSSL\LibHandle)
-            LibSSL\LibHandle = OpenLibrary(#PB_Any, "libssl32.dll")
-          EndIf
-        EndIf
-        If Not IsLibrary(LibSSLUtil\LibHandle)
-          LibSSLUtil\LibHandle = OpenLibrary(#PB_Any, "libeay32.dll")
-        EndIf
+      	LibSSL\LibHandle = AWInternal::OpenSharedLibrary("ssleay32.dll", alternatepath)
+      	LibSSLUtil\LibHandle = AWInternal::OpenSharedLibrary("libeay32.dll", alternatepath)
       CompilerCase #PB_OS_Linux
-      	If alternatepath <> ""
-          LibSSL\LibHandle = OpenLibrary(#PB_Any, alternatepath + "/libssl.so")
-          LibSSLUtil\LibHandle = OpenLibrary(#PB_Any, alternatepath + "/libcrypto.so")
-      	EndIf
-        If Not IsLibrary(LibSSL\LibHandle)
-          LibSSL\LibHandle = OpenLibrary(#PB_Any, "libssl.so")
-          If Not IsLibrary(LibSSL\LibHandle)
-            LibSSL\LibHandle = OpenLibrary(#PB_Any, "./libssl.so")
-            If Not IsLibrary(LibSSL\LibHandle)
-              LibSSL\LibHandle = OpenLibrary(#PB_Any, "/usr/lib/libssl.so")
-            EndIf
-          EndIf
-        EndIf
-        If Not IsLibrary(LibSSLUtil\LibHandle)
-          LibSSLUtil\LibHandle = OpenLibrary(#PB_Any, "libcrypto.so")
-          If Not IsLibrary(LibSSLUtil\LibHandle)
-            LibSSLUtil\LibHandle = OpenLibrary(#PB_Any, "./libcrypto.so")
-            If Not IsLibrary(LibSSLUtil\LibHandle)
-              LibSSLUtil\LibHandle = OpenLibrary(#PB_Any, "/usr/lib/libcrypto.so")
-            EndIf
-          EndIf
-        EndIf
+      	LibSSL\LibHandle = AWInternal::OpenSharedLibrary("libssl.so", alternatepath)
+      	LibSSLUtil\LibHandle = AWInternal::OpenSharedLibrary("libcrypto.so", alternatepath)
     CompilerEndSelect
-  
+    
     If IsLibrary(LibSSL\LibHandle)
     	With LibSSL
         \SSL_get_error           = GetFunction(\LibHandle, "SSL_get_error")
@@ -533,3 +499,10 @@ EndModule
 AWPBT_EnableOpenSSL::initialized = AWOpenSSL::InitSSLInterface(AWPBT_EnableOpenSSL::altpath)
 ;}
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 155
+; FirstLine = 129
+; Folding = -------
+; EnableUnicode
+; EnableXP

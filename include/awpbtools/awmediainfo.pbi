@@ -18,6 +18,8 @@
 ;    along with AWPB-Tools.  If not, see <http://www.gnu.org/licenses/>.
 ;}
 
+XIncludeFile "awinternal.pbi"
+
 DeclareModule AWMediaInfo
   Enumeration
     #Stream_General
@@ -83,7 +85,9 @@ Module AWMediaInfo
   Prototype   Proto_MediaInfoA_Close(*Handle)
   Prototype.i Proto_MediaInfoA_Count_Get(*Handle, Streamkind.i, StreamNumber.i)
   ;}
-
+  
+  Define initialized.i
+  
   Structure sMediaInfo
     *vt.VT
     
@@ -128,30 +132,14 @@ Module AWMediaInfo
   EndProcedure
   Procedure.i InitLibrary(alternatepath.s = "")
     ClearStructure(@LibMediaInfo, MILibrary)
-  
+
     CompilerSelect #PB_Compiler_OS
       CompilerCase #PB_OS_Windows
-      	If alternatepath <> ""
-      		LibMediaInfo\LibHandle = OpenLibrary(#PB_Any, alternatepath + "\mediainfo.dll")
-      	EndIf
-				If Not IsLibrary(LibMediaInfo\LibHandle)
-	      	LibMediaInfo\LibHandle = OpenLibrary(#PB_Any, "mediainfo.dll")
-	      EndIf
+      	LibMediaInfo\LibHandle = AWInternal::OpenSharedLibrary("mediainfo.dll", alternatepath)
       CompilerCase #PB_OS_Linux
-      	If alternatepath <> ""
-      		LibMediaInfo\LibHandle = OpenLibrary(#PB_Any, alternatepath + "/libmediainfo.so")
-      	EndIf
-        If Not IsLibrary(LibMediaInfo\LibHandle)
-	        LibMediaInfo\LibHandle = OpenLibrary(#PB_Any, "libmediainfo.so")
-	        If Not IsLibrary(LibMediaInfo\LibHandle)
-	          LibMediaInfo\LibHandle = OpenLibrary(#PB_Any, "./libmediainfo.so")
-	          If Not IsLibrary(LibMediaInfo\LibHandle)
-	            LibMediaInfo\LibHandle = OpenLibrary(#PB_Any, "/usr/lib/libmediainfo.so")
-	          EndIf
-	        EndIf
-	      EndIf
+      	LibMediaInfo\LibHandle = AWInternal::OpenSharedLibrary("libmediainfo.so", alternatepath)
     CompilerEndSelect
-  
+    
     If IsLibrary(LibMediaInfo\LibHandle)
       With LibMediaInfo
         \MediaInfo_Delete     = GetFunction(\LibHandle, "MediaInfo_Delete")
@@ -209,7 +197,6 @@ Module AWMediaInfo
     Close(*this)
     
     If FileName <> ""
-;       If LibMediaInfo\MediaInfoA_Open(*this\Handle, FileName)
       If LibMediaInfo\MediaInfo_Open(*this\Handle, FileName)
         *this\IsOpen = #True
         ProcedureReturn #True
@@ -403,11 +390,9 @@ Module AWMediaInfo
   EndDataSection ;}
 EndModule
 
-
-
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 205
-; FirstLine = 198
+; CursorPosition = 141
+; FirstLine = 120
 ; Folding = -----
 ; EnableUnicode
 ; EnableXP

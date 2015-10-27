@@ -18,6 +18,8 @@
 ;    along with AWPB-Tools.  If not, see <http://www.gnu.org/licenses/>.
 ;} 
 
+XIncludeFile "awinternal.pbi"
+
 DeclareModule AWClamAV
   #CL_DB_PHISHING	         = $00000002
   #CL_DB_PHISHING_URLS     = $00000008
@@ -158,27 +160,11 @@ Debug "Entry " + Str(a) + " = " + Str(PeekI(*p))
   
     CompilerSelect #PB_Compiler_OS
       CompilerCase #PB_OS_Windows
-      	If altLibPath <> ""
-      		Lib\Handle = OpenLibrary(#PB_Any, altLibPath + "\libclamav.dll")
-      	EndIf
-				If Not IsLibrary(Lib\Handle)
-	      	Lib\Handle = OpenLibrary(#PB_Any, "libclamav.dll")
-	      EndIf
+      	Lib\LibHandle = AWInternal::OpenSharedLibrary("libclamav.dll", altLibPath)
       CompilerCase #PB_OS_Linux
-      	If altLibPath <> ""
-      		Lib\Handle = OpenLibrary(#PB_Any, altLibPath + "/libclamav.so")
-      	EndIf
-        If Not IsLibrary(Lib\Handle)
-	        Lib\Handle = OpenLibrary(#PB_Any, "libclamav.so")
-	        If Not IsLibrary(Lib\Handle)
-	          Lib\Handle = OpenLibrary(#PB_Any, "./libclamav.so")
-	          If Not IsLibrary(Lib\Handle)
-	            Lib\Handle = OpenLibrary(#PB_Any, "/usr/lib/libclamav.so")
-	          EndIf
-	        EndIf
-	      EndIf
+      	Lib\LibHandle = AWInternal::OpenSharedLibrary("libclamav.so", altLibPath)
     CompilerEndSelect
-  
+
     If IsLibrary(Lib\Handle)
       With Lib
         \cl_init             = GetFunction(\Handle, "cl_init")
@@ -318,3 +304,10 @@ Debug "Entry " + Str(a) + " = " + Str(PeekI(*p))
   EndProcedure
   
 EndModule
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 162
+; FirstLine = 150
+; Folding = ---
+; EnableUnicode
+; EnableXP

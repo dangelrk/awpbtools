@@ -17,6 +17,8 @@
 ;    You should have received a copy of the GNU Lesser General Public License
 ;    along with AWPB-Tools.  If not, see <http://www.gnu.org/licenses/>.
 
+XIncludeFile "awinternal.pbi"
+
 DeclareModule AWDynSQLite
   Structure SQLiteDyn_Handle
   	*db
@@ -164,28 +166,12 @@ Module AWDynSQLite
   EndProcedure
   Procedure.i Init_DynSQLite3(alternatepath.s = "")
     ClearStructure(@SQLiteDyn_lib, SQLiteDyn_lib_table)
-  
+    
     CompilerSelect #PB_Compiler_OS
       CompilerCase #PB_OS_Windows
-      	If alternatepath <> ""
-      		SQLiteDyn_lib\LibHandle = OpenLibrary(#PB_Any, alternatepath + "\sqlite3.dll")
-      	EndIf
-				If Not IsLibrary(SQLiteDyn_lib\LibHandle)
-	      	SQLiteDyn_lib\LibHandle = OpenLibrary(#PB_Any, "sqlite3.dll")
-	      EndIf
+      	SQLiteDyn_lib\LibHandle = AWInternal::OpenSharedLibrary("sqlite3.dll", alternatepath)
       CompilerCase #PB_OS_Linux
-      	If alternatepath <> ""
-      		SQLiteDyn_lib\LibHandle = OpenLibrary(#PB_Any, alternatepath + "/libsqlite3.so")
-      	EndIf
-        If Not IsLibrary(SQLiteDyn_lib\LibHandle)
-	        SQLiteDyn_lib\LibHandle = OpenLibrary(#PB_Any, "libsqlite3.so")
-	        If Not IsLibrary(SQLiteDyn_lib\LibHandle)
-	          SQLiteDyn_lib\LibHandle = OpenLibrary(#PB_Any, "./libsqlite3.so")
-	          If Not IsLibrary(SQLiteDyn_lib\LibHandle)
-	            SQLiteDyn_lib\LibHandle = OpenLibrary(#PB_Any, "/usr/lib/libsqlite3.so")
-	          EndIf
-	        EndIf
-	      EndIf
+      	SQLiteDyn_lib\LibHandle = AWInternal::OpenSharedLibrary("libsqlite3.so", alternatepath)
     CompilerEndSelect
   
     If IsLibrary(SQLiteDyn_lib\LibHandle)
@@ -337,7 +323,7 @@ Module AWDynSQLite
   		EndIf
   	EndIf
   
-  	ProcedureReturn #NULL$
+  	ProcedureReturn #Null$
   EndProcedure
   Procedure.i DynSQLite_DatabaseColumnType(*db.SQLiteDyn_Handle, Column.i)
   	If *db
@@ -448,7 +434,7 @@ Module AWDynSQLite
   		EndIf
   	EndIf
   
-  	ProcedureReturn #NULL$
+  	ProcedureReturn #Null$
   EndProcedure
   Procedure.i DynSQLite_GetDatabaseBLOB(*db.SQLiteDyn_Handle, Column.i)
   	Protected *res, bytes.i, *buf
@@ -504,7 +490,7 @@ EndModule
 
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 1
+; CursorPosition = 20
 ; Folding = ------
 ; EnableUnicode
 ; EnableXP
