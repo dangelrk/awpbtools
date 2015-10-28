@@ -6,7 +6,7 @@
 		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
 		@refconstant(Use_AWZipArc, AWPBTools_Settings) definiert werden.
 	</description>
-	<version>Version 0.4</version>
+	<version>Version 0.5</version>
 	<command name="New">
 		<description>
 			Initialisiert ein ZIPArchive-Objekt, das das ZIP-Archiv darstellt und die Funktionen zum Hinzufügen

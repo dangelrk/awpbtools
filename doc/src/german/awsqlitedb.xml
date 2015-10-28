@@ -1,5 +1,5 @@
 <module name="AWSQLiteDB">
-	<version>Version 0.5</version>
+	<version>Version 0.6</version>
 	<description>
 		Das AWSQLiteDB-Include enthält Funktionen, um auf SQLite3 Datenbanken zuzugreifen. @linebreak
 		Soll statt der integrierten SQLite3-Bibliothek von PureBasic dynamisch die externe Bibliothek verwendet werden,

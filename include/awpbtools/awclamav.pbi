@@ -1,6 +1,6 @@
 ﻿;{   awclamav.pbi
-;    Version 0.1 [2014/11/28]
-;    Copyright (C) 2014 Ronny Krüger
+;    Version 0.2 [2015/10/27]
+;    Copyright (C) 2014-15 Ronny Krüger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -160,9 +160,9 @@ Debug "Entry " + Str(a) + " = " + Str(PeekI(*p))
   
     CompilerSelect #PB_Compiler_OS
       CompilerCase #PB_OS_Windows
-      	Lib\LibHandle = AWInternal::OpenSharedLibrary("libclamav.dll", altLibPath)
+      	Lib\Handle = AWInternal::OpenSharedLibrary("libclamav.dll", altLibPath)
       CompilerCase #PB_OS_Linux
-      	Lib\LibHandle = AWInternal::OpenSharedLibrary("libclamav.so", altLibPath)
+      	Lib\Handle = AWInternal::OpenSharedLibrary("libclamav.so", altLibPath)
     CompilerEndSelect
 
     If IsLibrary(Lib\Handle)
@@ -306,8 +306,7 @@ Debug "Entry " + Str(a) + " = " + Str(PeekI(*p))
 EndModule
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 162
-; FirstLine = 150
+; CursorPosition = 2
 ; Folding = ---
 ; EnableUnicode
 ; EnableXP

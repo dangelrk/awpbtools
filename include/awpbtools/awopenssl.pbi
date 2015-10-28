@@ -496,13 +496,13 @@ Debug "Entry " + Str(a) + " = " + Str(PeekI(*p))
 EndModule
 
 ;{ Automatic Initialization
-AWPBT_EnableOpenSSL::initialized = AWOpenSSL::InitSSLInterface(AWPBT_EnableOpenSSL::altpath)
+AWPBT_EnableOpenSSL::initialized = AWOpenSSL::InitSSLInterface()
 ;}
 
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 155
-; FirstLine = 129
+; CursorPosition = 498
+; FirstLine = 451
 ; Folding = -------
 ; EnableUnicode
 ; EnableXP

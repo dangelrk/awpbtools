@@ -1,8 +1,8 @@
 <doc title="AWPB-Tools" lang="de">
 	<author>Ronny Krüger</author>
 	<license>LGPL V3</license>
-	<copyright>(c) 2010-14 Ronny Krüger</copyright>
-	<version>Version 0.4.0</version>
+	<copyright>(c) 2010-15 Ronny Krüger</copyright>
+	<version>Version 0.5.0</version>
 	<description>
 		Bei den AWPB-Tools handelt es sich um eine Sammlung von Includes für PureBasic.
 	</description>
@@ -76,5 +76,6 @@
 		<import file="awimap.xml" />
 		<import file="awclamav.xml" />
 		<import file="awrandom.xml" />
+		<import file="awcipher.xml" />
 	</library>
 </doc>

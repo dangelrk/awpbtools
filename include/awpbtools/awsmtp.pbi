@@ -24,6 +24,7 @@ XIncludeFile "awnetwork.pbi"
 XIncludeFile "awsupport.pbi"
 XIncludeFile "awmessage.pbi"
 XIncludeFile "awcode.pbi"
+XIncludeFile "awcipher.pbi"
 
 DeclareModule AWSmtp
   #SSL_NONE     = $00000000
@@ -466,7 +467,7 @@ Module AWSmtp
       res = #ERR_FAIL
       challenge = AWCode::DecodeBase64StrToStr(AWSupport::TrimWS(Mid(*this\Conn\GetReceivedString(), 5)))
       If challenge <> ""
-        chal = AWSupport::HMAC_MD5(challenge, *ci\Pass)
+        chal = AWCipher::HMAC_MD5(challenge, *ci\Pass)
         If chal <> ""
           cmd  = AWSupport::TrimWS(AWCode::EncodeBase64StrToStr(*ci\User + " " + chal))
           done = #False
@@ -778,8 +779,7 @@ EndModule
 
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 93
-; FirstLine = 89
+; CursorPosition = 26
 ; Folding = ---------
 ; EnableUnicode
 ; EnableXP

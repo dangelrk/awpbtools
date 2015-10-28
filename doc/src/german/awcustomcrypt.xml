@@ -1,5 +1,5 @@
 <module name="AWCustomCrypt">
-	<version>Version 0.1</version>
+	<version>Version 0.2</version>
 	<description>
 		Das AWCustomCrypt-Modul enthält Funktionen, um externe Bibliotheken zur Verschlüsselung oder anderweitige
 		Umwandlung / Konvertierung, einfach einzubinden, und alle mit dem selben Interface gleichzeitig ansprechbar zu machen.

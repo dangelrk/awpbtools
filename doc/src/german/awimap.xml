@@ -1,7 +1,7 @@
 <module name="AWImap">
 	<globalos>Windows</globalos>
 	<globalos>Linux</globalos>
-	<version>Version 0.1</version>
+	<version>Version 0.2</version>
 	<description>
 		Das AWImap-Modul enthält Funktionen, um auf einen IMAP-Server zuzugreifen, ein Parse für die 
 		Serverantworten ist nicht enthalten.@linebreak

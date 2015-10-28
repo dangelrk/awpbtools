@@ -1,5 +1,5 @@
 <module name="AWChunkyFile">
-	<version>Version 0.4</version>
+	<version>Version 0.5</version>
 	<description>
 		Das AWChunkyFile-Modul enthält Funktionen, um Dateien zu erstellen und zu lesen. Daten können komprimiert 
 		oder unkomprimiert gespeichert werden und in einzelnen Unterabschnitten geordnet werden. Die Library ermöglicht

@@ -1,7 +1,7 @@
 <module name="AWMediaInfo">
 	<globalos>Windows</globalos>
 	<globalos>Linux</globalos>
-	<version>Version 0.4</version>
+	<version>Version 0.5</version>
 	<description>
 		Das AWMediaInfo-Modul enthält Funktionen, um die MediaInfo.dll bzw libmediainfo.so zu benutzen.@linebreak
 		@linebreak@linebreak

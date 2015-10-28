@@ -1,5 +1,5 @@
 <module name="AWPBTools_Settings">
-	<version>Version 0.4</version>
+	<version>Version 0.5</version>
 	<description>
 		Zur Nutzung der AWPBTools muss diese Datei inkludiert werden. Das 
 		Modul @refmodule(AWPBTools_Settings) muss hier zur Auswahl der benötigten Funktionalitäten
@@ -17,6 +17,8 @@
 				@refconstant(Enable_ChunkyFileXML) = 1 @linebreak
 				@refconstant(Enable_OpenSSL) = 1 @linebreak
 				@refconstant(Enable_EnableMessageAES) = 1 @linebreak
+				@refconstant(Enable_Cipher_MD5) = 1 @linebreak
+				@refconstant(Enable_Cipher_SHA1) = 1 @linebreak
 				@linebreak
 				@refconstant(Use_AWCharset) = 1 @linebreak
 				@refconstant(Use_AWChunkyFile) = 1 @linebreak
@@ -38,6 +40,7 @@
 				@refconstant(Use_AWCustomCrypt) = 1 @linebreak
 				@refconstant(Use_AWClamAV) = 1 @linebreak
 				@refconstant(Use_AWRandom) = 1 @linebreak
+				@refconstant(Use_AWCipher) = 1 @linebreak
 			@endindent
 			EndDeclareModule @linebreak
 			IncludeFile "awpbtools/awpbtools.pbi"
@@ -88,6 +91,16 @@
 	<constant name="Enable_EnableMessageAES">
 		<description>
 			Ermöglicht die Verschlüsselung via AES beim Laden/Speichern von Messages.
+		</description>
+	</constant>
+	<constant name="Enable_Cipher_MD5">
+		<description>
+			Ermöglicht die Benutzung von MD5-Hashfunktionen im AWCipher-Modul.
+		</description>
+	</constant>
+	<constant name="Enable_Cipher_SHA1">
+		<description>
+			Ermöglicht die Benutzung von SHA1-Hashfunktionen im AWCipher-Modul.
 		</description>
 	</constant>
 	<constant name="Use_AWCharset">
@@ -188,6 +201,11 @@
 	<constant name="Use_AWRandom">
 		<description>
 			Bindet das Modul @refmodule(AWRandom) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWCipher">
+		<description>
+			Bindet das Modul @refmodule(AWCipher) ein.
 		</description>
 	</constant>
 </module>

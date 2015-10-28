@@ -1,7 +1,7 @@
 <module name="AWSmtp">
 	<globalos>Windows</globalos>
 	<globalos>Linux</globalos>
-	<version>Version 0.9</version>
+	<version>Version 0.10</version>
 	<description>
 		Das AWSmtp-Modul enthält Funktionen, um auf einen SMTP-Server zuzugreifen, und eMails zu versenden.
 		@linebreak

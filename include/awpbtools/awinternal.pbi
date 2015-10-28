@@ -1,5 +1,5 @@
 ﻿;{ awinternal.pbi
-;  Version 0.1 [2015/10/27]
+;  Version 0.1 [2015/10/28]
 ;  Copyright (C) 2015 Ronny Krueger
 ;
 ;  This file is part of AWPB-Tools.
@@ -39,20 +39,21 @@ Module AWInternal
     	EndIf
       paths + AWPBTools_Settings::#AdditionalLibPath
     CompilerEndIf
-    
-    paths + Chr(10)
-    
-    CompilerIf #PB_Compiler_OS = #PB_OS_Linux
-    	If paths <> ""
-    		paths + Chr(10)
-    	EndIf
-    	paths + "./" + Chr(10) + "./lib/" + Chr(10) + "/usr/lib/"
-	  CompilerEndIf
+
+    CompilerSelect #PB_Compiler_OS
+    		CompilerCase #PB_OS_Linux
+		    	If paths <> ""
+		    		paths + Chr(10)
+		    	EndIf
+		    	paths + "./" + Chr(10) + "./lib/" + Chr(10) + "/usr/lib/"
+		    CompilerCase #PB_OS_Windows
+		    	paths + Chr(10)
+	  CompilerEndSelect
 	  
-    p.i = CountString(paths, Chr(10))
+	  p.i = CountString(paths, Chr(10)) + 1
     For a = 1 To p
     	path   = Trim(StringField(paths, a, Chr(10)))
-   		handle = OpenLibrary(#PB_Any, AWSupport::CombinePath(path, libname, #True))
+    	handle = OpenLibrary(#PB_Any, AWSupport::CombinePath(path, libname, #True))
    		
    		If IsLibrary(handle) 
    			Break
@@ -66,8 +67,7 @@ Module AWInternal
 EndModule
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 48
-; FirstLine = 16
-; Folding = --
+; CursorPosition = 1
+; Folding = -
 ; EnableUnicode
 ; EnableXP

@@ -1,6 +1,6 @@
 ﻿;{   awpbtools.pbi
-;    Version 0.4 [2014/11/07]
-;    Copyright (C) 2014 Ronny Krüger
+;    Version 0.5 [2015/10/28]
+;    Copyright (C) 2014-15 Ronny Krüger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -28,6 +28,8 @@
 ;   #Enable_ChunkyFileXML = 1
 ;   #Enable_OpenSSL = 1
 ;   #Enable_EnableMessageAES = 1
+; 	#Enable_Cipher_MD5 = 1
+; 	#Enable_Cipher_SHA1 = 1
 ;   
 ;   #Use_AWCharset = 1
 ;   #Use_AWChunkyFile = 1
@@ -49,6 +51,7 @@
 ;   #Use_AWImap = 1
 ;   #Use_AWClamAV = 1
 ;   #Use_AWRandom = 1
+;   #Use_AWCipher = 1
 ; 
 ; EndDeclareModule
 CompilerIf Not Defined(AWPBTools_Settings, #PB_Module)
@@ -132,6 +135,22 @@ Macro EnableOpenSSL
     EndModule 
   CompilerEndIf
 EndMacro
+Macro EnableCipherMD5
+  CompilerIf Not Defined(AWPBT_EnableCipherMD5, #PB_Module)
+    DeclareModule AWPBT_EnableCipherMD5
+    EndDeclareModule
+    Module AWPBT_EnableCipherMD5
+    EndModule 
+  CompilerEndIf
+EndMacro
+Macro EnableCipherSHA1
+  CompilerIf Not Defined(AWPBT_EnableCipherSHA1, #PB_Module)
+    DeclareModule AWPBT_EnableCipherSHA1
+    EndDeclareModule
+    Module AWPBT_EnableCipherSHA1
+    EndModule 
+  CompilerEndIf
+EndMacro
 
 CompilerIf Defined(Enable_ChunkyFileCustomEncryption, #PB_Constant)
   EnableChunkyFileCustomEncryption
@@ -153,6 +172,12 @@ CompilerIf Defined(Enable_OpenSSL, #PB_Constant)
 CompilerEndIf
 CompilerIf Defined(Enable_EnableMessageAES, #PB_Constant)
   EnableMessageAES
+CompilerEndIf
+CompilerIf Defined(Enable_Cipher_MD5, #PB_Constant)
+  EnableCipherMD5
+CompilerEndIf
+CompilerIf Defined(Enable_Cipher_SHA1, #PB_Constant)
+  EnableCipherSHA1
 CompilerEndIf
 
 CompilerIf Defined(Use_AWCharset, #PB_Constant)
@@ -198,7 +223,8 @@ CompilerIf Defined(Use_AWPop3, #PB_Constant)
   XIncludeFile "awpop3.pbi"
 CompilerEndIf
 CompilerIf Defined(Use_AWSmtp, #PB_Constant)
-  XIncludeFile "awsmtp.pbi"
+	EnableCipherMD5
+	XIncludeFile "awsmtp.pbi"
 CompilerEndIf
 CompilerIf Defined(Use_AWMediaInfo, #PB_Constant)
   XIncludeFile "awmediainfo.pbi"
@@ -215,15 +241,17 @@ CompilerEndIf
 CompilerIf Defined(Use_AWRandom, #PB_Constant)
   XIncludeFile "awrandom.pbi"
 CompilerEndIf
+CompilerIf Defined(Use_AWCipher, #PB_Constant)
+  XIncludeFile "awcipher.pbi"
+CompilerEndIf
 
 UnuseModule AWPBTools_Settings
 
 
-
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 21
-; FirstLine = 17
-; Folding = -------
+; CursorPosition = 153
+; FirstLine = 74
+; Folding = HAAg----
 ; EnableUnicode
 ; EnableThread
 ; EnableXP

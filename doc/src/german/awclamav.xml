@@ -1,6 +1,6 @@
 <module name="AWClamAV">
 	<globalos>Linux</globalos>
-	<version>Version 0.1</version>
+	<version>Version 0.2</version>
 	<description>
 		Das AWClamAV-Modul enthält Funktionen, um einen Speicherbereich mit ClamAV auf Viren und ähnliches zu prüfen.
 		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante

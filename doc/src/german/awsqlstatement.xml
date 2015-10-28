@@ -1,5 +1,5 @@
 <module name="AWSqlStatement">
-	<version>Version 0.4</version>
+	<version>Version 0.5</version>
 	<description>
 		Ein SQLStatement ist besonders nützlich für viele inserts/updates mit teilweise veränderlichen Daten. @linebreak
 		Der übergebene SQL-String enthält dabei für jedes Datenelement einen Platzhalter @code?@endcode.

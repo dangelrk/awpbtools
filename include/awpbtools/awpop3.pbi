@@ -441,7 +441,7 @@ Module AWPop3
       *ci     = *this\Conn\GetConnInfo()
       retries = 1
       done    = #False
-      digest  = AWSupport::CalcMD5(*this\TimeStamp + *ci\pass)
+      digest  = StringFingerprint(*this\TimeStamp + *ci\pass, #PB_Cipher_MD5, 0, #PB_Ascii)
       
       Repeat
         If *this\Conn\Execute("APOP " + *ci\user + " " + digest, AWNetwork::#LE_POP3_SL, retries) = #ERR_NONE
@@ -757,8 +757,8 @@ EndModule
 
   
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 106
-; FirstLine = 102
+; CursorPosition = 443
+; FirstLine = 439
 ; Folding = ----------
 ; EnableUnicode
 ; EnableXP

@@ -131,8 +131,8 @@ Module AWMediaInfo
     ClearStructure(@LibMediaInfo, MILibrary)
   EndProcedure
   Procedure.i InitLibrary(alternatepath.s = "")
-    ClearStructure(@LibMediaInfo, MILibrary)
-
+  	ClearStructure(@LibMediaInfo, MILibrary)
+    
     CompilerSelect #PB_Compiler_OS
       CompilerCase #PB_OS_Windows
       	LibMediaInfo\LibHandle = AWInternal::OpenSharedLibrary("mediainfo.dll", alternatepath)
@@ -391,8 +391,8 @@ Module AWMediaInfo
 EndModule
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 141
-; FirstLine = 120
-; Folding = -----
+; CursorPosition = 133
+; FirstLine = 60
+; Folding = 0----
 ; EnableUnicode
 ; EnableXP

@@ -592,7 +592,7 @@ Module AWSqliteDB
 EndModule
 
 CompilerIf Defined(AWPBT_EnableDynSQLite3Lib , #PB_Module)
-  AWPBT_EnableDynSQLite3Lib::initialized = AWDynSQLite::Init_DynSQLite3(AWPBT_EnableDynSQLite3Lib::altpath)
+  AWPBT_EnableDynSQLite3Lib::initialized = AWDynSQLite::Init_DynSQLite3("")
 CompilerElse
   UseSQLiteDatabase()
 CompilerEndIf

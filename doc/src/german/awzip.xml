@@ -5,7 +5,7 @@
 		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
 		@refconstant(Use_AWZip, AWPBTools_Settings) definiert werden.
 	</description>
-	<version>Version 0.2</version>
+	<version>Version 0.3</version>
 	<command name="PackMemory">
 		<description>
 			Packt einen Speicherbereich mittels der ZLib. Rückgabewert ist die Adresse der gepackten Daten,

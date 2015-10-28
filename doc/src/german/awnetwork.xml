@@ -1,7 +1,7 @@
 <module name="AWNetwork">
 	<globalos>Windows</globalos>
 	<globalos>Linux</globalos>
-	<version>Version 0.6</version>
+	<version>Version 0.8</version>
 	<description>
 		Dieses Modul hat keine öffentlichen Funktionen, sie wird automatisch eingebunden, wo sie benötigt wird.@linebreak
 		Sie stellt Interface-Funktionen für den POP3- (@refmodule(AWPop3)) und SMTP-Clienten (@refmodule(ASSmtp)) zur Verfügung, 

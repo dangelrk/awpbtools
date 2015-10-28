@@ -1,7 +1,7 @@
 <module name="AWPop3">
 	<globalos>Windows</globalos>
 	<globalos>Linux</globalos>
-	<version>Version 0.8</version>
+	<version>Version 0.10</version>
 	<description>
 		Das AWPop3-Modul enthält Funktionen, um auf einen POP3-Server zuzugreifen, und
 		eMails abzurufen und zu löschen. 

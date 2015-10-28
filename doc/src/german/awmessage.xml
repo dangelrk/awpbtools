@@ -1,5 +1,5 @@
 <module name="AWMessage">
-	<version>Version 0.11</version>
+	<version>Version 0.12</version>
 	<description>
 		Das AWMessage-Modul enthält Funktionen, um eMails zu erstellen und zu dekodieren.
 		Dazu muss ein Message-Objekt angelegt werden, über das die nötigen Funktionen aufgerufen

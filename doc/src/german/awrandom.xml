@@ -6,7 +6,7 @@
 		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
 		@refconstant(Use_AWRandom, AWPBTools_Settings) definiert werden.
 	</description>
-	<version>Version 0.1</version>
+	<version>Version 0.2</version>
 	<command name="SeedQ">
 		<description>
 			(Re-)Initialisiert den Zufallsgenerator mit einem Quad-Wert.
