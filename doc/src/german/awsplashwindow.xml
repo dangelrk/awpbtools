@@ -1,0 +1,119 @@
+<module name="AWSplashWindow">
+	<globalos>Windows</globalos>
+	<globalos>Linux</globalos>
+	<version>Version 0.1</version>
+	<description>
+		Das AWSplashWindow-Modul ermöglicht es, ein Splash-Window beim Programmstart anzuzeigen. Dieses kann ein Bild, die Versionsnummer, einen Fortschrittsbalken und eine Statuszeile anzeigen.
+		@linebreak@linebreak
+		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWSplashWindow, AWPBTools_Settings) definiert werden.
+	</description>
+	<command name="New">
+		<description>
+			Initialisiert ein SplashWindow-Objekt. Das Objekt muss nach der Benutzung mit der Member-Funktion @refmember(Destroy,SplashWindow) freigegeben werden.
+		</description>
+		<result type="AWSplashWindow::SplashWindow" pointer="yes">Ein Zeiger auf das initialisierte SplashWindow-Objekt.</result>
+	</command>
+	<class name="SplashWindow">
+		<command name="Destroy">
+			<description>
+				Gibt die von dem SplashWindow-Objekt belegten Ressourcen frei und zerstört das Objekt. Das Fenster wird dabei geschlossen.
+			</description>
+		</command>
+		<command name="Show">
+			<description>
+				Initialisiert und zeigt das Fenster.
+			</description>
+		</command>
+		<command name="Hide">
+			<description>
+				Versteckt das Fenster, schließt es aber nicht.
+			</description>
+		</command>
+		<command name="GetWindowID">
+			<description>
+				Gibt die ID des Fensters zurück.
+			</description>
+			<result type="i">WindowID</result>			
+		</command>
+		<command name="SetWindowSpecs">
+			<description>
+				Setzt die Position und Größe des Fensters.
+			</description>
+			<arg index="1" name="left" type="i">linke Position</arg>
+			<arg index="2" name="top" type="i">obere Position</arg>
+			<arg index="3" name="width" type="i">Breite</arg>
+			<arg index="4" name="height" type="i">Höhe</arg>
+			<arg index="5" name="title" type="s">Fenstertitel</arg>
+		</command>
+		<command name="SetVersionSpecs">
+			<description>
+				Setzt die Position, Farbe, Größe und Text der Versionsangabe.@linebreak
+				Flags ist 0 oder einer folgender Werte:@linebreak
+				@indent
+					@const(#PB_Text_Right) 
+					@const(#PB_Text_Center) 
+				@endindent
+			</description>
+			<arg index="1" name="left" type="i">linke Position</arg>
+			<arg index="2" name="top" type="i">obere Position</arg>
+			<arg index="3" name="width" type="i">Breite</arg>
+			<arg index="4" name="height" type="i">Höhe</arg>
+			<arg index="5" name="text" type="s">Versionstext</arg>
+			<arg index="6" name="flags" type="i">Flags</arg>
+			<arg index="7" name="frontcolor" type="i">Textfarbe (via RGB(), RGBA() oder HEX-Wert)</arg>
+			<arg index="8" name="backcolor" type="i">Hintergrundfarbe (via RGB(), RGBA() oder HEX-Wert)</arg>
+		</command>
+		<command name="SetProgressSpecs">
+			<description>
+				Setzt die Position, Farbe und Größe des Fortschrittsbalkens.@linebreak
+				Flags ist 0 oder @const(#PB_ProgressBar_Vertical).
+			</description>
+			<arg index="1" name="left" type="i">linke Position</arg>
+			<arg index="2" name="top" type="i">obere Position</arg>
+			<arg index="3" name="width" type="i">Breite</arg>
+			<arg index="4" name="height" type="i">Höhe</arg>
+			<arg index="5" name="percent" type="i">Startposition</arg>
+			<arg index="6" name="flags" type="i">Flags</arg>
+			<arg index="7" name="frontcolor" type="i">Balkenfarbe (via RGB(), RGBA() oder HEX-Wert)</arg>
+			<arg index="8" name="backcolor" type="i">Hintergrundfarbe (via RGB(), RGBA() oder HEX-Wert)</arg>
+		</command>
+		<command name="SetStatusSpecs">
+			<description>
+				Setzt die Position, Farbe, Größe und Text der Statuszeile.@linebreak
+				Flags ist 0 oder einer folgender Werte:@linebreak
+				@indent
+					@const(#PB_Text_Right) 
+					@const(#PB_Text_Center) 
+				@endindent
+			</description>
+			<arg index="1" name="left" type="i">linke Position</arg>
+			<arg index="2" name="top" type="i">obere Position</arg>
+			<arg index="3" name="width" type="i">Breite</arg>
+			<arg index="4" name="height" type="i">Höhe</arg>
+			<arg index="5" name="text" type="s">Statustext</arg>
+			<arg index="6" name="flags" type="i">Flags</arg>
+			<arg index="7" name="frontcolor" type="i">Textfarbe (via RGB(), RGBA() oder HEX-Wert)</arg>
+			<arg index="8" name="backcolor" type="i">Hintergrundfarbe (via RGB(), RGBA() oder HEX-Wert)</arg>
+		</command>
+		<command name="UpdateStatus">
+			<description>
+				Ändert den Statustext.
+			</description>
+			<arg index="1" name="text" type="s">Statustext</arg>
+		</command>
+		<command name="UpdateProgress">
+			<description>
+				Ändert die Fortschrittsbalkenposition.
+			</description>
+			<arg index="1" name="percent" type="i">Balkenposition</arg>
+		</command>
+		<command name="SetImage">
+			<description>
+				Setzt das Hintergrundbild.
+			</description>
+			<arg index="1" name="imageID" type="i">ImageID</arg>
+		</command>
+
+	</class>
+</module>

@@ -47,7 +47,7 @@
 	<library name="awpbtools">
 		<globalos>Windows</globalos>
 		<globalos>Linux</globalos>
-		<version>Version 0.4.0</version>
+		<version>Version 0.5.0</version>
 		<description>
 			Zur Nutzung der AWPBTools muss die Datei awpbtools.pbi inkludiert werden. Diese 
 			enthält das Modul @refmodule(AWPBTools_Settings), mittels dessen die benötigten Funktionalitäten
@@ -77,5 +77,6 @@
 		<import file="awclamav.xml" />
 		<import file="awrandom.xml" />
 		<import file="awcipher.xml" />
+		<import file="awsplashwindow.xml" />
 	</library>
 </doc>
