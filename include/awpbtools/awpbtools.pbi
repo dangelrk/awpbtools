@@ -53,6 +53,7 @@
 ;   #Use_AWRandom = 1
 ;   #Use_AWCipher = 1
 ;		#Use_AWSplashWindow = 1
+;		#Use_AWSettings = 1
 ; 
 ; EndDeclareModule
 CompilerIf Not Defined(AWPBTools_Settings, #PB_Module)
@@ -248,13 +249,16 @@ CompilerEndIf
 CompilerIf Defined(Use_AWSplashWindow, #PB_Constant)
   XIncludeFile "awsplashwindow.pbi"
 CompilerEndIf
+CompilerIf Defined(Use_AWSettings, #PB_Constant)
+  XIncludeFile "awsettings.pbi"
+CompilerEndIf
 
 UnuseModule AWPBTools_Settings
 
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 248
-; FirstLine = 102
+; CursorPosition = 55
+; FirstLine = 50
 ; Folding = HAAg----
 ; EnableUnicode
 ; EnableThread

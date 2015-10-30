@@ -1,5 +1,5 @@
 <module name="AWCode">
-	<version>Version 0.2</version>
+	<version>Version 0.3</version>
 	<description>
 		Das AWCode-Modul enthält Funktionen, um Strings ins Base64 oder Quoted-Printable zu encodieren bzw decodieren.
 		Es werden nur ASCII-Strings oder Binärdaten unterstützt! Die Eingaben für die Dekodierer dürfen ohnehin nur ASCII-Zeichen enthalten.
@@ -40,7 +40,7 @@
 	<command name="EncodeBase64Str">
 		<description>
 			Codiert den übergebenen ASCII-String 
-			nach Base64 und gibt einen Zeiger auf das Ergebnis zurück.
+			nach Base64 und gibt einen Zeiger auf das Ergebnis zurück. Dieser muss anschließend mit FreeMemory() freigegeben werden.
 		</description>
 		<arg index="1" name="text" type="s">der zu encodierende Text</arg>
 		<arg index="2" name="len" type="i">Länge des Textes</arg>
@@ -51,7 +51,7 @@
 	<command name="EncodeQuotedPrintableStr">
 		<description>
 			Codiert den übergebenen ASCII-String 
-			nach Quoted-Printable und gibt einen Zeiger auf das Ergebnis zurück.
+			nach Quoted-Printable und gibt einen Zeiger auf das Ergebnis zurück. Dieser muss anschließend mit FreeMemory() freigegeben werden.
 		</description>
 		<arg index="1" name="text" type="s">der zu encodierende Text</arg>
 		<arg index="2" name="len" type="i">Länge des Textes</arg>
@@ -63,7 +63,7 @@
 	<command name="EncodeBase64">
 		<description>
 			Codiert den übergebenen Speicherblock
-			nach Base64 und gibt einen Zeiger auf das Ergebnis zurück.
+			nach Base64 und gibt einen Zeiger auf das Ergebnis zurück. Dieser muss anschließend mit FreeMemory() freigegeben werden.
 		</description>
 		<arg index="1" name="*bin">Zeiger auf die zu kodierenden Daten</arg>
 		<arg index="2" name="binlen" type="i">Länge der Daten</arg>
@@ -117,6 +117,15 @@
 		<arg index="1" name="*body">Zeiger auf die kodierten Daten</arg>
 		<arg index="2" name="bodylen" type="i">Länge der Daten</arg>
 		<arg index="3" name="*declen">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
+		<result type="i">Adresse des Speicherblocks, der die dekodierten Daten enthält</result>
+	</command>
+	<command name="DecodeBase64StrToBin">
+		<description>
+			Decodiert den übergebenen Base64-String
+			und gibt einen Zeiger auf das Ergebnis zurück. Dieser muss anschließend mit FreeMemory() freigegeben werden.
+		</description>
+		<arg index="1" name="text" type="s">der zu decodierende Base64-Text</arg>
+		<arg index="2" name="*binlen">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
 		<result type="i">Adresse des Speicherblocks, der die dekodierten Daten enthält</result>
 	</command>
 </module>

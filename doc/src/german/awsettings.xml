@@ -1,0 +1,29 @@
+<module name="AWSettings">
+	<version>Version 0.1</version>
+	<description>
+		Das AWSettings-Modul enthält Funktionen, um auf Ini-Dateien zuzugreifen. Hierbei ist es auch möglich,
+		binäre Daten zu speichern, dies geschieht als Base64 codierter String.
+		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWSettings, AWPBTools_Settings) definiert werden.
+	</description>
+	<command name="New">
+		<description>
+			Initialisiert ein Settings-Objekt, das die Funktionen zum Erzeugen und Lesen dieser Dateien zur Verfügung stellt.
+			Das Objekt muss nach der Benutzung mit der Member-Funktion @refmember(Destroy, Settings) freigegeben werden.
+		</description>
+		<result type="AWSettings::Settings" pointer="yes">Ein Zeiger auf das initialisierte Settings-Objekt.</result>
+	</command>
+	<class name="Settings">
+		<command name="Destroy">
+			<description>
+				Gibt die von dem Settingsobjekt belegten Ressourcen frei und zerstört das Objekt.@linebreak
+				Eventuell noch ungesicherte Daten werden vorher gespeichert geschlossen.
+			</description>
+		</command>
+		<command name="Close">
+			<description>
+				Schliesst die Settingsdatei. Änderungen werden vorher gesichert.
+			</description>
+		</command>
+	</class>
+</module>

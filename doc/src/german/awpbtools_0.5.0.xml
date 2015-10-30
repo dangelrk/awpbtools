@@ -78,5 +78,6 @@
 		<import file="awrandom.xml" />
 		<import file="awcipher.xml" />
 		<import file="awsplashwindow.xml" />
+		<import file="awsettings.xml" />
 	</library>
 </doc>

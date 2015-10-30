@@ -42,6 +42,7 @@
 				@refconstant(Use_AWRandom) = 1 @linebreak
 				@refconstant(Use_AWCipher) = 1 @linebreak
 				@refconstant(Use_AWSplashWindow) = 1 @linebreak
+				@refconstant(Use_AWSettings) = 1 @linebreak
 			@endindent
 			EndDeclareModule @linebreak
 			IncludeFile "awpbtools/awpbtools.pbi"
@@ -212,6 +213,11 @@
 	<constant name="Use_AWSplashWindow">
 		<description>
 			Bindet das Modul @refmodule(AWSplashWindow) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWSettings">
+		<description>
+			Bindet das Modul @refmodule(AWSettings) ein.
 		</description>
 	</constant>
 </module>

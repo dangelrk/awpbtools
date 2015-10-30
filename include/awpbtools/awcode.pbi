@@ -1,6 +1,6 @@
 ;    awcode.pbi
-;    Version 0.2 [2014/08/11]
-;    Copyright (C) 2010-14 Ronny Krueger
+;    Version 0.3 [2015/10/30]
+;    Copyright (C) 2010-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -32,6 +32,7 @@ DeclareModule AWCode
   Declare.i EncodeBase64(*bin, binlen.i, *enclen, linelen.i = 76)
   Declare.i DecodeBase64(*body, bodylen.i, *declen)
   Declare.s EncodeBase64BinToStr(*bin, binlen.i, linelen.i = 76)
+  Declare.i DecodeBase64StrToBin(text.s, *binlen)
 EndDeclareModule
 
 Module AWCode
@@ -390,5 +391,27 @@ Module AWCode
   
     ProcedureReturn res
   EndProcedure
+  Procedure.i DecodeBase64StrToBin(text.s, *binlen)
+    Protected len.i, *bin, *res, declen.i
+    
+    *res = #Null
+    len  = Len(text)
+    If len
+      *bin = AllocateMemory(len + 2)
+      If *bin
+      	PokeS(*bin, text, len, #PB_Ascii)
+      	*res = DecodeBase64(*bin, len, *binlen)
+      	FreeMemory(*bin)
+      EndIf
+    EndIf
+  
+    ProcedureReturn *res
+  EndProcedure
 EndModule
 
+
+; IDE Options = PureBasic 5.40 LTS (Windows - x64)
+; CursorPosition = 34
+; Folding = ---
+; EnableUnicode
+; EnableXP
