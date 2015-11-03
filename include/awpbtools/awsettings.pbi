@@ -43,13 +43,13 @@ DeclareModule AWSettings
     GetString.s	 			 (key.s, def.s)
     GetBool.i		 			 (key.s, def.i)
     GetBinary.i	 			 (key.s)
-		OpenSettingsFile.i (filename.s)
+		Open.i						 ()
 		Close							 ()
-		Flush						   ()
+		Write.i					   ()
     
   EndInterface
   
-  Declare.i New()
+  Declare.i New(filename.s)
 EndDeclareModule
 
 Module AWSettings
@@ -73,12 +73,12 @@ Module AWSettings
   	StringValue.s
   	StructureUnion
   		BoolValue.i
-	  	ByteValue.b
 	  	WordValue.w
 	  	LongValue.l
 	  	QuadValue.q
 	  	FloatValue.f
 	  	DoubleValue.d
+	  	ByteValue.b
 	  EndStructureUnion
 	EndStructure
 	Structure sSection
@@ -87,21 +87,28 @@ Module AWSettings
 	Structure sSettings
     *vt.Settings
     
+    Map sections.sSection()
+    
     flushed.i
     section.s
     mFile.i
-    Map sections.sSection()
+    mFilename.s
   EndStructure
+ 
+  Declare Settings_SetSection(*this.sSettings, section.s)
   
-  Procedure.i New()
+  Procedure.i New(filename.s)
     Protected *this.sSettings
-  
+    
+    If filename = "" : ProcedureReturn #Null : EndIf
+    
     *this = AllocateStructure(sSettings)
     If *this
-      *this\vt      = ?Settings_VT
-      *this\section = "default"
-     	*this\flushed = #True
-     	*this\mFile   = #Null
+      *this\vt        = ?Settings_VT
+     	*this\flushed 	= #True
+     	*this\mFile   	= #Null
+     	*this\mFilename = filename
+     	Settings_SetSection(*this, "default")
      	
 	    ProcedureReturn *this
     EndIf
@@ -109,74 +116,83 @@ Module AWSettings
     ProcedureReturn #Null
   EndProcedure
   
-  Procedure   Settings_Destroy(*this.sSettings)
-    FreeStructure(*this)
-  EndProcedure
+
   Procedure   Settings_SetDefaultSection(*this.sSettings)
-  	*this\section = "default"
+  	Settings_SetSection(*this, "default")
   EndProcedure
   Procedure   Settings_SetSection(*this.sSettings, section.s)
   	*this\section = section
-  EndProcedure
+  	AddMapElement(*this\sections(), *this\section)
+  EndProcedure  
   Procedure   Settings_SetByte(*this.sSettings, key.s, value.b)
-  	With *this\sections(*this\section)\items(key)
+  	AddMapElement(*this\sections()\items(), key)
+  	With *this\sections()\items()
   		\ByteValue = value
   		\type      = #IT_Byte
   	EndWith  	
   	*this\flushed = #False
   EndProcedure
   Procedure   Settings_SetWord(*this.sSettings, key.s, value.w)
-  	With *this\sections(*this\section)\items(key)
+  	AddMapElement(*this\sections()\items(), key)
+  	With *this\sections()\items()
   		\WordValue = value
   		\type      = #IT_Word
   	EndWith  	
   	*this\flushed = #False
   EndProcedure
   Procedure   Settings_SetLong(*this.sSettings, key.s, value.l)
-  	With *this\sections(*this\section)\items(key)
+  	AddMapElement(*this\sections()\items(), key)
+  	With *this\sections()\items()
   		\LongValue = value
   		\type      = #IT_Long
   	EndWith  	
   	*this\flushed = #False
   EndProcedure
   Procedure   Settings_SetQuad(*this.sSettings, key.s, value.q)
-  	With *this\sections(*this\section)\items(key)
+  	AddMapElement(*this\sections()\items(), key)
+  	With *this\sections()\items()
   		\QuadValue = value
   		\type      = #IT_Quad
   	EndWith  	
   	*this\flushed = #False
   EndProcedure
   Procedure   Settings_SetFloat(*this.sSettings, key.s, value.f)
-  	With *this\sections(*this\section)\items(key)
+  	AddMapElement(*this\sections()\items(), key)
+  	With *this\sections()\items()
   		\FloatValue = value
   		\type       = #IT_Float
   	EndWith  	
   	*this\flushed = #False
   EndProcedure
   Procedure   Settings_SetDouble(*this.sSettings, key.s, value.d)
-  	With *this\sections(*this\section)\items(key)
+  	AddMapElement(*this\sections()\items(), key)
+  	With *this\sections()\items()
   		\DoubleValue = value
   		\type        = #IT_Double
   	EndWith  	
   	*this\flushed = #False
   EndProcedure
   Procedure   Settings_SetString(*this.sSettings, key.s, value.s)
-  	With *this\sections(*this\section)\items(key)
+  	AddMapElement(*this\sections()\items(), key)
+  	With *this\sections()\items()
   		\StringValue = value
   		\type        = #IT_String
   	EndWith  	
   	*this\flushed = #False
   EndProcedure
   Procedure   Settings_SetBool(*this.sSettings, key.s, value.i)
-  	With *this\sections(*this\section)\items(key)
+  	AddMapElement(*this\sections()\items(), key)
+  	With *this\sections()\items()
   		\BoolValue = value
   		\type      = #IT_Bool
   	EndWith  	
   	*this\flushed = #False
   EndProcedure
   Procedure   Settings_SetBinary(*this.sSettings, key.s, *value, length.i)
-  	With *this\sections(*this\section)\items(key)
+  	AddMapElement(*this\sections()\items(), key)
+  	With *this\sections()\items()
   		\StringValue = AWCode::EncodeBase64BinToStr(*value, length, #PB_Any)
+  		\StringValue = Left(\StringValue, Len(\StringValue) - 2)
   		\type        = #IT_Bin
   	EndWith  	
   	*this\flushed = #False
@@ -298,30 +314,80 @@ Module AWSettings
 		
 		ProcedureReturn #Null
   EndProcedure
-  Procedure.i Settings_OpenSettingsFile(*this.sSettings, filename.s)
-  	*this\mFile = OpenFile(#PB_Any, filename, #PB_UTF8) 
+  Procedure.i Settings_Open(*this.sSettings)
+  	*this\mFile = OpenFile(#PB_Any, *this\mFilename, #PB_UTF8) 
   	If IsFile(*this\mFile)
   		ProcedureReturn #True
   	EndIf
   	ProcedureReturn #False  	
   EndProcedure
-  Procedure   Settings_Flush(*this.sSettings)
+  Procedure.i Settings_Write(*this.sSettings)
+  	Protected type.s, value.s, key.s, entry.s
+  	
   	If Not *this\flushed
   		If IsFile(*this\mFile)
-		  	ResetMap(*this\sections())
-		  	While NextMapElement(*this\sections())
-		  		ResetMap(*this\sections()\items())
-		  		While NextMapElement(*this\sections()\items())
-		  			
-		  			
-		  		Wend	  		
-				Wend
-  		EndIf
-  		*this\flushed = #True
-  	EndIf
+  			FileSeek(*this\mFile, 0, #PB_Absolute)
+  			TruncateFile(*this\mFile)
+				PushMapPosition(*this\sections())
+				ForEach  *this\sections()
+		  		WriteStringN(*this\mFile, "[" + MapKey(*this\sections()) + "]", #PB_UTF8)
+	  		
+		  		ForEach *this\sections()\items()
+		  			key = MapKey(*this\sections()\items())
+		  			With *this\sections()\items()
+			  			Select \type
+			  				Case #IT_Byte
+			  					type  = "BYTE"
+			  					value = Str(\ByteValue)
+			  				Case #IT_Word		
+			  					type  = "WORD"
+			  					value = Str(\WordValue)
+			  				Case #IT_Long		
+			  					type  = "LONG"
+			  					value = Str(\LongValue) 
+						  	Case #IT_Quad		
+						  		type  = "QUAD"
+						  		value = Str(\QuadValue)
+						  	Case #IT_Float		
+						  		type  = "FLOAT"
+						  		value = StrF(\FloatValue)
+						  	Case #IT_Double	
+						  		type  = "DOUBLE"
+						  		value = StrD(\DoubleValue)
+						  	Case #IT_Bin	
+						  		type  = "BIN"
+						  		value = \StringValue
+						  	Case #IT_String
+						  		type = "STRING"
+						  		value = \StringValue
+						  	Case #IT_Bool	
+						  		type = "BOOL"
+						  		value = Str(\BoolValue)
+						  	Default
+						  		type  = "NULL"
+						  		value = ""
+						  EndSelect
+						EndWith
+						key   = ReplaceString(key, "\", "\\")
+						key   = ReplaceString(key, Chr(10), "\n")
+						key   = ReplaceString(key, Chr(13), "\r")					
+						key   = ReplaceString(key, ";", "\;")
+						key   = ReplaceString(key, "=", "\=")
+						value = ReplaceString(value, "\", "\\")					
+						value = ReplaceString(value, Chr(10), "\n")
+						value = ReplaceString(value, Chr(13), "\r")			
+						entry = "; %%" + type + "%%" + Chr(10) + key + " = " + value + Chr(10)
+						WriteString(*this\mFile, entry, #PB_UTF8)
+		  		Next
+				Next
+				PopMapPosition(*this\sections())
+			EndIf
+			*this\flushed = Bool(FlushFileBuffers(*this\mFile) <> 0)  		 
+		EndIf
+		ProcedureReturn *this\flushed
   EndProcedure
   Procedure   Settings_Close(*this.sSettings)
-  	Settings_Flush(*this)
+  	Settings_Write(*this)
   	
   	If IsFile(*this\mFile)
   		CloseFile(*this\mFile)
@@ -333,8 +399,11 @@ Module AWSettings
 		Wend
 		ClearMap(*this\sections())
   EndProcedure
-  
-  
+  Procedure   Settings_Destroy(*this.sSettings)
+  	Settings_Close(*this)
+  	FreeStructure(*this)
+  EndProcedure
+
   DataSection
     Settings_VT:
       Data.i @Settings_Destroy()
@@ -358,17 +427,17 @@ Module AWSettings
       Data.i @Settings_GetString()
       Data.i @Settings_GetBool()
       Data.i @Settings_GetBinary()
-			Data.i @Settings_OpenSettingsFile()
+			Data.i @Settings_Open()
 			Data.i @Settings_Close()
-			Data.i @Settings_Flush()
-      
-      
+			Data.i @Settings_Write()
+            
     EndDataSection
 EndModule
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 314
-; FirstLine = 72
-; Folding = HAAAA0
+; CursorPosition = 383
+; FirstLine = 211
+; Folding = 4--Bg9
 ; EnableUnicode
 ; EnableXP
+; DisableDebugger
