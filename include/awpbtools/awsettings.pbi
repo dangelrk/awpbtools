@@ -93,9 +93,18 @@ Module AWSettings
     section.s
     mFile.i
     mFilename.s
+    mErrorLine.i
   EndStructure
  
   Declare Settings_SetSection(*this.sSettings, section.s)
+  Declare Settings_SetByte(*this.sSettings, key.s, value.b)
+  Declare Settings_SetWord(*this.sSettings, key.s, value.w)
+  Declare Settings_SetLong(*this.sSettings, key.s, value.l)
+  Declare Settings_SetQuad(*this.sSettings, key.s, value.q)
+  Declare Settings_SetFloat(*this.sSettings, key.s, value.f)
+  Declare Settings_SetDouble(*this.sSettings, key.s, value.d)
+  Declare Settings_SetString(*this.sSettings, key.s, value.s)
+  Declare Settings_SetBool(*this.sSettings, key.s, value.i)
   
   Procedure.i New(filename.s)
     Protected *this.sSettings
@@ -116,6 +125,84 @@ Module AWSettings
     ProcedureReturn #Null
   EndProcedure
   
+  Procedure   Clear(*this.sSettings)
+  	ResetMap(*this\sections())
+		While NextMapElement(*this\sections())
+			ClearMap(*this\sections()\items())
+		Wend
+		ClearMap(*this\sections())  	
+  EndProcedure
+  Procedure.i ParseFile(*this.sSettings)
+  	Protected row.s, p.i, section.s, key.s, value.s, type.s, rownum.i
+  	
+  	Clear(*this)
+  	*this\mErrorLine = 0
+  	rownum           = 0
+  	While Not Eof(*this\mFile)
+  		row    = Trim(ReadString(*this\mFile, #PB_UTF8))
+  		rownum + 1
+  		If row = ""
+  			; nothing, empty line
+  		ElseIf Left(row, 1) = "["
+  			p = FindString(row, "]", 2)
+  			If Not p
+  				*this\mErrorLine = rownum
+  				ProcedureReturn #False
+  			EndIf
+ 				section = Mid(row, 2, p - 2)
+ 				Settings_SetSection(*this, section)
+  		ElseIf Left(row, 4) = ";-%%"
+  			p = FindString(row, "%%", 5)
+  			If Not p
+  				*this\mErrorLine = rownum
+  				ProcedureReturn #False
+  			EndIf
+ 				type = Mid(row, 5, p - 5)
+  		ElseIf Left(row, 1) = ";"
+  			; nothing, comment
+  		Else
+  			p = 2
+  			Repeat
+  				p = FindString(row, "=", p)
+  				If Not p 
+	  				*this\mErrorLine = rownum
+	  				ProcedureReturn #False
+	  				EndIf
+  			Until Mid(row, p - 1, 1) <> "\"		;- TODO : does fail on \\=
+  			key   = Trim(Left(row, p - 1))
+  			value = Trim(Mid(row, p+1))				;- ToDo check for CRLF/CR/LF at lines end, or use support's TrimWS
+  			
+  			If type = "BOOL"
+  				Settings_SetBool(*this, key, Bool(Val(value) <> 0))
+  			ElseIf type ="BYTE"
+  				Settings_SetByte(*this, key, Val(value))
+  			ElseIf type ="WORD"
+  				Settings_SetWord(*this, key, Val(value))
+  			ElseIf type ="LONG"
+  				Settings_SetLong(*this, key, Val(value))
+  			ElseIf type ="QUAD"
+  				Settings_SetQuad(*this, key, Val(value))
+  			ElseIf type ="FLOAT"
+  				Settings_SetFloat(*this, key, ValF(value))
+  			ElseIf type ="DOUBLE"
+  				Settings_SetDouble(*this, key, ValD(value))
+  			ElseIf type ="STRING"
+  				Settings_SetString(*this, key, value)
+  			ElseIf type ="BIN"
+			  	AddMapElement(*this\sections()\items(), key)
+			  	With *this\sections()\items()
+			  		\StringValue = value
+			  		\type        = #IT_Bin
+			  	EndWith
+			  	*this\flushed = #False
+			  Else
+  				Settings_SetString(*this, key, value)
+				EndIf
+  		EndIf
+  	wend
+  	
+  	ProcedureReturn #True
+  EndProcedure
 
   Procedure   Settings_SetDefaultSection(*this.sSettings)
   	Settings_SetSection(*this, "default")
@@ -317,7 +404,7 @@ Module AWSettings
   Procedure.i Settings_Open(*this.sSettings)
   	*this\mFile = OpenFile(#PB_Any, *this\mFilename, #PB_UTF8) 
   	If IsFile(*this\mFile)
-  		ProcedureReturn #True
+  		ProcedureReturn ParseFile(*this)
   	EndIf
   	ProcedureReturn #False  	
   EndProcedure
@@ -376,7 +463,7 @@ Module AWSettings
 						value = ReplaceString(value, "\", "\\")					
 						value = ReplaceString(value, Chr(10), "\n")
 						value = ReplaceString(value, Chr(13), "\r")			
-						entry = "; %%" + type + "%%" + Chr(10) + key + " = " + value + Chr(10)
+						entry = ";-%%" + type + "%%" + Chr(10) + key + " = " + value + Chr(10)
 						WriteString(*this\mFile, entry, #PB_UTF8)
 		  		Next
 				Next
@@ -393,11 +480,7 @@ Module AWSettings
   		CloseFile(*this\mFile)
   	EndIf
   	
-  	ResetMap(*this\sections())
-		While NextMapElement(*this\sections())
-			ClearMap(*this\sections()\items())
-		Wend
-		ClearMap(*this\sections())
+  	Clear(*this)
   EndProcedure
   Procedure   Settings_Destroy(*this.sSettings)
   	Settings_Close(*this)
@@ -435,9 +518,9 @@ Module AWSettings
 EndModule
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 383
-; FirstLine = 211
-; Folding = 4--Bg9
+; CursorPosition = 201
+; FirstLine = 131
+; Folding = 4JAAAy
 ; EnableUnicode
 ; EnableXP
 ; DisableDebugger
