@@ -1,5 +1,5 @@
 ﻿;{   awsettings.pbi
-;    Version 0.1 [2015/10/30]
+;    Version 0.1 [2015/11/10]
 ;    Copyright (C) 2015 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
@@ -32,8 +32,8 @@ DeclareModule AWSettings
     SetFloat	 	 			 (key.s, value.f)
     SetDouble	 	 			 (key.s, value.d)
     SetString	 	 			 (key.s, value.s)
-    SetBool		 	 			 (key.s, value.i)
     SetBinary		 			 (key.s, *value, length.i)
+    SetStructData      (key.s, *buffer, structsize.i)
     GetByte.b		 			 (key.s, def.b)
     GetWord.w		 			 (key.s, def.w)
     GetLong.l		 			 (key.s, def.l)
@@ -41,38 +41,29 @@ DeclareModule AWSettings
     GetFloat.f	 			 (key.s, def.f)
     GetDouble.d	 			 (key.s, def.d)
     GetString.s	 			 (key.s, def.s)
-    GetBool.i		 			 (key.s, def.i)
-    GetBinary.i	 			 (key.s)
-		Open.i						 ()
+    GetBinary.i	 			 (key.s, *binlen)
+    GetStructData.i    (key.s, *buffer, structsize.i)
+		Open.i						 (filename.s)
 		Close							 ()
 		Write.i					   ()
-    
+		GetSections				 (List sections.s())
+		GetKeys						 (List keys.s())
+		GetType.i					 (key.s)
+		DeleteKey					 (key.s)
+		DeleteSection			 (section.s)
+
   EndInterface
-  
-  Declare.i New(filename.s)
+ 
+  Declare.i New()
 EndDeclareModule
 
 Module AWSettings
   EnableExplicit
-  
-  Enumeration
-  	#IT_Byte
-  	#IT_Word
-  	#IT_Long
-  	#IT_Quad
-  	#IT_Float
-  	#IT_Double
-  	#IT_Bin
-  	#IT_String
-  	#IT_Bool
-  	#IT_Null
-  EndEnumeration
-  	
+   	
   Structure sItem
   	type.i
   	StringValue.s
   	StructureUnion
-  		BoolValue.i
 	  	WordValue.w
 	  	LongValue.l
 	  	QuadValue.q
@@ -97,27 +88,16 @@ Module AWSettings
   EndStructure
  
   Declare Settings_SetSection(*this.sSettings, section.s)
-  Declare Settings_SetByte(*this.sSettings, key.s, value.b)
-  Declare Settings_SetWord(*this.sSettings, key.s, value.w)
-  Declare Settings_SetLong(*this.sSettings, key.s, value.l)
-  Declare Settings_SetQuad(*this.sSettings, key.s, value.q)
-  Declare Settings_SetFloat(*this.sSettings, key.s, value.f)
-  Declare Settings_SetDouble(*this.sSettings, key.s, value.d)
-  Declare Settings_SetString(*this.sSettings, key.s, value.s)
-  Declare Settings_SetBool(*this.sSettings, key.s, value.i)
-  
-  Procedure.i New(filename.s)
+
+  Procedure.i New()
     Protected *this.sSettings
-    
-    If filename = "" : ProcedureReturn #Null : EndIf
     
     *this = AllocateStructure(sSettings)
     If *this
       *this\vt        = ?Settings_VT
      	*this\flushed 	= #True
      	*this\mFile   	= #Null
-     	*this\mFilename = filename
-     	Settings_SetSection(*this, "default")
+     	*this\mFilename = ""
      	
 	    ProcedureReturn *this
     EndIf
@@ -132,8 +112,29 @@ Module AWSettings
 		Wend
 		ClearMap(*this\sections())  	
   EndProcedure
+  Procedure   SetValue(*this.sSettings, key.s, type.i, value.s)
+  	AddMapElement(*this\sections()\items(), key)
+  	With *this\sections()\items()
+  		\StringValue = value
+			\type        = type
+  		Select type
+  			Case #PB_Byte
+  				\ByteValue = Val(value)
+  			Case #PB_Word
+  				\WordValue = Val(value)
+  			Case #PB_Long
+  				\LongValue = Val(value)
+  			Case #PB_Quad
+  				\QuadValue = Val(value)
+  			Case #PB_Float
+  				\FloatValue = ValF(value)
+  			Case #PB_Double
+  				\DoubleValue = ValD(value)
+  		EndSelect
+  	EndWith
+  EndProcedure
   Procedure.i ParseFile(*this.sSettings)
-  	Protected row.s, p.i, section.s, key.s, value.s, type.s, rownum.i
+  	Protected row.s, p.i, section.s, key.s, value.s, type.s, rownum.i, typeval.i
   	
   	Clear(*this)
   	*this\mErrorLine = 0
@@ -141,6 +142,7 @@ Module AWSettings
   	While Not Eof(*this\mFile)
   		row    = Trim(ReadString(*this\mFile, #PB_UTF8))
   		rownum + 1
+  		
   		If row = ""
   			; nothing, empty line
   		ElseIf Left(row, 1) = "["
@@ -151,145 +153,143 @@ Module AWSettings
   			EndIf
  				section = Mid(row, 2, p - 2)
  				Settings_SetSection(*this, section)
-  		ElseIf Left(row, 4) = ";-%%"
-  			p = FindString(row, "%%", 5)
+  		ElseIf Left(row, 3) = ";%%"
+  			p = FindString(row, "%%", 4)
   			If Not p
   				*this\mErrorLine = rownum
   				ProcedureReturn #False
   			EndIf
- 				type = Mid(row, 5, p - 5)
+ 				type = Mid(row, 4, p - 4)
   		ElseIf Left(row, 1) = ";"
   			; nothing, comment
   		Else
-  			p = 2
-  			Repeat
-  				p = FindString(row, "=", p)
-  				If Not p 
-	  				*this\mErrorLine = rownum
-	  				ProcedureReturn #False
-	  				EndIf
-  			Until Mid(row, p - 1, 1) <> "\"		;- TODO : does fail on \\=
-  			key   = Trim(Left(row, p - 1))
-  			value = Trim(Mid(row, p+1))				;- ToDo check for CRLF/CR/LF at lines end, or use support's TrimWS
-  			
-  			If type = "BOOL"
-  				Settings_SetBool(*this, key, Bool(Val(value) <> 0))
-  			ElseIf type ="BYTE"
-  				Settings_SetByte(*this, key, Val(value))
+ 				p = FindString(row, "=")
+ 				If Not p 
+  				*this\mErrorLine = rownum
+  				ProcedureReturn #False
+ 				EndIf
+ 				
+ 				key = Trim(Left(row, p - 1))
+ 				value = UnescapeString(Trim(Mid(row, p + 1)))
+
+  			If type ="BYTE"
+  				SetValue(*this, key, #PB_Byte, value)
   			ElseIf type ="WORD"
-  				Settings_SetWord(*this, key, Val(value))
+  				SetValue(*this, key, #PB_Word, value)
   			ElseIf type ="LONG"
-  				Settings_SetLong(*this, key, Val(value))
+  				SetValue(*this, key, #PB_Long, value)
   			ElseIf type ="QUAD"
-  				Settings_SetQuad(*this, key, Val(value))
+  				SetValue(*this, key, #PB_Quad, value)
   			ElseIf type ="FLOAT"
-  				Settings_SetFloat(*this, key, ValF(value))
+  				SetValue(*this, key, #PB_Float, value)
   			ElseIf type ="DOUBLE"
-  				Settings_SetDouble(*this, key, ValD(value))
-  			ElseIf type ="STRING"
-  				Settings_SetString(*this, key, value)
+  				SetValue(*this, key, #PB_Double, value)
   			ElseIf type ="BIN"
-			  	AddMapElement(*this\sections()\items(), key)
-			  	With *this\sections()\items()
-			  		\StringValue = value
-			  		\type        = #IT_Bin
-			  	EndWith
-			  	*this\flushed = #False
-			  Else
-  				Settings_SetString(*this, key, value)
+  				SetValue(*this, key, #PB_Any, value)
+  			Else
+  				SetValue(*this, key, #PB_String, value)
 				EndIf
   		EndIf
-  	wend
+  	Wend
   	
+		*this\flushed = #True
+
   	ProcedureReturn #True
   EndProcedure
-
+  
   Procedure   Settings_SetDefaultSection(*this.sSettings)
   	Settings_SetSection(*this, "default")
   EndProcedure
   Procedure   Settings_SetSection(*this.sSettings, section.s)
   	*this\section = section
-  	AddMapElement(*this\sections(), *this\section)
+  	If Not FindMapElement(*this\sections(), *this\section)
+  		AddMapElement(*this\sections(), *this\section)
+  	EndIf  	
   EndProcedure  
+  
   Procedure   Settings_SetByte(*this.sSettings, key.s, value.b)
   	AddMapElement(*this\sections()\items(), key)
   	With *this\sections()\items()
-  		\ByteValue = value
-  		\type      = #IT_Byte
+  		\StringValue = Str(value)
+  		\ByteValue   = value
+  		\type        = #PB_Byte
   	EndWith  	
-  	*this\flushed = #False
+  	*this\flushed  = #False
   EndProcedure
   Procedure   Settings_SetWord(*this.sSettings, key.s, value.w)
   	AddMapElement(*this\sections()\items(), key)
   	With *this\sections()\items()
-  		\WordValue = value
-  		\type      = #IT_Word
+  		\StringValue = Str(value)
+  		\WordValue   = value
+  		\type        = #PB_Word
   	EndWith  	
-  	*this\flushed = #False
+  	*this\flushed  = #False
   EndProcedure
   Procedure   Settings_SetLong(*this.sSettings, key.s, value.l)
   	AddMapElement(*this\sections()\items(), key)
   	With *this\sections()\items()
-  		\LongValue = value
-  		\type      = #IT_Long
+  		\StringValue = Str(value)
+  		\LongValue   = value
+  		\type        = #PB_Long
   	EndWith  	
-  	*this\flushed = #False
+  	*this\flushed  = #False
   EndProcedure
   Procedure   Settings_SetQuad(*this.sSettings, key.s, value.q)
   	AddMapElement(*this\sections()\items(), key)
   	With *this\sections()\items()
-  		\QuadValue = value
-  		\type      = #IT_Quad
+  		\StringValue = Str(value)
+  		\QuadValue   = value
+  		\type        = #PB_Quad
   	EndWith  	
-  	*this\flushed = #False
+  	*this\flushed  = #False
   EndProcedure
   Procedure   Settings_SetFloat(*this.sSettings, key.s, value.f)
   	AddMapElement(*this\sections()\items(), key)
   	With *this\sections()\items()
-  		\FloatValue = value
-  		\type       = #IT_Float
+  		\StringValue = StrF(value)
+  		\FloatValue  = value
+  		\type        = #PB_Float
   	EndWith  	
-  	*this\flushed = #False
+  	*this\flushed  = #False
   EndProcedure
   Procedure   Settings_SetDouble(*this.sSettings, key.s, value.d)
   	AddMapElement(*this\sections()\items(), key)
   	With *this\sections()\items()
+  		\StringValue = StrD(value)
   		\DoubleValue = value
-  		\type        = #IT_Double
+  		\type        = #PB_Double
   	EndWith  	
-  	*this\flushed = #False
+  	*this\flushed  = #False
   EndProcedure
   Procedure   Settings_SetString(*this.sSettings, key.s, value.s)
   	AddMapElement(*this\sections()\items(), key)
   	With *this\sections()\items()
   		\StringValue = value
-  		\type        = #IT_String
+  		\type        = #PB_String
   	EndWith  	
-  	*this\flushed = #False
-  EndProcedure
-  Procedure   Settings_SetBool(*this.sSettings, key.s, value.i)
-  	AddMapElement(*this\sections()\items(), key)
-  	With *this\sections()\items()
-  		\BoolValue = value
-  		\type      = #IT_Bool
-  	EndWith  	
-  	*this\flushed = #False
+  	*this\flushed  = #False
   EndProcedure
   Procedure   Settings_SetBinary(*this.sSettings, key.s, *value, length.i)
   	AddMapElement(*this\sections()\items(), key)
   	With *this\sections()\items()
   		\StringValue = AWCode::EncodeBase64BinToStr(*value, length, #PB_Any)
   		\StringValue = Left(\StringValue, Len(\StringValue) - 2)
-  		\type        = #IT_Bin
+  		\type        = #PB_Any
   	EndWith  	
-  	*this\flushed = #False
+  	*this\flushed  = #False
   EndProcedure
+  Procedure   Settings_SetStructData(*this.sSettings, key.s, *buffer, structsize.i)
+  	Settings_SetBinary(*this, key, *buffer, structsize)
+  EndProcedure
+  
   Procedure.b Settings_GetByte(*this.sSettings, key.s, def.b)
   	If FindMapElement(*this\sections(), *this\section)
-  		If FindMapElement(*this\sections(*this\section)\items(), key)
-		  	With *this\sections(*this\section)\items(key)
-		  		If \type = #IT_Byte
+  		If FindMapElement(*this\sections()\items(), key)
+		  	With *this\sections()\items()
+		  		If \type = #PB_Byte
 		  			ProcedureReturn \ByteValue
+		  		ElseIf (\type <> #Null) And (\type <> #PB_Any)
+		  			ProcedureReturn Val(\StringValue)	
 		  		EndIf
 		  	EndWith
 		  EndIf	
@@ -299,10 +299,12 @@ Module AWSettings
   EndProcedure
   Procedure.w Settings_GetWord(*this.sSettings, key.s, def.w)
   	If FindMapElement(*this\sections(), *this\section)
-  		If FindMapElement(*this\sections(*this\section)\items(), key)
-		  	With *this\sections(*this\section)\items(key)
-		  		If \type = #IT_Word
+   		If FindMapElement(*this\sections()\items(), key)
+		  	With *this\sections()\items()
+		  		If \type = #PB_Word
 		  			ProcedureReturn \WordValue
+		  		ElseIf (\type <> #Null) And (\type <> #PB_Any)
+		  			ProcedureReturn Val(\StringValue)	
 		  		EndIf
 		  	EndWith
 		  EndIf	
@@ -312,10 +314,12 @@ Module AWSettings
   EndProcedure
   Procedure.l Settings_GetLong(*this.sSettings, key.s, def.l)
   	If FindMapElement(*this\sections(), *this\section)
-  		If FindMapElement(*this\sections(*this\section)\items(), key)
-		  	With *this\sections(*this\section)\items(key)
-		  		If \type = #IT_Long
+  		If FindMapElement(*this\sections()\items(), key)
+		  	With *this\sections()\items()
+		  		If \type = #PB_Long
 		  			ProcedureReturn \LongValue
+		  		ElseIf (\type <> #Null) And (\type <> #PB_Any)
+		  			ProcedureReturn Val(\StringValue)	
 		  		EndIf
 		  	EndWith
 		  EndIf	
@@ -325,11 +329,13 @@ Module AWSettings
   EndProcedure
   Procedure.q Settings_GetQuad(*this.sSettings, key.s, def.q)
   	If FindMapElement(*this\sections(), *this\section)
-  		If FindMapElement(*this\sections(*this\section)\items(), key)
-		  	With *this\sections(*this\section)\items(key)
-		  		If \type = #IT_Quad
+  		If FindMapElement(*this\sections()\items(), key)
+		  	With *this\sections()\items()
+		  		If \type = #PB_Quad
 		  			ProcedureReturn \QuadValue
-		  		EndIf
+		  		ElseIf (\type <> #Null) And (\type <> #PB_Any)
+		  			ProcedureReturn Val(\StringValue)	
+		  		EndIf	
 		  	EndWith
 		  EndIf	
 		EndIf	
@@ -338,10 +344,12 @@ Module AWSettings
   EndProcedure
   Procedure.f Settings_GetFloat(*this.sSettings, key.s, def.f)
   	If FindMapElement(*this\sections(), *this\section)
-  		If FindMapElement(*this\sections(*this\section)\items(), key)
-		  	With *this\sections(*this\section)\items(key)
-		  		If \type = #IT_Float
+  		If FindMapElement(*this\sections()\items(), key)
+		  	With *this\sections()\items()
+		  		If \type = #PB_Float
 		  			ProcedureReturn \FloatValue
+		  		ElseIf (\type <> #Null) And (\type <> #PB_Any)
+		  			ProcedureReturn ValF(\StringValue)	
 		  		EndIf
 		  	EndWith
 		  EndIf	
@@ -351,10 +359,12 @@ Module AWSettings
   EndProcedure
   Procedure.d Settings_GetDouble(*this.sSettings, key.s, def.d)
   	If FindMapElement(*this\sections(), *this\section)
-  		If FindMapElement(*this\sections(*this\section)\items(), key)
-		  	With *this\sections(*this\section)\items(key)
-		  		If \type = #IT_Double
+  		If FindMapElement(*this\sections()\items(), key)
+		  	With *this\sections()\items()
+		  		If \type = #PB_Double
 		  			ProcedureReturn \DoubleValue
+		  		ElseIf (\type <> #Null) And (\type <> #PB_Any)
+		  			ProcedureReturn ValD(\StringValue)	
 		  		EndIf
 		  	EndWith
 		  EndIf	
@@ -364,24 +374,9 @@ Module AWSettings
   EndProcedure
   Procedure.s Settings_GetString(*this.sSettings, key.s, def.s)
   	If FindMapElement(*this\sections(), *this\section)
-  		If FindMapElement(*this\sections(*this\section)\items(), key)
-		  	With *this\sections(*this\section)\items(key)
-		  		If \type = #IT_String
-		  			ProcedureReturn \StringValue
-		  		EndIf
-		  	EndWith
-		  EndIf	
-		EndIf	
-		
-		ProcedureReturn def
-  EndProcedure
-  Procedure.i Settings_GetBool(*this.sSettings, key.s, def.i)
-  	If FindMapElement(*this\sections(), *this\section)
-  		If FindMapElement(*this\sections(*this\section)\items(), key)
-		  	With *this\sections(*this\section)\items(key)
-		  		If \type = #IT_Bool
-		  			ProcedureReturn \BoolValue
-		  		EndIf
+  		If FindMapElement(*this\sections()\items(), key)
+		  	With *this\sections()\items()
+	  			ProcedureReturn \StringValue
 		  	EndWith
 		  EndIf	
 		EndIf	
@@ -390,9 +385,9 @@ Module AWSettings
   EndProcedure
   Procedure.i Settings_GetBinary(*this.sSettings, key.s, *binlen)
   	If FindMapElement(*this\sections(), *this\section)
-  		If FindMapElement(*this\sections(*this\section)\items(), key)
-		  	With *this\sections(*this\section)\items(key)
-		  		If \type = #IT_Bin
+  		If FindMapElement(*this\sections()\items(), key)
+		  	With *this\sections()\items()
+		  		If \type = #PB_Any
 		  			ProcedureReturn AWCode::DecodeBase64StrToBin(\StringValue, *binlen)
 		  		EndIf
 		  	EndWith
@@ -400,72 +395,86 @@ Module AWSettings
 		EndIf	
 		
 		ProcedureReturn #Null
-  EndProcedure
-  Procedure.i Settings_Open(*this.sSettings)
-  	*this\mFile = OpenFile(#PB_Any, *this\mFilename, #PB_UTF8) 
-  	If IsFile(*this\mFile)
-  		ProcedureReturn ParseFile(*this)
+	EndProcedure
+  Procedure.i Settings_GetStructData(*this.sSettings, key.s, *buffer, structsize.i)
+  	Protected *buf, size.i
+  	
+  	If Not *buffer Or (structsize = 0)
+  		ProcedureReturn #False
   	EndIf
-  	ProcedureReturn #False  	
+  	
+  	*buf = Settings_GetBinary(*this, key, @size)
+  	
+  	If *buf And (size = structsize)
+  		CopyMemory(*buf, *buffer, size)
+  		FreeMemory(*buf)
+  		
+  		ProcedureReturn #True
+  	EndIf
+
+  	ProcedureReturn #False
   EndProcedure
+  
+	Procedure   Settings_DeleteKey(*this.sSettings, key.s)
+  	If FindMapElement(*this\sections(), *this\section)
+  		If FindMapElement(*this\sections()\items(), key)
+  			DeleteMapElement(*this\sections()\items())
+		  EndIf
+		EndIf
+  EndProcedure
+ 	Procedure   Settings_DeleteSection(*this.sSettings, section.s)
+ 		If FindMapElement(*this\sections(), *this\section)
+ 			ClearMap(*this\sections()\items())
+ 			DeleteMapElement(*this\sections())
+		EndIf
+  EndProcedure
+
   Procedure.i Settings_Write(*this.sSettings)
-  	Protected type.s, value.s, key.s, entry.s
+  	Protected type.s, value.s, key.s, entry.s, section.s
   	
   	If Not *this\flushed
   		If IsFile(*this\mFile)
   			FileSeek(*this\mFile, 0, #PB_Absolute)
   			TruncateFile(*this\mFile)
 				PushMapPosition(*this\sections())
-				ForEach  *this\sections()
-		  		WriteStringN(*this\mFile, "[" + MapKey(*this\sections()) + "]", #PB_UTF8)
-	  		
-		  		ForEach *this\sections()\items()
-		  			key = MapKey(*this\sections()\items())
-		  			With *this\sections()\items()
-			  			Select \type
-			  				Case #IT_Byte
-			  					type  = "BYTE"
-			  					value = Str(\ByteValue)
-			  				Case #IT_Word		
-			  					type  = "WORD"
-			  					value = Str(\WordValue)
-			  				Case #IT_Long		
-			  					type  = "LONG"
-			  					value = Str(\LongValue) 
-						  	Case #IT_Quad		
-						  		type  = "QUAD"
-						  		value = Str(\QuadValue)
-						  	Case #IT_Float		
-						  		type  = "FLOAT"
-						  		value = StrF(\FloatValue)
-						  	Case #IT_Double	
-						  		type  = "DOUBLE"
-						  		value = StrD(\DoubleValue)
-						  	Case #IT_Bin	
-						  		type  = "BIN"
+				ForEach *this\sections()
+					section = MapKey(*this\sections())
+					If Trim(section) <> ""
+			  		WriteStringN(*this\mFile, "[" + section + "]", #PB_UTF8)
+		  		
+			  		ForEach *this\sections()\items()
+			  			key = MapKey(*this\sections()\items())
+			  			If Trim(key) <> ""
+				  			With *this\sections()\items()
 						  		value = \StringValue
-						  	Case #IT_String
-						  		type = "STRING"
-						  		value = \StringValue
-						  	Case #IT_Bool	
-						  		type = "BOOL"
-						  		value = Str(\BoolValue)
-						  	Default
-						  		type  = "NULL"
-						  		value = ""
-						  EndSelect
-						EndWith
-						key   = ReplaceString(key, "\", "\\")
-						key   = ReplaceString(key, Chr(10), "\n")
-						key   = ReplaceString(key, Chr(13), "\r")					
-						key   = ReplaceString(key, ";", "\;")
-						key   = ReplaceString(key, "=", "\=")
-						value = ReplaceString(value, "\", "\\")					
-						value = ReplaceString(value, Chr(10), "\n")
-						value = ReplaceString(value, Chr(13), "\r")			
-						entry = ";-%%" + type + "%%" + Chr(10) + key + " = " + value + Chr(10)
-						WriteString(*this\mFile, entry, #PB_UTF8)
-		  		Next
+					  			Select \type
+					  				Case #PB_Byte
+					  					type  = "BYTE"
+					  				Case #PB_Word		
+					  					type  = "WORD"
+					  				Case #PB_Long		
+					  					type  = "LONG"
+								  	Case #PB_Quad		
+								  		type  = "QUAD"
+								  	Case #PB_Float		
+								  		type  = "FLOAT"
+								  	Case #PB_Double	
+								  		type  = "DOUBLE"
+								  	Case #PB_Any
+								  		type  = "BIN"
+								  	Case #PB_String
+								  		type = "STRING"
+								  	Default
+								  		type  = "NULL"
+								  		value = ""
+								  EndSelect
+								EndWith
+								value = EscapeString(value)
+								WriteStringN(*this\mFile, ";%%" + type + "%%", #PB_UTF8)
+								WriteStringN(*this\mFile, key + " = " + value, #PB_UTF8)								
+							EndIf
+						Next
+					EndIf
 				Next
 				PopMapPosition(*this\sections())
 			EndIf
@@ -474,9 +483,8 @@ Module AWSettings
 		ProcedureReturn *this\flushed
   EndProcedure
   Procedure   Settings_Close(*this.sSettings)
-  	Settings_Write(*this)
-  	
   	If IsFile(*this\mFile)
+  		Settings_Write(*this)
   		CloseFile(*this\mFile)
   	EndIf
   	
@@ -486,7 +494,64 @@ Module AWSettings
   	Settings_Close(*this)
   	FreeStructure(*this)
   EndProcedure
+  Procedure.i Settings_Open(*this.sSettings, filename.s)
+  	Settings_Close(*this)
+  	
+  	*this\mFilename = filename
+  	*this\mFile     = OpenFile(#PB_Any, *this\mFilename, #PB_UTF8) 
+  	If IsFile(*this\mFile)
+  		If ParseFile(*this)
+  			Settings_SetSection(*this, "default")
+  			ProcedureReturn #True
+  		EndIf
+  		CloseFile(*this\mFile)
+  		*this\mFile = #Null
+  	EndIf
+  	ProcedureReturn #False  	
+  EndProcedure
+  
+  Procedure   Settings_GetSections(*this.sSettings, List sections.s())
+  	Protected section.s
+  	
+  	ClearList(sections())
+  	
+  	PushMapPosition(*this\sections())
+  	ForEach *this\sections()
+  		section = MapKey(*this\sections())
+  		If Trim(section) <> ""
+  			AddElement(sections())
+  			sections() = section
+  		EndIf
+  	Next
+  	PopMapPosition(*this\sections())
 
+		EndProcedure
+	Procedure   Settings_GetKeys(*this.sSettings, List keys.s())
+		Protected key.s
+		
+		ClearList(keys())
+		
+  	PushMapPosition(*this\sections()\items())
+  	ForEach *this\sections()\items()
+  		key = MapKey(*this\sections()\items())
+  		If Trim(key) <> ""
+  			AddElement(keys())
+  			keys() = key
+  		EndIf
+  	Next
+  	PopMapPosition(*this\sections()\items())
+		
+	EndProcedure
+  Procedure.i Settings_GetType(*this.sSettings, key.s)
+  	If FindMapElement(*this\sections(), *this\section)
+  		If FindMapElement(*this\sections()\items(), key)
+		  	ProcedureReturn *this\sections()\items()\type
+		  EndIf	
+		EndIf	
+		
+		ProcedureReturn #Null
+  EndProcedure
+	
   DataSection
     Settings_VT:
       Data.i @Settings_Destroy()
@@ -499,8 +564,8 @@ Module AWSettings
       Data.i @Settings_SetFloat()
       Data.i @Settings_SetDouble()
       Data.i @Settings_SetString()
-      Data.i @Settings_SetBool()
       Data.i @Settings_SetBinary()
+      Data.i @Settings_SetStructData()
       Data.i @Settings_GetByte()
       Data.i @Settings_GetWord()
       Data.i @Settings_GetLong()
@@ -508,19 +573,24 @@ Module AWSettings
       Data.i @Settings_GetFloat()
       Data.i @Settings_GetDouble()
       Data.i @Settings_GetString()
-      Data.i @Settings_GetBool()
       Data.i @Settings_GetBinary()
+      Data.i @Settings_GetStructData()
 			Data.i @Settings_Open()
 			Data.i @Settings_Close()
 			Data.i @Settings_Write()
-            
+			Data.i @Settings_GetSections()
+			Data.i @Settings_GetKeys()
+			Data.i @Settings_GetType()
+			Data.i @Settings_DeleteKey()
+			Data.i @Settings_DeleteSection()
+			
     EndDataSection
 EndModule
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 201
-; FirstLine = 131
-; Folding = 4JAAAy
+; CursorPosition = 406
+; FirstLine = 79
+; Folding = HAAAwA5
 ; EnableUnicode
 ; EnableXP
 ; DisableDebugger

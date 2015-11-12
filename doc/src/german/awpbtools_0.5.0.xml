@@ -79,5 +79,6 @@
 		<import file="awcipher.xml" />
 		<import file="awsplashwindow.xml" />
 		<import file="awsettings.xml" />
+		<import file="awdcraw.xml" />
 	</library>
 </doc>

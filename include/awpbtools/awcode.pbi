@@ -1,5 +1,5 @@
 ;    awcode.pbi
-;    Version 0.3 [2015/10/30]
+;    Version 0.4 [2015/11/11]
 ;    Copyright (C) 2010-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
@@ -88,10 +88,9 @@ Module AWCode
         EndIf
       EndIf
       If *basedata
-        baselen  + 128													 ; Sicherheitspuffer
-        *bindata = AllocateMemory(baselen)       ; Speicher zum decodieren anfordern
+        *bindata = AllocateMemory(baselen + 128) ; Speicher zum decodieren anfordern (inkl Sicherungspuffer)
         If *bindata
-          binlen = Base64Decoder(*basedata, baselen, *bindata, baselen)   ; Base64-Code dekodieren
+          binlen = Base64Decoder(*basedata, baselen, *bindata, baselen + 128)   ; Base64-Code dekodieren
         EndIf
       EndIf
       If *unwrapped
@@ -411,7 +410,7 @@ EndModule
 
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 34
+; CursorPosition = 1
 ; Folding = ---
 ; EnableUnicode
 ; EnableXP

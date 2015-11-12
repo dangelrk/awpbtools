@@ -1,6 +1,6 @@
-﻿;{	 chunkyfile_demo.pb
-;	   Version 0.4 [2014/11/25]
-;    Copyright (C) 2011-14 Ronny Krueger
+﻿;{	 settings_demo.pb
+;	   Version 0.1 [2015/11/04]
+;    Copyright (C) 2015 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
 ;
@@ -31,16 +31,18 @@ PrintN("AWPB-Tools Settings-Demo")
 PrintN("")
 
 Define *sf.AWSettings::Settings, binstr1.s, binstr2.s
+NewList sections.s()
+NewList keys.s()
 
 binstr1 = "Ein langer Teststring, der als Binärdaten gespeichert werden soll."
 binstr2 = "test"
 
 Print("Allocating Settings ... ")
-*sf = AWSettings::New("settingsdata.ini")
+*sf = AWSettings::New()
 If *sf
   PrintN("success")
   Print("Opening file ... ")
-  If *sf\Open()
+  If *sf\Open("settingsdata.ini")
     PrintN("success")
 	  Print("Adding some data ... ")
 
@@ -50,10 +52,6 @@ If *sf
 	  *sf\SetByte("ein byte", 130)
 	  *sf\SetQuad("ein quad", 9223372036854775)
 	  
-	  *sf\SetSection("wahr oder falsch")
- 	  *sf\SetBool("wahr", #True)
- 	  *sf\SetBool("falsch", #False)
- 	  
  	  *sf\SetSection("some floats")
  	  *sf\SetFloat("ein float", 123.456)
  	  *sf\SetDouble("ein double", 123456789.321654)
@@ -66,6 +64,19 @@ If *sf
 	  *sf\SetBinary("binstr2", @binstr2, StringByteLength(binstr2))
     
 	  PrintN("success")
+	  
+    PrintN("Sections / Keys:")
+    *sf\GetSections(sections())
+    
+    ForEach sections()
+    	*sf\SetSection(sections())
+    	*sf\GetKeys(keys())
+    	PrintN("[" + sections() + "]")
+    	ForEach keys()
+	    	PrintN(keys() + " = " + *sf\GetString(keys(), "NOT SET"))
+	    Next
+    Next
+	  
 	  Print("Writing data to file ... ")
 	  
 	  If *sf\Write()
@@ -73,10 +84,6 @@ If *sf
 	  Else
 	  	PrintN("failed")
 	  EndIf
-	  
-PrintN("Press return to continue demo")
-Input()
-
   Else
     PrintN("failed")
   EndIf
@@ -89,8 +96,7 @@ PrintN("Press return to exit")
 Input()
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 45
-; FirstLine = 29
+; CursorPosition = 44
 ; Folding = -
 ; EnableUnicode
 ; EnableXP

@@ -25,5 +25,235 @@
 				Schliesst die Settingsdatei. Änderungen werden vorher gesichert.
 			</description>
 		</command>
+		<command name="Write">
+			<description>
+				Schreibt die aktuellen Settings in die Datei zurück.
+			</description>
+			<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+		</command>
+		<command name="Open">
+			<description>
+				Öffnet die angegebene Datei und liest sie ein.
+			</description>
+			<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+			<arg index="1" name="section" type="s">Dateiname ggf inkl. Pfad</arg>		
+		</command>
+		<command name="SetSection">
+			<description>
+				Setzt die aktuelle Sektion. Alle folgenden Get/Set-Befehle arbeiten in dieser Sektion.
+			</description>
+			<arg index="1" name="section" type="s">Name der Sektion</arg>			
+		</command>
+		<command name="SetDefaultSection">
+			<description>
+				Setzt die aktuelle Sektion auf den Standardwert. Alle folgenden Get/Set-Befehle arbeiten in dieser Sektion.
+			</description>
+		</command>
+		<command name="SetByte">
+			<description>
+				Trägt einen Byte-Wert in der aktuellen Sektion unter dem gegebenen Schlüssel ein. Zum Auslesen kann die @refmember(GetByte)-Funktion genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="value" type="b">einzutragender Wert</arg>
+		</command>
+		<command name="SetWord">
+			<description>
+				Trägt einen Word-Wert in der aktuellen Sektion unter dem gegebenen Schlüssel ein. Zum Auslesen kann die @refmember(GetWord)-Funktion genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="value" type="w">einzutragender Wert</arg>
+		</command>
+		<command name="SetLong">
+			<description>
+				Trägt einen Long-Wert in der aktuellen Sektion unter dem gegebenen Schlüssel ein. Zum Auslesen kann die @refmember(GetLong)-Funktion genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="value" type="l">einzutragender Wert</arg>
+		</command>
+		<command name="SetQuad">
+			<description>
+				Trägt einen Quad-Wert in der aktuellen Sektion unter dem gegebenen Schlüssel ein. Zum Auslesen kann die @refmember(GetQuad)-Funktion genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="value" type="q">einzutragender Wert</arg>
+		</command>
+		<command name="SetFloat">
+			<description>
+				Trägt einen Float-Wert in der aktuellen Sektion unter dem gegebenen Schlüssel ein. Zum Auslesen kann die @refmember(GetFloat)-Funktion genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="value" type="f">einzutragender Wert</arg>
+		</command>
+		<command name="SetDouble">
+			<description>
+				Trägt einen Double-Wert in der aktuellen Sektion unter dem gegebenen Schlüssel ein. Zum Auslesen kann die @refmember(GetDouble)-Funktion genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="value" type="d">einzutragender Wert</arg>
+		</command>
+		<command name="SetString">
+			<description>
+				Trägt einen String in der aktuellen Sektion unter dem gegebenen Schlüssel ein. Zum Auslesen kann die @refmember(GetString)-Funktion genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="value" type="s">einzutragender String</arg>
+		</command>
+		<command name="SetBinary">
+			<description>
+				Trägt einen Binärblock in der aktuellen Sektion unter dem gegebenen Schlüssel ein. Die Daten werden im Base64-Format gespeichert. Zum Auslesen kann die @refmember(GetBinary)-Funktion genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="*value">Zeiger auf den einzutragenden Speicherblock</arg>
+			<arg index="3" name="length" type="i">Größe des Datenblocks</arg>
+		</command>
+		<command name="SetStructData">
+			<description>
+				Trägt eine Datenstruktur in der aktuellen Sektion unter dem gegebenen Schlüssel ein. Die Struktur darf nur elementare Datentypen enthalten, Zeiger, Strings, Maps etc. können nicht gespeichert werden. Die Daten werden im Base64-Format gespeichert. Zum Auslesen kann die @refmember(GetStructData)-Funktion genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="*buffer">Zeiger auf die einzutragenden Struktur</arg>
+			<arg index="3" name="structsize" type="i">Größe der Struktur</arg>
+		</command>
+		<command name="GetStructData">
+			<description>
+				Stellt den Inhalt einer Datenstruktur wieder her. Es muss dazu der Zeiger auf eine Struktur und deren Größe übergeben werden.
+				Passt die Größe nicht zu den gespeicherten Daten, wird nichts eingetragen und ein Fehler zurückgegeben.
+				Trägt einen Binärblock in der aktuellen Sektion unter dem gegebenen Schlüssel ein. Die Daten werden im Base64-Format gespeichert. 
+				Zum Eintragen kann die @refmember(SetStructData)-Prozedur genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="*buffer">Zeiger auf die zu füllende Struktur</arg>
+			<arg index="3" name="structsize" type="i">Größe der Struktur</arg>
+			<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+		</command>
+		<command name="GetBinary">
+			<description>
+				Liest einen Binärblock aus den Settings aus und gibt diesen als Zeiger auf einen Speicherblock zurück. Die Größe dieses Blockes wird
+				in der Integervariablen gespeichert, auf die ebenfalls ein Zeiger übergeben werden muss.
+				Zum Eintragen kann die @refmember(SetBinary)-Prozedur genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="*binlen">Zeiger eine Integervariable (Typ i), in der die Länge des Blocks zurückgegeben wird</arg>
+			<result pointer="yes">Zeiger auf den Speicherblock bei Erfolg, sonst @const(#Null)</result>
+		</command>
+		<command name="GetByte">
+			<description>
+				Gibt einen Byte-Wert zurück, der unter dem Schlüssel abgelegt wurde. Ist der abgelegte Wert von einem anderen Typ wird er wenn möglich konvertiert, 
+				ansonsten wird der in def übergebene Wert zurückgegeben. Im Zweifelsfall kann immer @refmember(GetString) benutzt werden und selbst eine Konvertierung
+				vorgenommen werden. Der hinterlegte Typ kann vorher durch @refmember(GetType) abgefragt werden.
+				Zum Eintragen kann die @refmember(SetByte)-Prozedur genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="def" type="b">Standardwert, falls der Schlüssel nicht existiert</arg>
+			<result type="b">Wert wenn Schlüssel vorhanden, ansonsten der in def übergebene Wert</result>
+		</command>
+		<command name="GetWord">
+			<description>
+				Gibt einen Word-Wert zurück, der unter dem Schlüssel abgelegt wurde. Ist der abgelegte Wert von einem anderen Typ wird er wenn möglich konvertiert, 
+				ansonsten wird der in def übergebene Wert zurückgegeben. Im Zweifelsfall kann immer @refmember(GetString) benutzt werden und selbst eine Konvertierung
+				vorgenommen werden. Der hinterlegte Typ kann vorher durch @refmember(GetType) abgefragt werden.
+				Zum Eintragen kann die @refmember(SetWord)-Prozedur genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="def" type="2">Standardwert, falls der Schlüssel nicht existiert</arg>
+			<result type="2">Wert wenn Schlüssel vorhanden, ansonsten der in def übergebene Wert</result>
+		</command>
+		<command name="GetLong">
+			<description>
+				Gibt einen Long-Wert zurück, der unter dem Schlüssel abgelegt wurde. Ist der abgelegte Wert von einem anderen Typ wird er wenn möglich konvertiert, 
+				ansonsten wird der in def übergebene Wert zurückgegeben. Im Zweifelsfall kann immer @refmember(GetString) benutzt werden und selbst eine Konvertierung
+				vorgenommen werden. Der hinterlegte Typ kann vorher durch @refmember(GetType) abgefragt werden.
+				Zum Eintragen kann die @refmember(SetLong)-Prozedur genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="def" type="l">Standardwert, falls der Schlüssel nicht existiert</arg>
+			<result type="l">Wert wenn Schlüssel vorhanden, ansonsten der in def übergebene Wert</result>
+		</command>
+		<command name="GetQuad">
+			<description>
+				Gibt einen Quad-Wert zurück, der unter dem Schlüssel abgelegt wurde. Ist der abgelegte Wert von einem anderen Typ wird er wenn möglich konvertiert, 
+				ansonsten wird der in def übergebene Wert zurückgegeben. Im Zweifelsfall kann immer @refmember(GetString) benutzt werden und selbst eine Konvertierung
+				vorgenommen werden. Der hinterlegte Typ kann vorher durch @refmember(GetType) abgefragt werden.
+				Zum Eintragen kann die @refmember(SetQuad)-Prozedur genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="def" type="q">Standardwert, falls der Schlüssel nicht existiert</arg>
+			<result type="q">Wert wenn Schlüssel vorhanden, ansonsten der in def übergebene Wert</result>
+		</command>
+		<command name="GetFloat">
+			<description>
+				Gibt einen Byte-Wert zurück, der unter dem Schlüssel abgelegt wurde. Ist der abgelegte Wert von einem anderen Typ wird er wenn möglich konvertiert, 
+				ansonsten wird der in def übergebene Wert zurückgegeben. Im Zweifelsfall kann immer @refmember(GetString) benutzt werden und selbst eine Konvertierung
+				vorgenommen werden. Der hinterlegte Typ kann vorher durch @refmember(GetType) abgefragt werden.
+				Zum Eintragen kann die @refmember(SetFloat)-Prozedur genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="def" type="f">Standardwert, falls der Schlüssel nicht existiert</arg>
+			<result type="f">Wert wenn Schlüssel vorhanden, ansonsten der in def übergebene Wert</result>
+		</command>
+		<command name="GetDouble">
+			<description>
+				Gibt einen Byte-Wert zurück, der unter dem Schlüssel abgelegt wurde. Ist der abgelegte Wert von einem anderen Typ wird er wenn möglich konvertiert, 
+				ansonsten wird der in def übergebene Wert zurückgegeben. Im Zweifelsfall kann immer @refmember(GetString) benutzt werden und selbst eine Konvertierung
+				vorgenommen werden. Der hinterlegte Typ kann vorher durch @refmember(GetType) abgefragt werden.
+				Zum Eintragen kann die @refmember(SetDouble)-Prozedur genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="def" type="d">Standardwert, falls der Schlüssel nicht existiert</arg>
+			<result type="d">Wert wenn Schlüssel vorhanden, ansonsten der in def übergebene Wert</result>
+		</command>
+		<command name="GetString">
+			<description>
+				Gibt einen String zurück, der unter dem Schlüssel abgelegt wurde. Ist der abgelegte Wert von einem anderen Typ wird er wenn möglich konvertiert, 
+				ansonsten wird der in def übergebene Wert zurückgegeben.
+				Zum Eintragen kann die @refmember(SetString)-Prozedur genutzt werden.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<arg index="2" name="def" type="s">Standardwert, falls der Schlüssel nicht existiert</arg>
+			<result type="s">Wert wenn Schlüssel vorhanden, ansonsten der in def übergebene Wert</result>
+		</command>
+		<command name="GetSections">
+			<description>
+				Füllt die übergebene Liste mit allen vorhandenen Sektionsbezeichnern. Die Liste wird vorher gelöscht.
+			</description>
+			<arg index="1" name="sections" type="s" list="yes">Stringliste die die Sektionsnamen aufnimmt</arg>
+		</command>
+		<command name="GetKeys">
+			<description>
+				Füllt die übergebene Liste mit allen vorhandenen Schlüsseln in der aktuellen Sektion. Die Liste wird vorher gelöscht.
+			</description>
+			<arg index="1" name="keys" type="s" list="yes">Stringliste die die Schlüsselnamen aufnimmt</arg>
+		</command>
+		<command name="GetType">
+			<description>
+				Gibt den Typ eines Schlüssels zurück. Dies ist einer der Standard-PureBasic-Typen.@linebreak
+				@indent
+					@const(#PB_Byte) @linebreak
+					@const(#PB_Word) @linebreak
+					@const(#PB_Long) @linebreak
+					@const(#PB_Quad) @linebreak
+					@const(#PB_Float) @linebreak
+					@const(#PB_Double) @linebreak
+					@const(#PB_String) @linebreak
+					@const(#PB_Any) - Binärdaten @linebreak
+					@const(#PB_Null) - Schlüssel nicht vorhanden @linebreak
+				@endindent				
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+			<result type="i">Typ des Schlüssels</result>
+		</command>
+		<command name="DeleteKey">
+			<description>
+				Löscht einen Schlüssel.
+			</description>
+			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
+		</command>
+		<command name="DeleteSection">
+			<description>
+				Löscht eine Sektion inklusive aller enthaltenen Schlüssel und Werte.
+			</description>
+			<arg index="1" name="section" type="s">Name der Sektion</arg>
+		</command>
 	</class>
 </module>
+
