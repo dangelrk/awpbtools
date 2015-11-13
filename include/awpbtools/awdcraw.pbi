@@ -22,46 +22,118 @@ UseTIFFImageDecoder()
 UseJPEGImageDecoder()
 
 DeclareModule AWDcRaw
-	Structure FlagInfo
-		UseCameraWhiteBalance.b				; -w
-		AverageWhiteBalance.b					; -a
-		UseAverageRect.b							; -A <x y w h>
-		AverageRectTop.w						
-		AverageRectLeft.w						
-		AverageRectWidth.w						
-		AverageRectHeight.w						
-		CustomWhiteBalance.b					; -r <r g b g>
-		CustomWhiteBalanceR.b
-		CustomWhiteBalanceG.b
-		CustomWhiteBalanceB.b
-		UseEmbeddedColorMatrix.b			; +M
-		DisableEmbeddedColorMatrix.b	; -M
-		CorrectChromaticAberration.b	; -C <r b>
-		CorrectChromaticAberrationR.w
-		CorrectChromaticAberrationB.w
-		FixDeadPixelsByFile.s					; -P <file>
-		SubtractDarkFrameFile.s				; -K <file>
-		DarknessLevel.w								; -k <num>
-		SaturationLevel.w							; -S <num>
-		WaveletDenoiseThreshold.w			; -n <num>
-		HighlightMode.b							  ; -H [0-9]  Highlight mode (0=clip, 1=unclip, 2=blend, 3+=rebuild)
-		FlipImage.b										; -t [0-7]  Flip image (0=none, 3=180, 5=90CCW, 6=90CW)
-		OutputColorspace.b						; -o [0-5]  Output colorspace (raw,sRGB,Adobe,Wide,ProPhoto,XYZ)
-		DocumentMode.b								; -d / -D Document mode (no color, no interpolation) / Document mode without scaling (totally raw)
-		NoStretchRotate.b							; -j
-		NoAutoBrighten.b							; -W
-		AdjustBrightness.f						; -b <num>
-		CustomGammaCurve.b						; -g <p ts>
-		CustomGammaCurveP.f
-		CustomGammaCurveTS.f
-		InterpolationQuality.b				; -q [0-3]
-		HalfSizeColorImage.b					; -h
-		InterpolateRGGBAs4Colors.b		; -f
-		Median3x3Filter.b							; -m <num>
-		Write16Bit.b									; -6
-		Linear16Bit.b									; -4
-		
-		; -s [0..N-1] Select one raw image Or "all" from each file
+	;	#DCR_AverageRect            ; -A <x y w h>
+	Structure sAverageRect
+		left.w
+		top.w
+		width.w
+		height.w
+	EndStructure
+	;	#DCR_CustomWhiteBalance			; -r <mul1 mul2 mul3 mul4>
+	Structure sCustomWhiteBalance
+		red.f
+		green.f
+		blue.f
+		gamma.f
+	EndStructure
+	;	#DCR_CorrectChromaticAberration		; -C <r b>
+	Structure sChromaticAberration
+		red.f
+		blue.f
+	EndStructure
+	;	#DCR_CustomGammaCurve							; -g <p ts>
+	Structure sCustomGammaCurve
+		power.f
+		toe_slope.f
+	EndStructure
+	;	#DCR_SetHighlightMode							; -H [0-9]
+	Enumeration
+		#HLM_Clip = 0
+		#HLM_UnClip
+		#HLM_Blend
+		#HLM_Rebuild_Level_1
+		#HLM_Rebuild_Level_2
+		#HLM_Rebuild_Level_3
+		#HLM_Rebuild_Level_4
+		#HLM_Rebuild_Level_5
+		#HLM_Rebuild_Level_6
+		#HLM_Rebuild_Level_7
+	EndEnumeration
+	;	#DCR_SetFlipMode									; -t [0-7,90,180,270]
+	Enumeration
+		#FM_Disable
+		#FM_Mode_1
+		#FM_Mode_2
+		#FM_Mode_3
+		#FM_Mode_4
+		#FM_Mode_5
+		#FM_Mode_6
+		#FM_Mode_7
+		#FM_90_Degree		= 90
+		#FM_180_Degree	= 180
+		#FM_270_Degree	= 270
+	EndEnumeration
+	;	#DCR_SetOutputColorspace					; -o [0-5]
+	Enumeration
+		#CS_RAW
+		#CS_sRGB
+		#CS_Adobe_RGB
+		#CS_Wide_Gamut_RGB
+		#CS_Kodak_ProPhoto
+		#CS_XYZ
+	EndEnumeration
+	;	#DCR_SetInterpolationQuality			; -q [0-3]
+	Enumeration
+		#IQ_Bilinear
+		#IQ_VNG
+		#IQ_PPG
+		#IQ_AHD
+	EndEnumeration
+	
+	EnumerationBinary
+		#DCR_CameraWhiteBalance						; -w
+		#DCR_AverageWhiteBalance					; -a
+		#DCR_AverageRect									; -A <x y w h>
+		#DCR_CustomWhiteBalance						; -r <r g b g>
+		#DCR_UseEmbeddedColorMatrix				;	+M
+		#DCR_DoNotUseEmbeddedColorMatrix	;	-M
+		#DCR_CorrectChromaticAberration		; -C <r b>
+		#DCR_FixDeadPixelsByFile					; -P <file>
+		#DCR_SubtractDarkFrameFile				; -K <file>
+		#DCR_SetDarknessLevel							; -k <num>
+		#DCR_SetSaturationLevel						; -S <num>
+		#DCR_SetHighlightMode							; -H [0-9]
+		#DCR_SetFlipMode									; -t [0-7,90,180,270]
+		#DCR_SetOutputColorspace					; -o [0-5]
+		#DCR_DocumentMode									; -d
+		#DCR_DocumentMode_NoScale					; -D
+		#DCR_NoStretchOrRotate						; -j
+		#DCR_AdjustBrightness							; -b num
+		#DCR_DisableAutoBrighten					; -W
+		#DCR_CustomGammaCurve							; -g <p ts>
+		#DCR_SetInterpolationQuality			; -q [0-3]
+		#DCR_HalfSizeColorImage						; -h
+		#DCR_SetDenoiseThreshold					; -n <num>
+		#DCR_InterpolateRGGBas4Colors			; -f
+		#DCR_ApplyMedian3x3Filter					; -m <passes>
+	EndEnumeration
+	Structure DCRawFlags
+		Flags.l
+		DeadPixelFile.s
+		DarkFrameFile.s
+		AverageRect.sAverageRect
+		CustomWhiteBalance.sCustomWhiteBalance
+		ChromaticAberration.sChromaticAberration
+		CustomGammaCurve.sCustomGammaCurve
+		DarknessLevel.w
+		SaturationLevel.w
+		HighlightMode.b
+		FlipMode.w
+		OutputColorspace.b
+		BrightnessLevel.f
+		InterpolationQuality.b
+		DenoiseThreshold.w
+		MedianFilterPasses.w
 	EndStructure
 	
 	Declare   SetExe(filename.s)
@@ -69,12 +141,16 @@ DeclareModule AWDcRaw
 	Declare.i GetPreview(filename.s)
 	Declare.i GetThumbnailData(filename.s, *bufsize)
 	Declare.i GetPreviewData(filename.s, *bufsize)
-	Declare.i GetImageEx(filename.s, *flags.FlagInfo)
-	Declare.i GetImageDataEx(filename.s, *bufsize, *flags.FlagInfo)
+	Declare.i GetImageEx(filename.s, *flags.DCRawFlags)
+	Declare.i GetImageDataEx(filename.s, *bufsize, *flags.DCRawFlags)
 EndDeclareModule
 
 Module AWDcRaw
   EnableExplicit
+  
+	Macro IsSet(X, Y)
+		(((X) & (Y)) = (Y))
+	EndMacro
   
   Global DCRawCmd.s
   
@@ -188,23 +264,75 @@ Module AWDcRaw
 		
 		ProcedureReturn img
 	EndProcedure
-	Procedure.i GetImageDataEx(filename.s, *bufsize, *flags.FlagInfo)
+	Procedure.i GetImageDataEx(filename.s, *bufsize, *flags.DCRawFlags)
 		Protected cmd.s
 		
 		cmd = ""
 		With *flags
-			If \UseCameraWhiteBalance : cmd + "-w " : EndIf
+			If IsSet(\Flags, #DCR_CameraWhiteBalance)
+				cmd + "-w "
+			ElseIf IsSet(\Flags, #DCR_AverageWhiteBalance)
+				cmd + "-a "
+			ElseIf IsSet(\Flags, #DCR_AverageRect)
+				cmd + "-A " + Str(\AverageRect\left) + " " + Str(\AverageRect\top) + " " + Str(\AverageRect\width) + " " + Str(\AverageRect\height) + " "
+			ElseIf IsSet(\Flags, #DCR_CustomWhiteBalance)
+				cmd + "-r " + StrF(\CustomWhiteBalance\red) + " " + StrF(\CustomWhiteBalance\green) + " " + StrF(\CustomWhiteBalance\blue) + " " + StrF(\CustomWhiteBalance\gamma) + " "
+			ElseIf IsSet(\Flags, #DCR_UseEmbeddedColorMatrix)
+				cmd + "+M "
+			ElseIf IsSet(\Flags, #DCR_DoNotUseEmbeddedColorMatrix)
+				cmd + "-M "
+			ElseIf IsSet(\Flags, #DCR_CorrectChromaticAberration)
+				cmd + "-C " + StrF(\ChromaticAberration\red) + " " + StrF(\ChromaticAberration\blue) + " "
+			ElseIf IsSet(\Flags, #DCR_FixDeadPixelsByFile)
+				If \DeadPixelFile <> ""
+					cmd + "-P " + Chr(34) + \DeadPixelFile + Chr(34) + " "
+				EndIf
+			ElseIf IsSet(\Flags, #DCR_SubtractDarkFrameFile)
+				If \DarkFrameFile <> ""
+					cmd + "-K " + Chr(34) + \DarkFrameFile + Chr(34) + " "
+				EndIf
+			ElseIf IsSet(\Flags, #DCR_SetDarknessLevel)
+				cmd + "-k " + Str(\DarknessLevel) + " "
+			ElseIf IsSet(\Flags, #DCR_SetSaturationLevel)
+				cmd + "-S " + Str(\SaturationLevel) + " "
+			ElseIf IsSet(\Flags, #DCR_SetHighlightMode)
+				cmd + "-H " + Str(\HighlightMode) + " "
+			ElseIf IsSet(\Flags, #DCR_SetFlipMode)
+				cmd + "-t " + Str(\FlipMode) + " "
+			ElseIf IsSet(\Flags, #DCR_SetOutputColorspace)
+				cmd + "-o " + Str(\OutputColorspace) + " "
+			ElseIf IsSet(\Flags, #DCR_DocumentMode)
+				cmd + "-d "
+			ElseIf IsSet(\Flags, #DCR_DocumentMode_NoScale)
+				cmd + "-D "
+			ElseIf IsSet(\Flags, #DCR_NoStretchOrRotate)
+				cmd + "-j "
+			ElseIf IsSet(\Flags, #DCR_AdjustBrightness)
+				cmd + "-b " + StrF(\BrightnessLevel) + " "
+			ElseIf IsSet(\Flags, #DCR_DisableAutoBrighten)
+				cmd + "-W "
+			ElseIf IsSet(\Flags, #DCR_CustomGammaCurve)
+				cmd + "-g " + StrF(\CustomGammaCurve\power) + " " + StrF(\CustomGammaCurve\toe_slope) + " "
+			ElseIf IsSet(\Flags, #DCR_SetInterpolationQuality)
+				cmd + "-q " + Str(\InterpolationQuality) + " "
+			ElseIf IsSet(\Flags, #DCR_HalfSizeColorImage)
+				cmd + "-h "
+			ElseIf IsSet(\Flags, #DCR_SetDenoiseThreshold)
+				cmd + "-n " + Str(\DenoiseThreshold) + " "
+			ElseIf IsSet(\Flags, #DCR_InterpolateRGGBas4Colors)
+				cmd + "-f "
+			ElseIf IsSet(\Flags, #DCR_ApplyMedian3x3Filter)
+				cmd + "-m " + Str(\MedianFilterPasses) + " "
 			EndIf
-	EndStructure			
 		EndWith
 		cmd + " -T " + filename
 		
 		ProcedureReturn ExecuteDCRaw(cmd, *bufsize)
 	EndProcedure
-	Procedure.i GetImageEx(filename.s, *flags.FlagInfo)
+	Procedure.i GetImageEx(filename.s, *flags.DCRawFlags)
 		Protected *buf, bufsize.i, img.i
 		
-		*buf = GetImageDataEx(filename, @bufsize, flags)
+		*buf = GetImageDataEx(filename, @bufsize, *flags)
 		If *buf
 			img = GetImage(*buf, bufsize)
 			FreeMemory(*buf)
@@ -219,8 +347,7 @@ Module AWDcRaw
 EndModule
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 196
-; FirstLine = 58
-; Folding = PA0
+; CursorPosition = 93
+; Folding = DABA-
 ; EnableUnicode
 ; EnableXP

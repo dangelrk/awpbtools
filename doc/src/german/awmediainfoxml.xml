@@ -1,0 +1,55 @@
+<module name="AWMediaInfoXML">
+	<globalos>Windows</globalos>
+	<globalos>Linux</globalos>
+	<version>Version 0.1</version>
+	<description>
+		Das AWMediaInfoXML-Modul enthält Funktionen um einfacher auf die von MediaInfo ermittelten Daten zuzugreifen.@linebreak
+		@linebreak
+		Dieses Modul wird automatisch eingebunden, sofern das Modul @refmodule(AWMediaInfo)-Modul verwendet wird.
+	</description>
+	<class name="MediaInfoXML">
+		<command name="Destroy">
+			<description>
+				Gibt die von dem MediaInfoXML-Objekt belegten Ressourcen frei und zerstört das Objekt. Diese Funktion sollte vor dem Programmende aufgerufen werden.
+			</description>
+		</command>
+		<command name="GetValueList">
+			<description>
+				Ermittelt alle Werte einer (oder aller Spuren wenn @code trackid = @const(#PB_Any))@endcode ist, die die entsprechende Bezeichnung haben.@linebreak@linebreak
+				Beispielhafte Werte, abhängig vom Dateityp sind auch weitere möglich:@linebreak@linebreak
+				Spuren:@linebreak
+				@indent
+					@const(audio)@linebreak
+					Werte:@linebreak
+					@indent
+						@const(ID), @const(Format), @const(Duration), @const(Bit_rate), @const(Stream_size)
+					@endindent@linebreak
+					@const(general)@linebreak
+					Werte:@linebreak
+					@indent
+						@const(Format), @const(File_size)
+					@endindent@linebreak
+					@const(image)@linebreak
+					Werte:@linebreak
+					@indent
+						@const(Format), @const(Width), @const(Height), @const(Bit_depth), @const(Color_space)
+					@endindent@linebreak
+					@const(video)@linebreak
+					Werte:@linebreak
+					@indent
+						@const(ID), @const(Format), @const(Duration), @const(Bit_rate), @const(Stream_size),
+						@const(Width), @const(height), @const(Frame_rate), @const(Display_aspect_ratio)
+					@endindent
+				@endindent@linebreak
+				TrackID kann eine Nummer sein, die die Spurnummer bezeichnet oder @const(#PB_Any) um alle Spuren zu durchsuchen. 
+				Es sollte aber eine vergeben werden, sofern mehrere Spuren des entsprechenden Typs vorhanden sind, z.B. mehrere 
+				Tonspuren in einem Video.
+			</description>
+			<arg index="1" name="track" type="s">Art der Spur</arg>
+			<arg index="2" name="trackid" type="i">ID der Spur</arg>
+			<arg index="3" name="field" type="s">Bezeichnung der Information</arg>
+			<arg index="4" name="values" type="s" list="yes">Stringliste die die Werte enthält</arg>
+			<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+		</command>
+	</class>
+</module>

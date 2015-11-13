@@ -33,7 +33,7 @@ PrintN("")
 Define *mi.AWMediaInfo::MediaInfo, filename.s
 
 Print("Opening libmediainfo.so / mediainfo.dll ... ")
-If AWMediaInfo::InitLibrary("E:\Dev\EMPIS\src\AWPBTools\examples")
+If AWMediaInfo::InitLibrary("C:\Users\ils\Desktop\Dev\empis\Collector\bin\mediainfo\x64")
 	PrintN("success")
 
 	Print("Allocating MediaInfo-Object ... ")
@@ -52,7 +52,7 @@ If AWMediaInfo::InitLibrary("E:\Dev\EMPIS\src\AWPBTools\examples")
 			Input()
 			
 			PrintN("XML info: " +Chr(10)+ *mi\GetInfoBaseXML())
-	  	
+						
 	  	PrintN("Press return to continue")
 			Input()
 			
@@ -75,8 +75,9 @@ Input()
 
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 39
+; CursorPosition = 50
 ; FirstLine = 25
 ; Folding = -
 ; EnableUnicode
 ; EnableXP
+; EnablePurifier

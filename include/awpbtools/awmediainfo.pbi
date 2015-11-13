@@ -1,5 +1,5 @@
 ;{   awmediainfo.pbi
-;    Version 0.5 [2015/10/26]
+;    Version 0.6 [2015/11/13]
 ;    Copyright (C) 2011-15 Ronny Krueger
 ;
 ;    This file is part of AWPB-Tools.
@@ -19,6 +19,7 @@
 ;}
 
 XIncludeFile "awinternal.pbi"
+XIncludeFile "awmediainfoxml.pbi"
 
 DeclareModule AWMediaInfo
   Enumeration
@@ -65,7 +66,8 @@ DeclareModule AWMediaInfo
     MediaInfoA_Get.s    (StreamKind.i, StreamNumber.i, Parameter.s, InfoKind.i, SearchKind.i)
     MediaInfoA_GetI.s   (StreamKind.i, StreamNumber.i, Parameter.i, InfoKind.i)
   	MediaInfoA_Option.s (Option.s, Value.s)
-    MediaInfoA_Inform.s (Reserved.i)
+  	MediaInfoA_Inform.s (Reserved.i)
+  	GetMediaInfoXML.i   ()
   EndInterface
   
   Declare.i New()
@@ -176,7 +178,7 @@ Module AWMediaInfo
         ProcedureReturn *this
       EndIf
       
-      FreeMemory(*this)
+      FreeStructure(*this)
     EndIf
     
     ProcedureReturn #Null
@@ -369,6 +371,14 @@ Module AWMediaInfo
   	
   	ProcedureReturn res	
   EndProcedure
+  Procedure.i GetMediaInfoXML(*this.sMediaInfo)
+  	Protected xmlsrc.s, *xml.AWMediaInfoXML::MediaInfoXML
+  	
+  	xmlsrc = GetInfoFullXML(*this)
+  	*xml = AWMediaInfoXML::New(xmlsrc)
+  	
+  	ProcedureReturn *xml
+  EndProcedure
   
   DataSection ;{ Virtual Function Table
   VT:
@@ -387,12 +397,13 @@ Module AWMediaInfo
     Data.i @MediaInfoA_GetI()
     Data.i @MediaInfoA_Inform()
     Data.i @MediaInfoA_Option()
+    Data.i @GetMediaInfoXML()
   EndDataSection ;}
 EndModule
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 133
-; FirstLine = 60
-; Folding = 0----
+; CursorPosition = 327
+; FirstLine = 270
+; Folding = j-----
 ; EnableUnicode
 ; EnableXP

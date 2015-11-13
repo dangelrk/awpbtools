@@ -1,7 +1,7 @@
 <module name="AWMediaInfo">
 	<globalos>Windows</globalos>
 	<globalos>Linux</globalos>
-	<version>Version 0.5</version>
+	<version>Version 0.6</version>
 	<description>
 		Das AWMediaInfo-Modul enthält Funktionen, um die MediaInfo.dll bzw libmediainfo.so zu benutzen.@linebreak
 		@linebreak@linebreak
@@ -24,7 +24,7 @@
 	</command>
 	<command name="New">
 		<description>
-			Initialisiert ein MediaInfo-Objekt, mittels dem Dateien unterscht werden können.@linebreak
+			Initialisiert ein MediaInfo-Objekt, mittels dem Dateien untersucht werden können.@linebreak
 			Es kann ein Objekt für mehrere Dateien (nacheinander) verwendet werden; für gleichzeitig benötigte müssen mehrere Instanzen erzeugt werden.
 			Die Freigabe erfolgt durch den Aufruf von @refmember(Destroy,MediaInfo).
 		</description>
@@ -141,7 +141,14 @@
 			<arg index="2" name="Value" type="s"></arg>
 			<result type="s"></result>
 		</command>
-	</class>
+		<command name="GetMediaInfoXML">
+			<description>
+				Bereitet die von MediaInfo ermittelten XML Daten auf um einfacher auf die Elemente zugreifen zu können.@linebreak
+				Für näheres siehe Beschreibung von @refmodule(AWMediaInfoXML); das Objekt muss wenn es nicht mehr verwendet wird
+				durch den Aufruf von @refmember(Destroy,MediaInfoXML,AWMediaInfoXML) freigegeben werden.
+			</description>
+			<result type="AWMediaInfoXML::MediaInfoXML" pointer="yes">MediaInfoXML</result>
+		</command>	</class>
 	<constant name="Stream_General" />
 	<constant name="Stream_Video" />
 	<constant name="Stream_Audio" />

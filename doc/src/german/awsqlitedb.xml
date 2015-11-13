@@ -249,8 +249,8 @@
 			<description>
 				Bereitet ein SQLStatement vor; besonders nützlich für viele inserts/updates mit teilweise veränderlichen Daten. @linebreak
 				Der übergebene SQL-String enthält dabei für jedes Datenelement einen Platzhalter @code?@endcode.@linebreak
-				Für näheres siehe Beschreibung von @reflibrary(awsqlitestatement); das Statement muss wenn es nicht mehr verwendet wird
-				durch den Aufruf von @refmember(Destroy,SQLStatement,,awsqlitestatement) freigegeben werden.
+				Für näheres siehe Beschreibung von @refmodule(AWSQLStatement); das Statement muss wenn es nicht mehr verwendet wird
+				durch den Aufruf von @refmember(Destroy,SQLStatement,AWSQLStatement) freigegeben werden.
 			</description>
 			<arg index="1" name="sqlcmd" type="s">String, der das SQLStatement Query enthält</arg>
 			<result pointer="yes" type="AWSqlStatement::SQLStatement">SQLStatement</result>

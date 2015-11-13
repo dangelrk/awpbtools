@@ -72,6 +72,7 @@
 		<import file="awsmtp.xml" />
 		<import file="awpop3.xml" />
 		<import file="awmediainfo.xml" />
+		<import file="awmediainfoxml.xml" />
 		<import file="awcustomcrypt.xml" />
 		<import file="awimap.xml" />
 		<import file="awclamav.xml" />
