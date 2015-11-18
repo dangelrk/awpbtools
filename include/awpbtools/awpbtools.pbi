@@ -55,6 +55,7 @@
 ;		#Use_AWSplashWindow = 1
 ;		#Use_AWSettings = 1
 ;		#Use_AWDcRaw = 1
+;		#Use_AWFFMpeg = 1
 ; 
 ; EndDeclareModule
 CompilerIf Not Defined(AWPBTools_Settings, #PB_Module)
@@ -256,13 +257,16 @@ CompilerEndIf
 CompilerIf Defined(Use_AWDcRaw, #PB_Constant)
   XIncludeFile "awdcraw.pbi"
 CompilerEndIf
+CompilerIf Defined(Use_AWFFMpeg, #PB_Constant)
+  XIncludeFile "awffmpeg.pbi"
+CompilerEndIf
 
 UnuseModule AWPBTools_Settings
 
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 56
-; FirstLine = 8
+; CursorPosition = 262
+; FirstLine = 116
 ; Folding = HAAg----
 ; EnableUnicode
 ; EnableThread

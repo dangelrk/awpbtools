@@ -28,8 +28,8 @@ XIncludeFile "../include/awpbtools/awpbtools.pbi"
 Define img1.i, img2.i, dcrawexe.s, file.s, win1.i
 Define win1.i, win2.i, scr1.i, scr2.i, event.i
 
-dcrawexe = "C:\\Users\\ils\\Desktop\\Dev\\empis\\Collector\\bin\\dcraw\\dcraw-9.26-ms-64-bit.exe"
-file     = "C:\\Users\\ils\\Desktop\\Dev\\empis\\Collector\\data\\check\\P1030227.RW2"
+dcrawexe = "C:\Users\ils\Desktop\Dev\empis\Collector\bin\dcraw\dcraw-9.26-ms-64-bit.exe"
+file     = "C:\Users\ils\Desktop\Dev\empis\Collector\data\check\P1030227.RW2"
 
 OpenConsole()
 
@@ -88,8 +88,7 @@ If IsImage(img2) : FreeImage(img2) : EndIf
 CloseConsole()
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 86
-; FirstLine = 36
+; CursorPosition = 29
 ; Folding = -
 ; EnableUnicode
 ; EnableXP
