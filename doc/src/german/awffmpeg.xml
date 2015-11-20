@@ -1,0 +1,264 @@
+<module name="AWFFMpeg">
+	<version>Version 0.1</version>
+	<description>
+		Das awffmpeg-Include enthält Funktionen, um Informationen aus Videodateien bzw. Filmdateien zu extrahieren. Dazu
+		wird ein Interface zu den ffmpeg und ffprobe Executables eingesetzt.@linebreak@linebreak
+		Um dieses Modul zu benutzen, muss in der Deklaration des @refmodule(AWPBTools_Settings)-Moduls die Konstante
+		@refconstant(Use_AWGnuPG, AWPBTools_Settings) definiert werden.
+	</description>
+	<command name="SetExe">
+		<description>
+			Setzt die Pfade zu den ffmpeg und ffprobe Executables. Dabei kann es sich um einen direkten oder
+			relativen Pfad (zum Arbeitsverzeichnis) handeln.
+		</description>
+		<arg index="1" name="ffmpeg" type="s">Pfad zum ffmpeg Executable (inkl. Name der Exe)</arg>
+		<arg index="2" name="ffprobe" type="s">Pfad zum ffprobe Executable (inkl. Name der Exe)</arg>
+	</command>
+	<command name="AnalyzeVideoFile">
+		<description>
+			Analysiert die Videodatei mittels ffprobe und gibt einen Zeiger auf die Ergebnisstruktur @refstruct(FileInfo) zurück.@linebreak
+			Einige ausgewählte Details sind direkt auswählbar, alle anderen sind über @refcommand(GetInfo) verfügbar.@linebreak
+			Die Struktur muss nach Benutzung mit @refcommand(FreeFileInfo) freigegeben werden.
+		</description>
+		<arg index="1" name="filename" type="s">Pfad zur Videodatei</arg>
+		<arg index="2" name="errorcode" pointer="yes" default="#Null">Zeiger auf eine .i Variable, der den Rückgabewert von ffprobe zugewiesen bekommt</arg>
+		<result pointer="yes" type="AWFFMpeg::FileInfo">Zeiger auf Ergebis</result>
+	</command>
+	<structure name="FileInfo">
+		<description>
+			Enthält nach dem Aufruf von @refcommand(AnalyzeVideoFile) die Details zur Datei. Auf die angegebenen kann direkt
+			zugegriffen werden, alle anderen sind über @refcommand(GetInfo) verfügbar.@linebreak
+			Die Struktur kann als Eingabewert für alle anderen Funktionen verwendet werden, die auf dieser Datei arbeiten sollen, das
+			erspart das erneute ermitteln der Daten.
+		</description>
+		<element offset="0" name="FrameRate" type="d">durchschnittliche Framerate</element>
+		<element offset="8" name="FrameCount" type="l">Anzahl der Frames</element>
+		<element offset="12" name="Width" type="l">Breite</element>
+		<element offset="16" name="Height" type="l">Höhe</element>
+		<element offset="20" name="Duration" type="d">Dauer in Sekunden</element>
+		<element offset="28" name="AspectRatio" type="d">Seitenverhältnis</element>
+		<element offset="36" name="CodecName" type="s">Bezeichnung des Codecs</element>
+	</structure>
+	<command name="GetInfo">
+		<description>
+			Ermittelt eine Eigenschaft der analysierten Datei. Zur Erzeugung der @refstruct(FileInfo)-Struktur siehe @refcommand(AnalyzeVideoFile).@linebreak
+			@linebreak
+			Streamtypen@linebreak
+			@indent
+				@refconstant(FF_STREAM_VIDEO)@linebreak
+				@refconstant(FF_STREAM_AUDIO)@linebreak
+			@endindent@linebreak@linebreak
+			Eingenschaften:@linebreak
+			@indent	
+				@refconstant(FF_CODEC_TYPE)@linebreak
+				@refconstant(FF_FRAME_COUNT)@linebreak
+				@refconstant(FF_CODEC_NAME)@linebreak
+				@refconstant(FF_WIDTH)@linebreak
+				@refconstant(FF_HEIGHT)@linebreak
+				@refconstant(FF_DURATION)@linebreak
+				@refconstant(FF_AVG_FRAME_RATE)@linebreak
+				@refconstant(FF_INDEX)@linebreak
+				@refconstant(FF_CODEC_LONG_NAME)@linebreak
+				@refconstant(FF_PROFILE)@linebreak
+				@refconstant(FF_CODED_WIDTH)@linebreak
+				@refconstant(FF_CODED_HEIGHT)@linebreak
+				@refconstant(FF_CODEC_TAG_STRING)@linebreak
+				@refconstant(FF_CODEC_TAG)@linebreak
+				@refconstant(FF_SAMPLE_ASPECT_RATIO)@linebreak
+				@refconstant(FF_DISPLAY_ASPECT_RATIO)@linebreak
+				@refconstant(FF_HAS_B_FRAMES)@linebreak
+				@refconstant(FF_PIX_FMT)@linebreak
+				@refconstant(FF_LEVEL)@linebreak
+				@refconstant(FF_COLOR_RANGE)@linebreak
+				@refconstant(FF_COLOR_SPACE)@linebreak
+				@refconstant(FF_COLOR_TRANSFER)@linebreak
+				@refconstant(FF_COLOR_PRIMARIES)@linebreak
+				@refconstant(FF_CHROMA_LOCATION)@linebreak
+				@refconstant(FF_TIMECODE)@linebreak
+				@refconstant(FF_REFS)@linebreak
+				@refconstant(FF_IS_AVC)@linebreak
+				@refconstant(FF_NAL_LENGTH_SIZE)@linebreak
+				@refconstant(FF_ID)@linebreak
+				@refconstant(FF_R_FRAME_RATE)@linebreak
+				@refconstant(FF_TIME_BASE)@linebreak
+				@refconstant(FF_START_PTS)@linebreak
+				@refconstant(FF_START_TIME)@linebreak
+				@refconstant(FF_DURATION_TS)@linebreak
+				@refconstant(FF_BIT_RATE)@linebreak
+				@refconstant(FF_MAX_BIT_RATE)@linebreak
+				@refconstant(FF_BITS_PER_RAW_SAMPLE)@linebreak
+				@refconstant(FF_NB_FRAMES)@linebreak
+				@refconstant(FF_NB_READ_FRAMES)@linebreak
+				@refconstant(FF_NB_READ_PACKETS)@linebreak
+				@refconstant(FF_DIS_DEFAULT)@linebreak
+				@refconstant(FF_DIS_DUB)@linebreak
+				@refconstant(FF_DIS_ORIGINAL)@linebreak
+				@refconstant(FF_DIS_COMMENT)@linebreak
+				@refconstant(FF_DIS_LYRICS)@linebreak
+				@refconstant(FF_DIS_KARAOKE)@linebreak
+				@refconstant(FF_DIS_FORCED)@linebreak
+				@refconstant(FF_DIS_HEARING_IMPAIRED)@linebreak
+				@refconstant(FF_DIS_VISUAL_IMPAIRED)@linebreak
+				@refconstant(FF_DIS_CLEAN_EFFECTS)@linebreak
+				@refconstant(FF_DIS_ATTACHED_PIC)@linebreak
+				@refconstant(FF_TAG_LANGUAGE)@linebreak
+				@refconstant(FF_TAG_HANDLER_NAME)@linebreak
+				@refconstant(FF_SAMPLE_FMT)@linebreak
+				@refconstant(FF_SAMPLE_RATE)@linebreak
+				@refconstant(FF_CHANNELS)@linebreak
+				@refconstant(FF_CHANNEL_LAYOUT)@linebreak
+				@refconstant(FF_BITS_PER_SAMPLE)@linebreak
+			@endindent
+		</description>
+		<arg index="1" name="info" pointer="yes" type="AWFFMpeg::FileInfo">Zeiger auf eine FileInfo-Struktur</arg>
+		<arg index="2" name="streamtype" type="s">Streamtyp</arg>
+		<arg index="3" name="field" type="s">Eigenschaft</arg>
+		<result type="s">Eigenschaft als String</result>
+	</command>
+	<command name="FreeFileInfo">
+		<description>
+			Gibt die mit @refcommand(AnalyzeVideoFile) alloziierte Struktur wieder frei.
+		</description>
+		<arg index="1" name="info" pointer="yes" type="AWFFMpeg::FileInfo">Zeiger auf eine FileInfo-Struktur</arg>
+	</command>
+	<command name="GenerateThumbnailsTiled">
+		<description>
+			Erstellt aus der Videodatei Einzelbilder, von denen jedes mehrere Screenshots enthält. Ggf. werden die Abzüge nicht@linebreak
+			komplett mit Screenshots gefüllt.@linebreak
+			Es muss die Höhe und / oder die Breite eines Thumbnails angegeben werden. Der jeweils ungesetzte Wert muss auf @const(#PB_Any) gesetzt werden.@linebreak
+			Für @code*info@endcode kann eine mit @refcommand(AnalyzeVideoFile) alloziierte Struktur für diese Datei übergeben werden, dies bietet sich an, wenn damit mehr als eine Aktion durchgeführt werden soll.@linebreak
+			@linebreak
+			Bildformate:@linebreak
+			@indent
+				@refconstant(IMG_TYPE_PNG)@linebreak
+				@refconstant(IMG_TYPE_JPG)@linebreak
+			@endindent@linebreak@linebreak
+			Als Platzhalter im Basisnamen - sofern mehr als ein Bild erwartet wird - hat die Form @code%#d@endcode, wobei @code#@endcode für die Anzahl der Stellen steht.
+			Der Platzhalter wird durch die entsprechende Bildnummer ersetzt. Die Nummerierung beginnt mit 1.
+		</description>
+		<arg index="1" name="filename" type="s">Pfad zur Videodatei</arg>
+		<arg index="2" name="imgcount" type="i">Anzahl der Screenshots</arg>
+		<arg index="3" name="imgwidth" type="i">Breite eines Thumbnails oder @const(#PB_Any)</arg>
+		<arg index="4" name="imgheight" type="i">Höhe eines Thumbnails oder @const(#PB_Any)</arg>
+		<arg index="5" name="tilex" type="i">Anzahl der waagerechten Kacheln pro Bild</arg>
+		<arg index="6" name="tiley" type="i">Anzahl der senkrechten Kacheln pro Bild</arg>
+		<arg index="7" name="folder" type="s">Zielordner</arg>
+		<arg index="8" name="basename" type="s">Basisname der Abzüge</arg>
+		<arg index="9" name="imagetype" type="i">Dateiformat in dem die Thumbnails erstellt werden</arg>
+		<arg index="10" name="info" pointer="yes" type="AWFFMpeg::FileInfo" default="#Null">Zeiger auf eine FileInfo-Struktur oder @const(#Null)</arg>
+		<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+	</command>
+	<command name="GenerateThumbnailsTiledFill">
+		<description>
+			Erstellt aus der Videodatei Einzelbilder, von denen jedes mehrere Screenshots enthält. Dabei werden exakt soviele Screenshots
+			erzeugt, das alle Abzüge gefüllt sind.@linebreak
+			Für @code*info@endcode kann eine mit @refcommand(AnalyzeVideoFile) alloziierte Struktur für diese Datei übergeben werden, dies bietet sich an, wenn damit mehr als eine Aktion durchgeführt werden soll.@linebreak
+			@linebreak
+			Bildformate:@linebreak
+			@indent
+				@refconstant(IMG_TYPE_PNG)@linebreak
+				@refconstant(IMG_TYPE_JPG)@linebreak
+			@endindent@linebreak@linebreak
+			Als Platzhalter im Basisnamen - sofern mehr als ein Bild erwartet wird - hat die Form @code%#d@endcode, wobei @code#@endcode für die Anzahl der Stellen steht.
+			Der Platzhalter wird durch die entsprechende Bildnummer ersetzt. Die Nummerierung beginnt mit 1.
+		</description>
+		<arg index="1" name="filename" type="s">Pfad zur Videodatei</arg>
+		<arg index="2" name="tilewidth" type="i">Breite eines Abzugs</arg>
+		<arg index="3" name="tileheight" type="i">Höhe eines Abzugs</arg>
+		<arg index="4" name="tilex" type="i">Anzahl der waagerechten Kacheln pro Bild</arg>
+		<arg index="5" name="tiley" type="i">Anzahl der senkrechten Kacheln pro Bild</arg>
+		<arg index="6" name="tilecount" type="i">Anzahl der Abzüge</arg>
+		<arg index="7" name="folder" type="s">Zielordner</arg>
+		<arg index="8" name="basename" type="s">Basisname der Abzüge, ohne Dateityp und ohne Pfad</arg>
+		<arg index="9" name="imagetype" type="i">Dateiformat in dem die Thumbnails erstellt werden</arg>
+		<arg index="10" name="info" pointer="yes" type="AWFFMpeg::FileInfo" default="#Null">Zeiger auf eine FileInfo-Struktur oder @const(#Null)</arg>
+		<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+	</command>
+	<command name="GenerateThumbnails">
+		<description>
+			Erstellt aus der Videodatei Screenshots.@linebreak
+			Für @code*info@endcode kann eine mit @refcommand(AnalyzeVideoFile) alloziierte Struktur für diese Datei übergeben werden, dies bietet sich an, wenn damit mehr als eine Aktion durchgeführt werden soll.@linebreak
+			@linebreak
+			Bildformate:@linebreak
+			@indent
+				@refconstant(IMG_TYPE_PNG)@linebreak
+				@refconstant(IMG_TYPE_JPG)@linebreak
+			@endindent@linebreak@linebreak
+			Als Platzhalter im Basisnamen - sofern mehr als ein Bild erwartet wird - hat die Form @code%#d@endcode, wobei @code#@endcode für die Anzahl der Stellen steht.
+			Der Platzhalter wird durch die entsprechende Bildnummer ersetzt. Die Nummerierung beginnt mit 1.
+		</description>
+		<arg index="1" name="filename" type="s">Pfad zur Videodatei</arg>
+		<arg index="2" name="imgcount" type="i">Anzahl der Screenshots</arg>
+		<arg index="3" name="imgwidth" type="i">Breite eines Screenshots</arg>
+		<arg index="4" name="imgheight" type="i">Höhe eines Screenshots</arg>
+		<arg index="5" name="folder" type="s">Zielordner</arg>
+		<arg index="6" name="basename" type="s">Basisname der Abzüge, ohne Dateityp und ohne Pfad</arg>
+		<arg index="7" name="imagetype" type="i">Dateiformat in dem die Thumbnails erstellt werden</arg>
+		<arg index="8" name="info" pointer="yes" type="AWFFMpeg::FileInfo" default="#Null">Zeiger auf eine FileInfo-Struktur oder @const(#Null)</arg>
+		<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
+	</command>
+	<constant name="IMG_TYPE_PNG" />
+	<constant name="IMG_TYPE_JPG" />
+	<constant name="FF_STREAM_VIDEO" />
+	<constant name="FF_STREAM_AUDIO" />
+	<constant name="FF_CODEC_TYPE" />
+	<constant name="FF_FRAME_COUNT" />
+	<constant name="FF_CODEC_NAME" />
+	<constant name="FF_WIDTH" />
+	<constant name="FF_HEIGHT" />
+	<constant name="FF_DURATION" />
+	<constant name="FF_AVG_FRAME_RATE" />
+	<constant name="FF_INDEX" />
+	<constant name="FF_CODEC_LONG_NAME" />
+	<constant name="FF_PROFILE" />
+	<constant name="FF_CODED_WIDTH" />
+	<constant name="FF_CODED_HEIGHT" />
+	<constant name="FF_CODEC_TAG_STRING" />
+	<constant name="FF_CODEC_TAG" />
+	<constant name="FF_SAMPLE_ASPECT_RATIO" />
+	<constant name="FF_DISPLAY_ASPECT_RATIO" />
+	<constant name="FF_HAS_B_FRAMES" />
+	<constant name="FF_PIX_FMT" />
+	<constant name="FF_LEVEL" />
+	<constant name="FF_COLOR_RANGE" />
+	<constant name="FF_COLOR_SPACE" />
+	<constant name="FF_COLOR_TRANSFER" />
+	<constant name="FF_COLOR_PRIMARIES" />
+	<constant name="FF_CHROMA_LOCATION" />
+	<constant name="FF_TIMECODE" />
+	<constant name="FF_REFS" />
+	<constant name="FF_IS_AVC" />
+	<constant name="FF_NAL_LENGTH_SIZE" />
+	<constant name="FF_ID" />
+	<constant name="FF_R_FRAME_RATE" />
+	<constant name="FF_TIME_BASE" />
+	<constant name="FF_START_PTS" />
+	<constant name="FF_START_TIME" />
+	<constant name="FF_DURATION_TS" />
+	<constant name="FF_BIT_RATE" />
+	<constant name="FF_MAX_BIT_RATE" />
+	<constant name="FF_BITS_PER_RAW_SAMPLE" />
+	<constant name="FF_NB_FRAMES" />
+	<constant name="FF_NB_READ_FRAMES" />
+	<constant name="FF_NB_READ_PACKETS" />
+	<constant name="FF_DIS_DEFAULT" />
+	<constant name="FF_DIS_DUB" />
+	<constant name="FF_DIS_ORIGINAL" />
+	<constant name="FF_DIS_COMMENT" />
+	<constant name="FF_DIS_LYRICS" />
+	<constant name="FF_DIS_KARAOKE" />
+	<constant name="FF_DIS_FORCED" />
+	<constant name="FF_DIS_HEARING_IMPAIRED" />
+	<constant name="FF_DIS_VISUAL_IMPAIRED" />
+	<constant name="FF_DIS_CLEAN_EFFECTS" />
+	<constant name="FF_DIS_ATTACHED_PIC" />
+	<constant name="FF_TAG_LANGUAGE" />
+	<constant name="FF_TAG_HANDLER_NAME" />
+	<constant name="FF_SAMPLE_FMT" />
+	<constant name="FF_SAMPLE_RATE" />
+	<constant name="FF_CHANNELS" />
+	<constant name="FF_CHANNEL_LAYOUT" />
+	<constant name="FF_BITS_PER_SAMPLE" />
+	
+	
+</module>

@@ -1,0 +1,100 @@
+<module name="AWMacros">
+	<globalos>Windows</globalos>
+	<globalos>Linux</globalos>
+	<version>Version 0.1.0</version>
+	<description>
+		Das AWMacros-Modul enthält verschiedene nützliche Makros
+		@linebreak@linebreak
+		Um dieses Modul zu benutzen reicht es die Hauptdatei der AWPBTools zu inkludieren.@linebreak
+		Der Zugriff kann entweder mittels @code AWMacros::...@endcode oder einem vorherigen @code UseModule AWMacros@endcode erfolgen.
+	</description>
+	<macro name="Assert">
+		<description>
+			Das Makro überprüft eine Behauptung. Der Vergleich erfolgt gegen @const(#False).
+			Ist die Behauptung unwahr (@const(#False)) wird ein Requester angezeigt, der alle relevanten Informationen enthält:@linebreak
+			@indent
+				Behauptung@linebreak
+				Dateiname@linebreak
+				Dateipfad@linebreak
+				Zeile@linebreak
+				Modul@linebreak
+				Prozedur@linebreak
+				Datum@linebreak
+			@endindent
+			@linebreak
+			Dem Anwender wird die Wahl gelassen, das Programm an der Stelle abzubrechen oder fortzufahren.@linebreak@linebreak
+			Das Makro hat nur im Debugmodus eine Funktion. Um das Makro auch im Release-Modus zu nutzen siehe hier: @refmacro(AssertForce).@linebreak
+			Hier darf nur ein Ausdruck übergeben werden, der einen Vergleich beinhaltet. Soll der Rückgabewert einer Funktion direkt geprüft werden, 
+			ist das Makro @refmacro(AssertCall) bzw @refmacro(AssertCallForce) zu benutzen.
+		</description>
+		<arg index="1" name="X">Ausdruck</arg>
+	</macro>
+	<macro name="AssertForce">
+		<description>
+			Wie das Makro @refmacro(Assert), jedoch wird es auch im Release-Modus ausgeführt.
+		</description>
+		<arg index="1" name="X">Ausdruck</arg>
+	</macro>
+	<macro name="AssertCall">
+		<description>
+			Wie das Makro @refmacro(Assert), jedoch wird hier kein Ausdruck übergeben sondern ein Funktionsaufruf.@linebreak
+			Im Releasemodus wird die Funktion auch aufgerufen, der Rückgabewert aber nicht geprüft.
+		</description>
+		<arg index="1" name="X">Ausdruck</arg>
+	</macro>
+	<macro name="AssertCallForce">
+		<description>
+			Wie das Makro @refmacro(AssertCall), jedoch wird es auch im Release-Modus ausgeführt.
+		</description>
+		<arg index="1" name="X">Funktionsaufruf</arg>
+	</macro>
+	<macro name="ReturnIfNot">
+		<description>
+			Überprüft den übergebenen Ausdruck und verläßt, wenn die Behauptung nicht zutrifft, also @const(#False) ergibt, die Prozedur mit dem gegebenen Rückgabewert.
+		</description>
+		<arg index="1" name="X">Ausdruck</arg>
+		<arg index="2" name="Y">Rückgabewert</arg>
+	</macro>
+	<macro name="ReturnIf">
+		<description>
+			Überprüft den übergebenen Ausdruck und verläßt, wenn die Behauptung zutrifft, also @const(#True) ergibt, die Prozedur mit dem gegebenen Rückgabewert.
+		</description>
+		<arg index="1" name="X">Ausdruck</arg>
+		<arg index="2" name="Y">Rückgabewert</arg>
+	</macro>
+	<macro name="DestroyAndNull">
+		<description>
+			Dieses Makro ruft die Funktion @code Destroy()@endcode der übergebenen Objektreferenz auf, und weist der Variablen anschließend den Wert @const(#Null) zu.
+			Vorher wird überprüft ob es die Variable @const(#Null) ist, jedoch nicht, ob es sich um ein gültiges Objekt handelt oder die Funktion Destroy() überhaupt vorhanden ist.
+		</description>
+		<arg index="1" name="X">Objektreferenz</arg>
+	</macro>
+	<macro name="FreeImageAndNull">
+		<description>
+			Dieses Makro gibt ein Image frei (das mit #PB_Any erzeugt wurde) und weist der Variablen anschließend den Wert @const(#Null) zu.@linebreak
+			Vorher wird überprüft ob es sich um ein Image handelt.
+		</description>
+		<arg index="1" name="X">ImageID (Variable)</arg>
+	</macro>
+	<macro name="FreeFontAndNull">
+		<description>
+			Dieses Makro gibt einen Font frei (das mit #PB_Any erzeugt wurde) und weist der Variablen anschließend den Wert @const(#Null) zu.@linebreak
+			Vorher wird überprüft ob es sich um einen Font handelt.
+		</description>
+		<arg index="1" name="X">FontID (Variable)</arg>
+	</macro>
+	<macro name="FreeStructureAndNull">
+		<description>
+			Dieses Makro gibt eine mit @code AllocateStructure()@endcode alloziierte Struktur frei und weist der Variablen anschließend den Wert @const(#Null) zu.@linebreak
+			Vorher wird überprüft ob die Variable @const(#Null) ist.
+		</description>
+		<arg index="1" name="X">Speicheradresse</arg>
+	</macro>
+	<macro name="FreeMemoryAndNull">
+		<description>
+			Dieses Makro gibt einen mit @code AllocateMemory()@endcode alloziierten Block frei und weist der Variablen anschließend den Wert @const(#Null) zu.@linebreak
+			Vorher wird überprüft ob die Variable @const(#Null) ist.
+		</description>
+		<arg index="1" name="X">Speicheradresse</arg>
+	</macro>
+</module>

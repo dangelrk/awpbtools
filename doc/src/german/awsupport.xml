@@ -52,30 +52,30 @@
 			Entfernt führende und abschliessende Zeichen, die @lt ASCII 33 sind. Funktioniert nur mit Ascii-Strings. @linebreak
 			Die Originaldaten werden nicht modifiziert.
 		</description>
-		<arg index="1" name="*txt">Zeiger auf den zu trimmenden Ascii-String</arg>
+		<arg index="1" name="txt" pointer="yes">Zeiger auf den zu trimmenden Ascii-String</arg>
 		<arg index="2" name="len" type="i">Länge der Binärdaten</arg>
-		<arg index="3" name="*newlen">Zeiger auf eine Variable vom Typ .i, in der die neue Länge gespeichert wird</arg>
-		<result type="i">Zeiger auf den getrimmten Anfang</result>
+		<arg index="3" name="newlen" pointer="yes">Zeiger auf eine Variable vom Typ .i, in der die neue Länge gespeichert wird</arg>
+		<result pointer="yes">Zeiger auf den getrimmten Anfang</result>
 	</command>
 	<command name="TrimWSBinLeft">
 		<description>
 			Entfernt führende Zeichen, die @lt ASCII 33 sind. Funktioniert nur mit Ascii-Strings. @linebreak
 			Die Originaldaten werden nicht modifiziert.
 		</description>
-		<arg index="1" name="*txt">Zeiger auf den zu trimmenden Ascii-String</arg>
+		<arg index="1" name="txt" pointer="yes">Zeiger auf den zu trimmenden Ascii-String</arg>
 		<arg index="2" name="len" type="i">Länge der Binärdaten</arg>
-		<arg index="3" name="*newlen">Zeiger auf eine Variable vom Typ .i, in der die neue Länge gespeichert wird</arg>
-		<result type="i">Zeiger auf den getrimmten Anfang</result>
+		<arg index="3" name="newlen" pointer="yes">Zeiger auf eine Variable vom Typ .i, in der die neue Länge gespeichert wird</arg>
+		<result pointer="yes">Zeiger auf den getrimmten Anfang</result>
 	</command>
 	<command name="TrimWSBinRight">
 		<description>
 			Entfernt abschliessende Zeichen, die @lt ASCII 33 sind. Funktioniert nur mit Ascii-Strings. @linebreak
 			Die Originaldaten werden nicht modifiziert.
 		</description>
-		<arg index="1" name="*txt">Zeiger auf den zu trimmenden Ascii-String</arg>
+		<arg index="1" name="txt" pointer="yes">Zeiger auf den zu trimmenden Ascii-String</arg>
 		<arg index="2" name="len" type="i">Länge der Binärdaten</arg>
-		<arg index="3" name="*newlen">Zeiger auf eine Variable vom Typ .i, in der die neue Länge gespeichert wird</arg>
-		<result type="i">Zeiger auf den getrimmten Anfang</result>
+		<arg index="3" name="newlen" pointer="yes">Zeiger auf eine Variable vom Typ .i, in der die neue Länge gespeichert wird</arg>
+		<result pointer="yes">Zeiger auf den getrimmten Anfang</result>
 	</command>
 	<command name="TrimWSQ">
 		<description>
@@ -99,7 +99,7 @@
 		</description>
 		<arg index="1" name="txt" type="s">Text, der zeilenweise gelesen werden soll</arg>
 		<arg index="2" name="start" type="i">Position ab der gelesen wird, erste Position ist 1</arg>
-		<arg index="3" name="*newstart">
+		<arg index="3" name="newstart" pointer="yes">
 			Ein Zeiger auf eine Variable vom Typ .i, die die Startposition der nächsten Zeile im String erhält.
 			Ist keine weitere Zeile verfügbar, wird -1 eingetragen.
 		</arg>

@@ -402,8 +402,7 @@ Module AWMediaInfo
 EndModule
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 327
-; FirstLine = 270
-; Folding = j-----
+; CursorPosition = 402
+; Folding = CAAAA-
 ; EnableUnicode
 ; EnableXP

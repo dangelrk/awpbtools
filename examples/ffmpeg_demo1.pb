@@ -39,7 +39,7 @@ PrintN("AWPBTools::FFMpeg Demo 1")
 AWFFMpeg::SetExe(ffmpegexe, ffprobeexe)
 
 Print("Extracting thumbnails ... ")
-If AWFFMpeg::GenerateThumbnailsTiledFill(file, 400, -1, 3, 3, 4, folder, "test%02d")
+If AWFFMpeg::GenerateThumbnailsTiledFill(file, 400, -1, 3, 3, 4, folder, "test%02d", AWFFMpeg::#IMG_TYPE_PNG)
 	PrintN("success")
 	
 Else
@@ -52,8 +52,8 @@ Input()
 CloseConsole()
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 25
-; FirstLine = 1
+; CursorPosition = 41
+; FirstLine = 2
 ; Folding = -
 ; EnableUnicode
 ; EnableXP

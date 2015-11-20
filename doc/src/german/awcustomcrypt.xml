@@ -59,34 +59,34 @@
 			<description>
 				Öffnet und initialisiert die externe Bibliothek.
 			</description>
-			<arg index="1" name="*userdata" default="#Null">Zeiger auf eine benutzerdefinierte Datenstruktur, die der externen Bibliothek übergeben wird</arg>
+			<arg index="1" name="userdata" default="#Null" pointer="yes">Zeiger auf eine benutzerdefinierte Datenstruktur, die der externen Bibliothek übergeben wird</arg>
 			<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
 		</command>
 		<command name="FreeLib">
 			<description>
 				Gibt die von der Bibliothek belegten Ressourcen frei und schließt sie.
 			</description>
-			<arg index="1" name="*userdata" default="#Null">Zeiger auf eine benutzerdefinierte Datenstruktur, die der externen Bibliothek übergeben wird</arg>
+			<arg index="1" name="userdata" default="#Null" pointer="yes">Zeiger auf eine benutzerdefinierte Datenstruktur, die der externen Bibliothek übergeben wird</arg>
 			<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
 		</command>
 		<command name="Encrypt">
 			<description>
 				Ruft die Encrypt-Funktion der externen Bibliothek auf.
 			</description>
-			<arg index="1" name="*src">Zeiger auf einen Speicherbereich, der die zu kodierenden Daten enthält</arg>
+			<arg index="1" name="src" pointer="yes">Zeiger auf einen Speicherbereich, der die zu kodierenden Daten enthält</arg>
 			<arg index="2" name="srcbytes" type="i">Länge des zu kodierenden Speicherblocks</arg>
-			<arg index="3" name="*encsize">Zeiger auf eine Variable vom Typ .i, der die Größe des kodierten Speicherblocks zugewiesen wird</arg>
-			<arg index="4" name="*userdata" default="#Null">Zeiger auf eine benutzerdefinierte Datenstruktur, die der externen Bibliothek übergeben wird</arg>
+			<arg index="3" name="encsize" pointer="yes">Zeiger auf eine Variable vom Typ .i, der die Größe des kodierten Speicherblocks zugewiesen wird</arg>
+			<arg index="4" name="userdata" pointer="yes" default="#Null">Zeiger auf eine benutzerdefinierte Datenstruktur, die der externen Bibliothek übergeben wird</arg>
 			<result pointer="yes">Zeiger auf die kodierten Daten; muss mit @refcommand(FreeBuffer) freigegeben werden. Die Länge wird in *encsize zurückgegeben.@linebreak Im Fehlerfall wird @const(#Null) zurückgegeben.</result>
 		</command>
 		<command name="Decrypt">
 			<description>
 				Ruft die Decrypt-Funktion der externen Bibliothek auf.
 			</description>
-			<arg index="1" name="*src">Zeiger auf einen Speicherbereich, der die zu dekodierenden Daten enthält</arg>
+			<arg index="1" name="src" pointer="yes">Zeiger auf einen Speicherbereich, der die zu dekodierenden Daten enthält</arg>
 			<arg index="2" name="srcbytes" type="i">Länge des zu dekodierenden Speicherblocks</arg>
-			<arg index="3" name="*decsize">Zeiger auf eine Variable vom Typ .i, der die Größe des dekodierten Speicherblocks zugewiesen wird</arg>
-			<arg index="4" name="*userdata" default="#Null">Zeiger auf eine benutzerdefinierte Datenstruktur, die der externen Bibliothek übergeben wird</arg>
+			<arg index="3" name="decsize" pointer="yes">Zeiger auf eine Variable vom Typ .i, der die Größe des dekodierten Speicherblocks zugewiesen wird</arg>
+			<arg index="4" name="userdata" pointer="yes" default="#Null">Zeiger auf eine benutzerdefinierte Datenstruktur, die der externen Bibliothek übergeben wird</arg>
 			<result pointer="yes">Zeiger auf die dekodierten Daten; muss mit @refcommand(FreeBuffer) freigegeben werden. Die Länge wird in *decsize zurückgegeben.@linebreak Im Fehlerfall wird @const(#Null) zurückgegeben.</result>
 		</command>
 		<command name="EncodeStr">
@@ -94,18 +94,18 @@
 				Ruft die Encrypt-Funktion der externen Bibliothek auf, um einen übergebenen String zu kodieren.
 			</description>
 			<arg index="1" name="str" type="s">zu kodierender String</arg>
-			<arg index="2" name="*encsize">Zeiger auf eine Variable vom Typ .i, der die Größe des kodierten Speicherblocks zugewiesen wird</arg>
+			<arg index="2" name="encsize" pointer="yes">Zeiger auf eine Variable vom Typ .i, der die Größe des kodierten Speicherblocks zugewiesen wird</arg>
 			<arg index="3" name="format" type="i" default="#PB_Ascii">Format des String (@const(#PB_Ascii), @const(#PB_UTF8) oder @const(#PB_UniCode))</arg>
-			<arg index="4" name="*userdata" default="#Null">Zeiger auf eine benutzerdefinierte Datenstruktur, die der externen Bibliothek übergeben wird</arg>
+			<arg index="4" name="userdata" pointer="yes" default="#Null">Zeiger auf eine benutzerdefinierte Datenstruktur, die der externen Bibliothek übergeben wird</arg>
 			<result pointer="yes">Zeiger auf die kodierten Daten; muss mit @refcommand(FreeBuffer) freigegeben werden. Die Länge wird in *encsize zurückgegeben.@linebreak Im Fehlerfall wird @const(#Null) zurückgegeben.</result>
 		</command>
 		<command name="DecodeStr">
 			<description>
 				Ruft die Decrypt-Funktion der externen Bibliothek auf, um die Daten in einen String zu dekodieren.
 			</description>
-			<arg index="1" name="*buf">Zeiger auf einen Speicherbereich, der die zu dekodierenden Daten enthält</arg>
+			<arg index="1" name="buf" pointer="yes">Zeiger auf einen Speicherbereich, der die zu dekodierenden Daten enthält</arg>
 			<arg index="3" name="buflen" type="i">Länge der kodierten Daten</arg>
-			<arg index="3" name="*userdata" default="#Null">Zeiger auf eine benutzerdefinierte Datenstruktur, die der externen Bibliothek übergeben wird</arg>
+			<arg index="3" name="userdata" pointer="yes" default="#Null">Zeiger auf eine benutzerdefinierte Datenstruktur, die der externen Bibliothek übergeben wird</arg>
 			<result type="s">dekodierter String</result>
 		</command>
 		<command name="LibVersion">

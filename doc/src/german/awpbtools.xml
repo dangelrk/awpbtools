@@ -44,6 +44,7 @@
 				@refconstant(Use_AWSplashWindow) = 1 @linebreak
 				@refconstant(Use_AWSettings) = 1 @linebreak
 				@refconstant(Use_AWDcRaw) = 1 @linebreak
+				@refconstant(Use_AWFFMpeg) = 1 @linebreak
 			@endindent
 			EndDeclareModule @linebreak
 			IncludeFile "awpbtools/awpbtools.pbi"
@@ -224,6 +225,11 @@
 	<constant name="Use_AWDcRaw">
 		<description>
 			Bindet das Modul @refmodule(AWDcRaw) ein.
+		</description>
+	</constant>
+	<constant name="Use_AWFFMpeg">
+		<description>
+			Bindet das Modul @refmodule(AWFFMpeg) ein.
 		</description>
 	</constant>
 </module>

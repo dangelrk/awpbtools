@@ -24,7 +24,7 @@
 			Extrahiert das eingebettete Thumbnail-Image aus der RAW-Datei und gibt die binären Daten zurück.
 		</description>
 		<arg index="1" name="filename" type="s">Pfad + Dateiname des RAW-Images</arg>
-		<arg index="2" name="*bufsize">Zeiger eine Integervariable (Typ i), in der die Länge der Daten zurückgegeben wird</arg>
+		<arg index="2" name="bufsize" pointer="yes">Zeiger eine Integervariable (Typ i), in der die Länge der Daten zurückgegeben wird</arg>
 		<result pointer="yes">Zeiger auf den Speicherblock oder @const(#Null) im Fehlerfall</result>
 	</command>
 	<command name="GetPreview">
@@ -39,7 +39,7 @@
 			Erzeugt ein Image aus der RAW-Datei und gibt die binären TIFF-Daten zurück. Dazu werden Standardeinstellungen für DCRAW verwendet. Um eigene Einstellungen zu benutzen kann die Funktion @refcommand(GetImageDataEx) verwendet werden.
 		</description>
 		<arg index="1" name="filename" type="s">Pfad + Dateiname des RAW-Images</arg>
-		<arg index="2" name="*bufsize">Zeiger eine Integervariable (Typ i), in der die Länge der Daten zurückgegeben wird</arg>
+		<arg index="2" name="bufsize" pointer="yes">Zeiger eine Integervariable (Typ i), in der die Länge der Daten zurückgegeben wird</arg>
 		<result pointer="yes">Zeiger auf den Speicherblock oder @const(#Null) im Fehlerfall</result>
 	</command>
 	<command name="GetImageEx">
@@ -56,7 +56,7 @@
 			zu erhalten, kann die Funktion @refcommand(GetPreviewData) verwendet werden.
 		</description>
 		<arg index="1" name="filename" type="s">Pfad + Dateiname des RAW-Images</arg>
-		<arg index="2" name="*bufsize">Zeiger eine Integervariable (Typ i), in der die Länge der Daten zurückgegeben wird</arg>
+		<arg index="2" name="bufsize" pointer="yes">Zeiger eine Integervariable (Typ i), in der die Länge der Daten zurückgegeben wird</arg>
 		<result pointer="yes">Zeiger auf den Speicherblock oder @const(#Null) im Fehlerfall</result>
 	</command>
 </module>

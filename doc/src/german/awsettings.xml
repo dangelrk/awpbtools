@@ -103,7 +103,7 @@
 				Trägt einen Binärblock in der aktuellen Sektion unter dem gegebenen Schlüssel ein. Die Daten werden im Base64-Format gespeichert. Zum Auslesen kann die @refmember(GetBinary)-Funktion genutzt werden.
 			</description>
 			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
-			<arg index="2" name="*value">Zeiger auf den einzutragenden Speicherblock</arg>
+			<arg index="2" name="value" pointer="yes">Zeiger auf den einzutragenden Speicherblock</arg>
 			<arg index="3" name="length" type="i">Größe des Datenblocks</arg>
 		</command>
 		<command name="SetStructData">
@@ -111,7 +111,7 @@
 				Trägt eine Datenstruktur in der aktuellen Sektion unter dem gegebenen Schlüssel ein. Die Struktur darf nur elementare Datentypen enthalten, Zeiger, Strings, Maps etc. können nicht gespeichert werden. Die Daten werden im Base64-Format gespeichert. Zum Auslesen kann die @refmember(GetStructData)-Funktion genutzt werden.
 			</description>
 			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
-			<arg index="2" name="*buffer">Zeiger auf die einzutragenden Struktur</arg>
+			<arg index="2" name="buffer" pointer="yes">Zeiger auf die einzutragenden Struktur</arg>
 			<arg index="3" name="structsize" type="i">Größe der Struktur</arg>
 		</command>
 		<command name="GetStructData">
@@ -122,7 +122,7 @@
 				Zum Eintragen kann die @refmember(SetStructData)-Prozedur genutzt werden.
 			</description>
 			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
-			<arg index="2" name="*buffer">Zeiger auf die zu füllende Struktur</arg>
+			<arg index="2" name="buffer" pointer="yes">Zeiger auf die zu füllende Struktur</arg>
 			<arg index="3" name="structsize" type="i">Größe der Struktur</arg>
 			<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
 		</command>
@@ -133,7 +133,7 @@
 				Zum Eintragen kann die @refmember(SetBinary)-Prozedur genutzt werden.
 			</description>
 			<arg index="1" name="key" type="s">Name des Schlüssels</arg>
-			<arg index="2" name="*binlen">Zeiger eine Integervariable (Typ i), in der die Länge des Blocks zurückgegeben wird</arg>
+			<arg index="2" name="binlen" pointer="yes">Zeiger eine Integervariable (Typ i), in der die Länge des Blocks zurückgegeben wird</arg>
 			<result pointer="yes">Zeiger auf den Speicherblock bei Erfolg, sonst @const(#Null)</result>
 		</command>
 		<command name="GetByte">

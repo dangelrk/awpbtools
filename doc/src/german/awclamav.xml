@@ -46,7 +46,7 @@
 			Scant den angegebenen Speicherblock.@linebreak
 			Ist die Datei infiziert, kann mit der Funktion @refcommand(GetVirusName) der Name des Virus geholt werden.
 		</description>
-		<arg index="1" name="*buf">Zeiger auf den zu prüfenden Speicherblock</arg>
+		<arg index="1" name="buf" pointer="yes">Zeiger auf den zu prüfenden Speicherblock</arg>
 		<arg index="2" name="bufsize" type="i">Größe des Speicherblocks in Bytes</arg>
 		<result type="i">@refconstant(ERR_CLEAN) wenn die Datei sauber ist, @refconstant(ERR_INFECTED) bei Infektion oder einen Fehlercode (@refconstant(#ERR_NOTINITIALIZED), @refconstant(#ERR_NODATA), @refconstant(#ERR_MEMORY))  </result>
 	</command>
@@ -68,7 +68,6 @@
 		</description>
 		<result type="i">Signaturanzahl</result>
 	</command>
-
 	<constant name="ERR_NONE" />
 	<constant name="ERR_INITDB" />
 	<constant name="ERR_LOADSIG" />

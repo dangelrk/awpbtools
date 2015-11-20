@@ -146,7 +146,7 @@
 			<description>
 				Sendet die übergebene Mail. Die Mail wird als @refclass(Message, AWMessage)-Objekt benötigt.
 			</description>
-			<arg index="1" name="*msg" type="AWMessage::Message">zu sendende Mail</arg>
+			<arg index="1" name="msg" pointer="yes" type="AWMessage::Message">zu sendende Mail</arg>
 			<result type="i">@const(#ERR_FAIL) falls ein Fehler auftrat, sonst @const(#ERR_NONE)</result>
 		</command>
 		<command name="GetLog">
@@ -171,7 +171,7 @@
 				Sendet einen benutzerdefinierten Befehl an den SMTP-Server. Der String darf nur ASCII-Zeichen enthalten.
 			</description>
 			<arg index="1" name="cmd" type="s">Benutzerdefinierter Befehl OHNE CRLF am Ende</arg>
-			<arg index="2" name="*rc">Zeiger auf eine Variable vom Typ .i die den Resultcode des Servers aufnimmt</arg>
+			<arg index="2" name="rc" pointer="yes">Zeiger auf eine Variable vom Typ .i die den Resultcode des Servers aufnimmt</arg>
 			<result type="s">kompletter Result-String des Servers</result>
 		</command>
 	</class>

@@ -32,7 +32,7 @@
 		<description>
 			(Re-)Initialisiert den Zufallsgenerator mit einem Speicherbereich.
 		</description>
-		<arg index="1" name="*buf">Zeiger auf Speicherblock</arg>
+		<arg index="1" name="buf" pointer="yes">Zeiger auf Speicherblock</arg>
 		<arg index="2" name="bufsize" type="i">Größe des Speicherblocks</arg>
 		<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
 	</command>
@@ -86,7 +86,7 @@
 		<description>
 			Füllt einen Speicherbereich mit Zufallswerten.
 		</description>
-		<arg index="1" name="*buf">Zeiger auf zu füllenden Speicherblock</arg>
+		<arg index="1" name="buf" pointer="yes">Zeiger auf zu füllenden Speicherblock</arg>
 		<arg index="2" name="bufsize" type="i">Größe des Speicherblocks</arg>
 		<result type="s">Zufallsstring</result>
 	</command>

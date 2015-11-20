@@ -146,7 +146,7 @@
 				Vorher muss erfolgreich @refmember(Query) ausgeführt worden sein.
 			</description>
 			<arg index="1" name="Column" type="i">Spaltennummer (beginnt mit 0)</arg>
-			<result type="i">Zeiger auf die Binärdaten</result>
+			<result pointer="yes">Zeiger auf die Binärdaten</result>
 		</command>
 		<command name="GetString">
 			<description>

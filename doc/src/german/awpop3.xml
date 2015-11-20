@@ -204,7 +204,7 @@
 				Sendet einen benutzerdefinierten Befehl an den POP3-Server. Der String darf nur ASCII-Zeichen enthalten.
 			</description>
 			<arg index="1" name="cmd" type="s">Benutzerdefinierter Befehl OHNE CRLF am Ende</arg>
-			<arg index="2" name="*rc">Zeiger auf eine Variable vom Typ .i die den Resultcode des Servers aufnimmt, das kann @refconstant(ERR_OK,AWPop3) oder @refconstant(ERR_ERR,AWPop3) sein</arg>
+			<arg index="2" name="rc" pointer="yes">Zeiger auf eine Variable vom Typ .i die den Resultcode des Servers aufnimmt, das kann @refconstant(ERR_OK,AWPop3) oder @refconstant(ERR_ERR,AWPop3) sein</arg>
 			<arg index="3" name="restype" type="i">@refconstant(#RES_MULTILINE,AWPop3) oder @refconstant(#RES_SINGLELINE,AWPop3)</arg>
 			<result type="s">kompletter Result-String des Servers</result>
 		</command>

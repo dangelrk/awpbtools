@@ -42,7 +42,7 @@
 				Die Rückgabe ist eine einfach verkettete Liste. 
 				Die Liste muss mit @refmember(FreeAttachmentList) freigegeben werden.
 			</description>
-			<arg index="1" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="1" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result pointer="yes" type="AttList">Zeiger auf eine AWMessage::AttList - Struktur.</result>
 			<example name="Beispiel.pb">
 *msgobj.AWMessage::Message = AWMessage::New()
@@ -61,7 +61,7 @@ EndIf
 				Gibt eine mit @refmember(BuildAttachmentList) erzeugte Liste wieder frei.
 				Ein Beispiel ist unter @refmember(BuildAttachmentList) zu finden.
 			</description>
-			<arg index="1" name="*attlist" type="AttList" default="#Null">Zeiger auf eine AWMessage::AttList</arg>
+			<arg index="1" name="attlist" pointer="yes" type="AttList" default="#Null">Zeiger auf eine AWMessage::AttList</arg>
 		</command>
 		<command name="Encode">
 			<description>
@@ -75,12 +75,12 @@ EndIf
 				Die Binärdaten werden automatisch in Base64 codiert.
 				Wird eine ID angegeben, wird ein Inline-Attachment erzeugt, ansonsten ein normales.
 			</description>
-			<arg index="1" name="*src">Zeiger auf Binärdaten</arg>
+			<arg index="1" name="src" pointer="yes">Zeiger auf Binärdaten</arg>
 			<arg index="2" name="srclen" type="i">Länge der Binärdaten</arg>
 			<arg index="3" name="name" type="s">Content-Name</arg>
 			<arg index="4" name="filename" type="s">Content-Filename</arg>
 			<arg index="5" name="id" type="s" default="">Content-ID</arg>
-			<arg index="6" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="6" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
 		</command>
 		<command name="SetBodyText">
@@ -106,7 +106,7 @@ EndIf
 				@const(#ENCODE_QP) - Quoted-Printable-Codierung erzwingen
 				@endindent
 			</arg>
-			<arg index="5" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="5" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
 		</command>
 		<command name="SetMultipart">
@@ -121,7 +121,7 @@ EndIf
 				@const(#TYPE_MP_ALTERNATIVE) - mulipart/alternative
 				@endindent
 			</arg>
-			<arg index="2" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="2" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
 		</command>
 		<command name="AddMultipart">
@@ -136,7 +136,7 @@ EndIf
 				@const(#TYPE_MP_ALTERNATIVE) - mulipart/alternative
 				@endindent
 			</arg>
-			<arg index="2" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="2" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result pointer="yes" type="MimePart">bei Erfolg wird der Zeiger auf den neu angelegten MailPart zurückgegeben. Im Fehlerfalle ist das Ergebnis @const(#Null)</result>
 		</command>
 		<command name="AddPartHTML">
@@ -156,7 +156,7 @@ EndIf
 				@endindent
 			</arg>
 			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
-			<arg index="4" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="4" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 		</command>
 		<command name="AddPartText">
 			<description>
@@ -174,7 +174,7 @@ EndIf
 				@const(#ENCODE_QP) - Quoted-Printable-Codierung erzwingen
 				@endindent
 			</arg>
-			<arg index="4" name="*part" type="AWMessage::MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="4" name="part" pointer="yes" type="AWMessage::MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
 		</command>
 		<command name="AddPartBinary">
@@ -183,12 +183,12 @@ EndIf
 				Die Mail bzw der MailPart muss als Multipart definiert sein.
 				Die Daten werden automatisch Base64-codiert.
 			</description>
-			<arg index="1" name="*src">Zeiger auf Binärdaten, die angehangen werden</arg>
+			<arg index="1" name="src" pointer="yes">Zeiger auf Binärdaten, die angehangen werden</arg>
 			<arg index="2" name="srclen" type="s">Länge des Binärblocks</arg>
 			<arg index="3" name="name" type="s">Content-Name</arg>
 			<arg index="4" name="filename" type="s">Content-Filename</arg>
 			<arg index="5" name="id" type="s" default="">Content-ID</arg>
-			<arg index="6" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="6" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
 		</command>
 		<command name="AddPartBinaryFile">
@@ -200,7 +200,7 @@ EndIf
 			<arg index="1" name="name" type="s">Content-Name</arg>
 			<arg index="2" name="filename" type="s">Datei, die angehangen wird</arg>
 			<arg index="3" name="id" type="s" default="">Content-ID</arg>
-			<arg index="4" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="4" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
 		</command>
 		<command name="SetMailSource">
@@ -214,7 +214,7 @@ EndIf
 			<description>
 				Der Quelltext der Mail wird gesetzt. Dieser kann anschließend mit @refmember(Decode) dekodiert werden.
 			</description>
-			<arg index="1" name="*src">Zeiger auf einen Binärblock mit dem Mailquelltext</arg>
+			<arg index="1" name="src" pointer="yes">Zeiger auf einen Binärblock mit dem Mailquelltext</arg>
 			<arg index="2" name="srclen" type="i">Länge der Daten</arg>
 			<result type="i">@const(#True) bei Erfolg, falls ein Fehler auftrat wird @const(#False) zurückgegeben</result>
 		</command>
@@ -308,7 +308,7 @@ EndIf
 				@const(#HDR_XPRIORITY) @linebreak
 				@endindent  
 			</arg>
-			<arg index="2" name="*part" type="AWMessage::MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="2" name="part" pointer="yes" type="AWMessage::MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result type="s">der Wert des Header-Feldes</result>
 		</command>
 		<command name="SetHeaderField">
@@ -344,7 +344,7 @@ EndIf
 				@endindent  
 			</arg>
 			<arg index="2" name="value" type="s">Wert, der eingetragen wird</arg>
-			<arg index="3" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="3" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 		</command>
 		<command name="SetContentType">
 			<description>
@@ -352,13 +352,13 @@ EndIf
 			</description>
 			<arg index="1" name="contenttype" type="s">Typ des Parts (z.B. text)</arg>
 			<arg index="2" name="contentsubtype" type="s">Subtyp des Parts (z.B. html)</arg>
-			<arg index="3" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="3" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 		</command>
 		<command name="GetDate">
 			<description>
 				Das Feld Date des Headers der Mail bzw des MailParts wird zurückgegeben.
 			</description>
-			<arg index="1" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="1" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result type="i">Datum, kompatibel zur PureBasic Date-Library</result>
 		</command>
 		<command name="SetDate">
@@ -366,20 +366,20 @@ EndIf
 				Setzen des Date-Feldes des Headers. Datevalue ist kompatibel zur Date-Library von PureBasic.
 			</description>
 			<arg index="1" name="datevalue" type="i">Datum</arg>
-			<arg index="2" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="2" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 		</command>
 		<command name="SetDateNow">
 			<description>
 				Setzen des Date-Feldes des Headers. Die gesetzte Zeit/das gesetzte Datum ist @italic jetzt @enditalic.
 				Entspricht dem Aufruf von @refmember(SetDate) mit @func(Date) als erstem Parameter.
 			</description>
-			<arg index="1" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="1" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 		</command>
 		<command name="GetXPriority">
 			<description>
 				Das Feld X-Priority des Headers der Mail bzw des MailParts wird zurückgegeben.
 			</description>
-			<arg index="1" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="1" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result type="i">Priorität des Mailparts / der Mail; für mögliche Rückgabewerte siehe @refmember(SetXPriority).</result>
 		</command>
 		<command name="SetXPriority">
@@ -397,7 +397,7 @@ EndIf
 				@const(#PRIO_LOWEST)
 				@endindent
 			</arg>
-			<arg index="2" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="2" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 		</command>
 		<command name="FindPartCID">
 			<description>
@@ -406,7 +406,7 @@ EndIf
 			</description>
 			<arg index="1" name="cid" type="s">Content-ID</arg>
 			<arg index="2" name="casesensitive" type="b" default="#False">Groß-/Kleinschreibung beachten</arg>
-			<arg index="3" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="3" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result pointer="yes" type="MimePart">der gefundene MailPart oder @const(#Null)</result>
 		</command>
 		<command name="FindPartName">
@@ -416,7 +416,7 @@ EndIf
 			</description>
 			<arg index="1" name="name" type="s">Content-Name</arg>
 			<arg index="2" name="casesensitive" type="b" default="#False">Groß-/Kleinschreibung beachten</arg>
-			<arg index="3" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="3" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result pointer="yes" type="MimePart">der gefundene MailPart oder @const(#Null)</result>
 		</command>
 		<command name="FindPartFileName">
@@ -426,7 +426,7 @@ EndIf
 			</description>
 			<arg index="1" name="filename" type="s">Content-FileName</arg>
 			<arg index="2" name="casesensitive" type="b" default="#False">Groß-/Kleinschreibung beachten</arg>
-			<arg index="3" name="*part" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="3" name="part" pointer="yes" type="MimePart" default="#Null">Zeiger auf einen AWMessage::MimePart</arg>
 			<result pointer="yes" type="MimePart">der gefundene MailPart oder @const(#Null)</result>
 		</command>
 		<command name="GetHTML">
@@ -445,15 +445,15 @@ EndIf
 			<description>
 				Der übergebene Part wird als String zurückgegeben. 
 			</description>
-			<arg index="1" name="*part" type="MimePart">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="1" name="part" pointer="yes" type="MimePart">Zeiger auf einen AWMessage::MimePart</arg>
 			<result type="s">der Part als String</result>
 		</command>
 		<command name="GetPartAsBin">
 			<description>
 				Der übergebene Part wird als Zeiger auf einen Binärblock zurückgegeben. Die Länge des Blocks wird in *partlen zurückgegeben. 
 			</description>
-			<arg index="1" name="*part" type="MimePart">Zeiger auf einen AWMessage::MimePart</arg>
-			<arg index="2" name="*partlen">
+			<arg index="1" name="part" pointer="yes" type="MimePart">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="2" name="partlen" pointer="yes">
 				Zeiger auf einen Integer-Wert, der die Länge der Daten aufnimmt (Datentyp: @code.i@endcode @linebreak
 				Wenn der Rückgabewert ungleich @const(#Null) ist, enthält die Variable, auf die *partlen zeigt die Länge der Daten in Bytes.
 			</arg>
@@ -469,7 +469,7 @@ EndIf
 			<description>
 				Der übergebene Part wird in einer Datei gespeichert.
 			</description>
-			<arg index="1" name="*part" type="MimePart">Zeiger auf einen AWMessage::MimePart</arg>
+			<arg index="1" name="part" pointer="yes" type="MimePart">Zeiger auf einen AWMessage::MimePart</arg>
 			<arg index="2" name="filename" type="s">Dateiname</arg>
 			<result type="i">@const(#True) bei Erfolg, sonst @const(#False)</result>
 		</command>
@@ -479,10 +479,10 @@ EndIf
 				Anschließend kann sie mit @refmember(Decode) dekodiert werden.@linebreak
 			</description>
 			<arg index="1" name="filename" type="s">Dateiname der EML-Datei</arg>
-			<arg index="2" name="*key">
+			<arg index="2" name="key" pointer="yes">
 				Ein Zeiger auf einen Speicherbereich oder String, der je nach Bitlänge entweder 16 (128-Bit), 24 (192-Bit) oder 32 (256-Bit) Bytes enthält.
 			</arg>
-			<arg index="3" name="*initializationvector">
+			<arg index="3" name="initializationvector" pointer="yes">
 				Ein Zeiger auf einen 16 Bytes großen Speicherbereich, der Zufallsdaten enthält.
 			</arg>
 			<arg index="4" name="bits" type="i" default="128">Schlüssellänge in Bits (128, 192 oder 256)</arg>
@@ -494,10 +494,10 @@ EndIf
 				BCC-Empfänger werden gespeichert. Ausserdem kann die Komprimierungsstärke der Datei angegeben werden.@linebreak
 			</description>
 			<arg index="1" name="filename" type="s">Dateiname der EML-Datei</arg>
-			<arg index="2" name="*key">
+			<arg index="2" name="key" pointer="yes">
 				Ein Zeiger auf einen Speicherbereich oder String, der je nach Bitlänge entweder 16 (128-Bit), 24 (192-Bit) oder 32 (256-Bit) Bytes enthält.
 			</arg>
-			<arg index="3" name="*initializationvector">
+			<arg index="3" name="initializationvector" pointer="yes">
 				Ein Zeiger auf einen 16 Bytes großen Speicherbereich, der Zufallsdaten enthält.@linebreak
 				Er muss die selben Daten enthalten, die beim Erzeugen der Datei angegeben wurden.
 			</arg>

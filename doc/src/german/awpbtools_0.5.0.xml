@@ -81,5 +81,7 @@
 		<import file="awsplashwindow.xml" />
 		<import file="awsettings.xml" />
 		<import file="awdcraw.xml" />
+		<import file="awffmpeg.xml" />
+		<import file="awmacros.xml" />
 	</library>
 </doc>

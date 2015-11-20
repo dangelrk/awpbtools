@@ -68,7 +68,7 @@
 				Fügt dem ZIP-Archiv einen Speicherbereich hinzu. Es kann optional ein Kommentar und die Kompressionsstufe angegeben werden.
 				Es ist möglich, im Archiv eine Ordnerstruktur zu erzeugen, indem der EntryName mit einem Pfad versehen wird.
 			</description>
-			<arg index="1" name="*binary">Adresse der Binärdaten</arg>
+			<arg index="1" name="binary" pointer="yes">Adresse der Binärdaten</arg>
 			<arg index="2" name="binsize" type="i">Länge der Binärdaten</arg>
 			<arg index="3" name="EntryName" type="s">Name der Datei im Archiv, kann einen relativen Pfad enthalten</arg>
 			<arg index="4" name="Comment" type="s" default="">Kommentar für die Datei</arg>

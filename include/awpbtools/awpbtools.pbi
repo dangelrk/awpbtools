@@ -58,6 +58,9 @@
 ;		#Use_AWFFMpeg = 1
 ; 
 ; EndDeclareModule
+
+XIncludeFile "awmacros.pbi"
+   
 CompilerIf Not Defined(AWPBTools_Settings, #PB_Module)
   DeclareModule AWPBTools_Settings
   EndDeclareModule
@@ -265,8 +268,8 @@ UnuseModule AWPBTools_Settings
 
 
 ; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 262
-; FirstLine = 116
+; CursorPosition = 61
+; FirstLine = 50
 ; Folding = HAAg----
 ; EnableUnicode
 ; EnableThread

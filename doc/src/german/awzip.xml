@@ -12,9 +12,9 @@
 			die Länge wird in dlen zurückgegeben. Im Fehlerfalle wird @const(#Null) zurückgegeben.
 			Sofern das Packen erfolgreich war, muss der Zielpuffer mit @refcommand(FreeBuffer) freigegeben werden.
 		</description>
-		<arg index="1" name="*source">Adresse des Speicherblocks</arg>
+		<arg index="1" name="source" pointer="yes">Adresse des Speicherblocks</arg>
 		<arg index="2" name="slen" type="i">Länge der zu komprimierenden Daten</arg>
-		<arg index="3" name="*dlen">Zeiger auf die Variable (Typ: .i) die die komprimierte Länge aufnimmt</arg>
+		<arg index="3" name="dlen" pointer="yes">Zeiger auf die Variable (Typ: .i) die die komprimierte Länge aufnimmt</arg>
 		<arg index="4" name="complevel" type="i" default="AWZip::#COMP_MAX">
 			Kompressionsstufe, mögliche Werte sind @linebreak
 			  @indent
@@ -42,16 +42,16 @@
 			Entpackt einen Speicherbereich mittels der ZLib. Der Zielpuffer muss (falls ungleich #Null) mit @refcommand(FreeBuffer) freigegeben werden.
 			Die Länge wird in dlen zurückgegeben. Im Fehlerfalle wird #Null zurückgegeben.
 		</description>
-		<arg index="1" name="*source">Adresse des Speicherblocks</arg>
+		<arg index="1" name="source" pointer="yes">Adresse des Speicherblocks</arg>
 		<arg index="2" name="slen" type="i">Länge der zu dekomprimierenden Daten</arg>
-		<arg index="3" name="*dlen">Zeiger auf die Variable (Typ: .i) die die dekomprimierte Länge aufnimmt</arg>
+		<arg index="3" name="dlen" pointer="yes">Zeiger auf die Variable (Typ: .i) die die dekomprimierte Länge aufnimmt</arg>
 		<result pointer="yes">der dekomprimierte Speicherblock oder #Null falls nicht dekomprimierbar/Fehler</result>
 	</command>
 	<command name="FreeBuffer">
 		<description>
 			Gibt den Speicher des mit @refcommand(PackMemory) / @refcommand(UnpackMemory) erzeugten Blockes frei.
 		</description>
-		<arg index="1" name="*blockadr">Adresse des Speicherblocks</arg>
+		<arg index="1" name="blockadr" pointer="yes">Adresse des Speicherblocks</arg>
 	</command>
 	<constant name="COMP_0" />
 	<constant name="COMP_1" />

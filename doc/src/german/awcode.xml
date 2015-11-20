@@ -44,9 +44,9 @@
 		</description>
 		<arg index="1" name="text" type="s">der zu encodierende Text</arg>
 		<arg index="2" name="len" type="i">Länge des Textes</arg>
-		<arg index="3" name="*enclen">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
+		<arg index="3" name="enclen" pointer="yes">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
 		<arg index="4" name="linelen" type="i" default="76">Anzahl Zeichen, nach denen ein Zeilenumbruch im Ergebnis eingefügt wird</arg>
-		<result type="i">Adresse des Speicherblocks, der die kodierten Daten enthält</result>
+		<result pointer="yes">Adresse des Speicherblocks, der die kodierten Daten enthält</result>
 	</command>
 	<command name="EncodeQuotedPrintableStr">
 		<description>
@@ -55,28 +55,28 @@
 		</description>
 		<arg index="1" name="text" type="s">der zu encodierende Text</arg>
 		<arg index="2" name="len" type="i">Länge des Textes</arg>
-		<arg index="3" name="*enclen">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
+		<arg index="3" name="enclen" pointer="yes">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
 		<arg index="4" name="linelen" type="i" default="75">Anzahl Zeichen, nach denen ein Zeilenumbruch im Ergebnis eingefügt wird</arg>
 		<arg index="5" name="encodews" type="i" default="#False">Leerzeichen codieren oder direkt übernehmen</arg>
-		<result type="i">Adresse des Speicherblocks, der die kodierten Daten enthält</result>
+		<result pointer="yes">Adresse des Speicherblocks, der die kodierten Daten enthält</result>
 	</command>
 	<command name="EncodeBase64">
 		<description>
 			Codiert den übergebenen Speicherblock
 			nach Base64 und gibt einen Zeiger auf das Ergebnis zurück. Dieser muss anschließend mit FreeMemory() freigegeben werden.
 		</description>
-		<arg index="1" name="*bin">Zeiger auf die zu kodierenden Daten</arg>
+		<arg index="1" name="bin" pointer="yes">Zeiger auf die zu kodierenden Daten</arg>
 		<arg index="2" name="binlen" type="i">Länge der Daten</arg>
-		<arg index="3" name="*enclen">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
+		<arg index="3" name="enclen" pointer="yes">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
 		<arg index="4" name="linelen" type="i" default="76">Anzahl Zeichen, nach denen ein Zeilenumbruch im Ergebnis eingefügt wird</arg>
-		<result type="i">Adresse des Speicherblocks, der die kodierten Daten enthält</result>
+		<result pointer="yes">Adresse des Speicherblocks, der die kodierten Daten enthält</result>
 	</command>
 	<command name="EncodeBase64BinToStr">
 		<description>
 			Codiert den übergebenen Speicherblock
 			nach Base64 und gibt einen String mit dem Ergebnis zurück.
 		</description>
-		<arg index="1" name="*bin">Zeiger auf die zu kodierenden Daten</arg>
+		<arg index="1" name="bin" pointer="yes">Zeiger auf die zu kodierenden Daten</arg>
 		<arg index="2" name="binlen" type="i">Länge der Daten</arg>
 		<arg index="3" name="linelen" type="i" default="76">Anzahl Zeichen, nach denen ein Zeilenumbruch im Ergebnis eingefügt wird</arg>
 		<result type="s">die kodierten Daten</result>
@@ -86,7 +86,7 @@
 			Decodiert den übergebenen Speicherblock
 			und gibt einen String mit dem Ergebnis zurück.
 		</description>
-		<arg index="1" name="*body">Zeiger auf die kodierten Daten</arg>
+		<arg index="1" name="body" pointer="yes">Zeiger auf die kodierten Daten</arg>
 		<arg index="2" name="bodylen" type="i">Länge der Daten</arg>
 		<result type="s">die kodierten Daten</result>
 	</command>
@@ -95,7 +95,7 @@
 			Decodiert den übergebenen Speicherblock
 			und gibt einen String mit dem Ergebnis zurück.
 		</description>
-		<arg index="1" name="*body">Zeiger auf die kodierten Daten</arg>
+		<arg index="1" name="body" pointer="yes">Zeiger auf die kodierten Daten</arg>
 		<arg index="2" name="bodylen" type="i">Länge der Daten</arg>
 		<result type="s">die kodierten Daten</result>
 	</command>
@@ -104,20 +104,20 @@
 			Decodiert den übergebenen Speicherblock
 			und gibt einen String mit dem Ergebnis zurück.
 		</description>
-		<arg index="1" name="*body">Zeiger auf die kodierten Daten</arg>
+		<arg index="1" name="body" pointer="yes">Zeiger auf die kodierten Daten</arg>
 		<arg index="2" name="bodylen" type="i">Länge der Daten</arg>
-		<arg index="3" name="*declen">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
-		<result type="i">Adresse des Speicherblocks, der die dekodierten Daten enthält</result>
+		<arg index="3" name="declen" pointer="yes">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
+		<result pointer="yes">Adresse des Speicherblocks, der die dekodierten Daten enthält</result>
 	</command>
 	<command name="DecodeQuotedPrintable">
 		<description>
 			Decodiert den übergebenen Speicherblock
 			und gibt einen String mit dem Ergebnis zurück.
 		</description>
-		<arg index="1" name="*body">Zeiger auf die kodierten Daten</arg>
+		<arg index="1" name="body" pointer="yes">Zeiger auf die kodierten Daten</arg>
 		<arg index="2" name="bodylen" type="i">Länge der Daten</arg>
-		<arg index="3" name="*declen">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
-		<result type="i">Adresse des Speicherblocks, der die dekodierten Daten enthält</result>
+		<arg index="3" name="declen" pointer="yes">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
+		<result pointer="yes">Adresse des Speicherblocks, der die dekodierten Daten enthält</result>
 	</command>
 	<command name="DecodeBase64StrToBin">
 		<description>
@@ -125,7 +125,7 @@
 			und gibt einen Zeiger auf das Ergebnis zurück. Dieser muss anschließend mit FreeMemory() freigegeben werden.
 		</description>
 		<arg index="1" name="text" type="s">der zu decodierende Base64-Text</arg>
-		<arg index="2" name="*binlen">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
-		<result type="i">Adresse des Speicherblocks, der die dekodierten Daten enthält</result>
+		<arg index="2" name="binlen" pointer="yes">Zeiger auf eine Variable vom Typ .i, in der die Länge des Ergebnisses gespeichert wird</arg>
+		<result pointer="yes">Adresse des Speicherblocks, der die dekodierten Daten enthält</result>
 	</command>
 </module>
