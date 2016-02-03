@@ -287,7 +287,7 @@ Module AWOpenSSL
   	res = #True
   	*p  = *ptr
   	For a = 1 To entries
-Debug "Entry " + Str(a) + " = " + Str(PeekI(*p))
+;-DEBUG		Debug "Entry " + Str(a) + " = " + Str(PeekI(*p))
   	  If PeekI(*p) = #Null
   			res = #False
 ;  			Break

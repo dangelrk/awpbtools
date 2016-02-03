@@ -56,6 +56,7 @@
 ;		#Use_AWSettings = 1
 ;		#Use_AWDcRaw = 1
 ;		#Use_AWFFMpeg = 1
+;   #Use_AWMouseOver = 1
 ; 
 ; EndDeclareModule
 
@@ -263,14 +264,16 @@ CompilerEndIf
 CompilerIf Defined(Use_AWFFMpeg, #PB_Constant)
   XIncludeFile "awffmpeg.pbi"
 CompilerEndIf
+CompilerIf Defined(Use_AWMouseOver, #PB_Constant)
+  XIncludeFile "awmouseover.pbi"
+CompilerEndIf
 
 UnuseModule AWPBTools_Settings
 
-
-; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 61
-; FirstLine = 50
-; Folding = HAAg----
+; IDE Options = PureBasic 5.42 Beta 1 LTS (Linux - x64)
+; CursorPosition = 268
+; FirstLine = 128
+; Folding = HAAg-----
 ; EnableUnicode
 ; EnableThread
 ; EnableXP

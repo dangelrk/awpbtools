@@ -586,11 +586,3 @@ Module AWSettings
 			
     EndDataSection
 EndModule
-
-; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 406
-; FirstLine = 79
-; Folding = HAAAwA5
-; EnableUnicode
-; EnableXP
-; DisableDebugger

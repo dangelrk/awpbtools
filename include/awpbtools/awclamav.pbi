@@ -145,7 +145,7 @@ Module AWClamAV
   	res = #True
   	*p  = *ptr
   	For a = 1 To entries
-Debug "Entry " + Str(a) + " = " + Str(PeekI(*p))
+; Debug "Entry " + Str(a) + " = " + Str(PeekI(*p))
   		If PeekI(*p) = #Null
   			res = #False
 ;  			Break

@@ -187,9 +187,9 @@ Module AWSplashWindow
 				DrawText(x, *this\mStatusPos\y, *this\mStatus)
 			StopDrawing()
 				
-			StartDrawing(WindowOutput(*this\mUiWindow))
-				DrawImage(ImageID(img), 0, 0, *this\mWindowPos\w, *this\mWindowPos\h)
-  	  StopDrawing()
+ 			StartDrawing(WindowOutput(*this\mUiWindow))
+ 				DrawImage(ImageID(img), 0, 0, *this\mWindowPos\w, *this\mWindowPos\h)
+   	  StopDrawing()
   	  
   	  FreeImage(img)
 		EndIf
@@ -379,10 +379,9 @@ Module AWSplashWindow
 			
 		EndDataSection ;}
 EndModule
-
-; IDE Options = PureBasic 5.40 LTS (Windows - x64)
-; CursorPosition = 154
-; FirstLine = 130
+; IDE Options = PureBasic 5.40 LTS (Linux - x64)
+; CursorPosition = 189
+; FirstLine = 147
 ; Folding = -----
 ; EnableUnicode
 ; EnableXP

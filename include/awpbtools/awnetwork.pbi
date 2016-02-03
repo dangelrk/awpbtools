@@ -949,7 +949,7 @@ Debug text + " (Error Code: " + Str(errcode) + ")"
     
     If *this\ConnID = #Null : ProcedureReturn #ERR_NO_CONNECTION : EndIf
     
-    Debug "EXEC: " + cmd
+;-DEBUG    Debug "EXEC: " + cmd
       
     Repeat
       AddLog(*this, "EXEC: " + cmd)
@@ -962,7 +962,7 @@ Debug text + " (Error Code: " + Str(errcode) + ")"
       EndIf
     Until res = #ERR_NONE Or (retries <= 0)
 
-    Debug "RECV: " + Left(GetReceivedString(*this), 80) + "..."
+;-DEBUG    Debug "RECV: " + Left(GetReceivedString(*this), 80) + "..."
 
     ProcedureReturn res
   EndProcedure
